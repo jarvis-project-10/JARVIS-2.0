@@ -13,191 +13,169 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- min-height:100vh;
- min-height:100dvh;
- overflow:hidden;
- color:#dff8ff;
- font-family:Arial,sans-serif;
+ margin:0;min-height:100vh;min-height:100dvh;overflow:hidden;
+ color:#dff8ff;font-family:Arial,sans-serif;
  background:
  radial-gradient(ellipse at 50% 43%,#103b68 0%,#06172c 42%,#01040b 100%);
 }
-
 .app{
- min-height:100vh;
- min-height:100dvh;
- display:flex;
- flex-direction:column;
- align-items:center;
+ min-height:100vh;min-height:100dvh;
+ display:flex;flex-direction:column;align-items:center;
  justify-content:space-between;
  padding:25px 18px 20px;
 }
-
 header{text-align:center;z-index:2}
-
 .logo{
- font-size:28px;
- letter-spacing:8px;
- color:#a9eaff;
+ font-size:28px;letter-spacing:8px;color:#a9eaff;
  text-shadow:0 0 12px #00aaff,0 0 30px #007bff;
 }
+.status{font-size:11px;letter-spacing:4px;color:#48baff;margin-top:10px}
 
-.status{
- font-size:11px;
- letter-spacing:4px;
- color:#48baff;
- margin-top:10px;
-}
-
-/* CLOCK */
-
-.clock-panel{
- margin-top:17px;
- padding:10px 22px;
- border:1px solid #168bca66;
- border-radius:16px;
- background:linear-gradient(135deg,#092d5055,#04132388);
- box-shadow:0 0 20px #007bba22,inset 0 0 15px #008cff11;
- min-width:220px;
-}
-
+.timebox{text-align:center;margin-top:14px}
 #clock{
- font-size:32px;
- font-weight:300;
- letter-spacing:4px;
- color:#c9f7ff;
- text-shadow:0 0 12px #00bfff,0 0 25px #007bff;
+ font-size:clamp(30px,8vw,43px);
+ letter-spacing:4px;color:#d8f8ff;
+ text-shadow:0 0 18px #00aaff;
  font-variant-numeric:tabular-nums;
 }
-
-#date{
- margin-top:5px;
- font-size:12px;
- letter-spacing:1px;
- color:#69bde9;
-}
-
-/* HOLOGRAM */
+#date{font-size:12px;color:#79b9d5;margin-top:5px}
 
 .stage{
- width:min(88vw,410px);
- aspect-ratio:1;
- position:relative;
- display:grid;
- place-items:center;
+ width:min(88vw,410px);aspect-ratio:1;
+ position:relative;display:grid;place-items:center;
 }
-
 .core{
- position:absolute;
- width:48%;
- height:48%;
- border-radius:50%;
- background:#008cff;
- filter:blur(65px);
- opacity:.35;
+ position:absolute;width:48%;height:48%;border-radius:50%;
+ background:#008cff;filter:blur(65px);opacity:.35;
  animation:pulse 3s ease-in-out infinite;
 }
-
 .orb{
- position:absolute;
- width:37%;
- height:37%;
- border-radius:50%;
+ position:absolute;width:37%;height:37%;border-radius:50%;
  background:radial-gradient(circle at 32% 25%,
  #fff 0%,#b4faff 5%,#20caff 20%,#0875dc 46%,
  #031a50 75%,#01091e 100%);
  box-shadow:0 0 25px #00cfff,0 0 65px #008cff,
  0 0 120px #006eff,inset -10px -12px 30px #00102d,
  inset 5px 5px 20px #d8ffff;
- z-index:3;
- animation:orb 4s ease-in-out infinite;
+ z-index:3;animation:orb 4s ease-in-out infinite;
+ overflow:hidden;
 }
-
 .orb:before{
- content:"";
- position:absolute;
- inset:9%;
+ content:"";position:absolute;inset:9%;
  border-radius:50%;
  background:radial-gradient(circle at 30% 20%,#fff9,transparent 38%);
- filter:blur(5px);
+ filter:blur(5px);z-index:5;pointer-events:none;
 }
+.orb:after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent,#bafaff88,transparent,#00d9ff66,transparent);
+ opacity:.55;animation:spin 5s linear infinite;
+}
+.orb-inner{
+ position:absolute;inset:13%;border-radius:50%;
+ border:1px solid #c5faff99;
+ box-shadow:inset 0 0 18px #00cfff88,0 0 15px #00cfff55;
+ animation:innerPulse 3s ease-in-out infinite;
+ z-index:2;
+}
+.orb-core{
+ position:absolute;inset:27%;border-radius:50%;
+ border:2px solid #aaf8ff99;
+ box-shadow:0 0 15px #00dfff,inset 0 0 15px #00cfff;
+ animation:coreSpin 7s linear infinite;
+ z-index:2;
+}
+.orb-dot{
+ position:absolute;width:9px;height:9px;border-radius:50%;
+ background:#fff;box-shadow:0 0 10px #fff,0 0 22px #00eaff;
+ top:13%;left:50%;z-index:4;
+ transform:translateX(-50%);
+}
+.energy{
+ position:absolute;inset:5%;border-radius:50%;
+ border:1px solid #bafaff88;
+ transform:scaleX(.85) rotate(25deg);
+ animation:energy 3s ease-in-out infinite;
+ z-index:2;
+}
+.energy.two{
+ inset:14%;transform:scaleX(.85) rotate(-35deg);
+ animation-delay:1s;border-color:#00eaffaa;
+}
+.wave-bars{
+ position:absolute;inset:0;display:flex;align-items:center;
+ justify-content:center;gap:3px;z-index:4;
+ opacity:.65;
+}
+.wave-bars span{
+ width:3px;height:9px;border-radius:5px;
+ background:#e8ffff;box-shadow:0 0 7px #fff,0 0 12px #00eaff;
+ animation:bar 1s ease-in-out infinite alternate;
+}
+.wave-bars span:nth-child(2n){animation-delay:.15s}
+.wave-bars span:nth-child(3n){animation-delay:.3s}
+.wave-bars span:nth-child(4n){animation-delay:.45s}
 
 .ring{
- position:absolute;
- border:1px solid #30caff;
- border-radius:50%;
+ position:absolute;border:1px solid #30caff;border-radius:50%;
  box-shadow:0 0 12px #008cff,inset 0 0 12px #008cff55;
 }
-
 .r1{width:57%;height:57%;animation:spin 9s linear infinite}
-.r2{
- width:72%;height:72%;
- border-width:2px;
- border-color:#168cff88;
- animation:spin 14s linear infinite reverse;
-}
-.r3{
- width:88%;height:88%;
- border-style:dashed;
- border-color:#39dfff88;
- animation:spin 24s linear infinite;
-}
-.r4{
- width:98%;height:98%;
- border-color:#159bff33;
- animation:pulse 3s infinite;
-}
-
+.r2{width:72%;height:72%;border-width:2px;
+ border-color:#168cff88;animation:spin 14s linear infinite reverse}
+.r3{width:88%;height:88%;border-style:dashed;
+ border-color:#39dfff88;animation:spin 24s linear infinite}
+.r4{width:98%;height:98%;border-color:#159bff33;
+ animation:pulse 3s infinite}
 .ring:after{
- content:"";
- position:absolute;
- width:8px;height:8px;
- border-radius:50%;
- background:#a9faff;
+ content:"";position:absolute;width:8px;height:8px;
+ border-radius:50%;background:#a9faff;
  box-shadow:0 0 15px #00cfff,0 0 30px #008cff;
  top:0;left:50%;
 }
-
 .r2:after{top:50%;left:0}
 .r3:after{top:80%;left:90%}
-
 .orbit{
- position:absolute;
- width:100%;height:100%;
- border-radius:50%;
- border:1px solid transparent;
- border-top-color:#72eaff;
+ position:absolute;width:100%;height:100%;border-radius:50%;
+ border:1px solid transparent;border-top-color:#72eaff;
  transform:rotateX(68deg) rotateZ(25deg);
  animation:spin 7s linear infinite;
 }
-
 .orbit.two{
  transform:rotateX(68deg) rotateZ(-55deg);
  animation:spin 11s linear infinite reverse;
  border-top-color:#168cff;
 }
-
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes orb{50%{transform:scale(1.07);filter:brightness(1.3)}}
 @keyframes pulse{50%{opacity:.8;transform:scale(1.07)}}
+@keyframes innerPulse{50%{transform:scale(.86);opacity:.5}}
+@keyframes coreSpin{to{transform:rotate(360deg)}}
+@keyframes energy{50%{transform:scaleX(.65) rotate(205deg);opacity:.3}}
+@keyframes bar{to{height:27px;opacity:.3}}
 
 .stage.listening .orb,
 .stage.speaking .orb{
  animation:listen .5s ease-in-out infinite alternate;
 }
-
 .stage.listening .ring,
 .stage.speaking .ring{
  border-color:#83faff;
  box-shadow:0 0 25px #00eaff;
 }
-
+.stage.listening .wave-bars span,
+.stage.speaking .wave-bars span{
+ animation-duration:.25s;
+}
+.stage.listening .energy,
+.stage.speaking .energy{
+ animation-duration:1s;
+}
 .stage.thinking .r1{animation-duration:1.5s}
 .stage.thinking .r2{animation-duration:2s}
 .stage.thinking .orb{animation:think .5s infinite alternate}
-
+.stage.thinking .orb-core{animation-duration:1s}
 @keyframes listen{
  to{transform:scale(1.18);filter:brightness(1.7)}
 }
@@ -205,95 +183,48 @@ header{text-align:center;z-index:2}
  to{transform:scale(.9);filter:hue-rotate(30deg)}
 }
 
-/* ANSWER */
-
-.info{
- text-align:center;
- z-index:2;
- width:100%;
-}
-
+.info{text-align:center;z-index:2;width:100%}
 #state{
- font-size:15px;
- letter-spacing:3px;
- color:#b6eeff;
+ font-size:15px;letter-spacing:3px;color:#b6eeff;
  text-shadow:0 0 15px #009dff;
 }
-
 #answer{
- max-width:340px;
- min-height:48px;
- margin:12px auto;
- color:#c4eaff;
- font-size:15px;
- line-height:1.7;
+ max-width:340px;min-height:48px;margin:12px auto;
+ color:#c4eaff;font-size:15px;line-height:1.7;
 }
-
-/* CONTROLS */
-
 .controls{
- width:100%;
- display:flex;
- justify-content:center;
- align-items:center;
- gap:12px;
- flex-wrap:wrap;
- z-index:4;
+ width:100%;display:flex;justify-content:center;
+ align-items:center;gap:12px;flex-wrap:wrap;z-index:4;
 }
-
 button{
  border:1px solid #168bca;
  background:linear-gradient(135deg,#092d50,#041323);
- color:#c9f4ff;
- border-radius:30px;
- padding:14px 20px;
- font-size:14px;
- box-shadow:0 0 20px #007bba44;
+ color:#c9f4ff;border-radius:30px;padding:14px 20px;
+ font-size:14px;box-shadow:0 0 20px #007bba44;
 }
-
 button:active{transform:scale(.95)}
-
 #mic{
- width:64px;
- height:64px;
- padding:0;
- border-radius:50%;
- font-size:25px;
- background:radial-gradient(circle,#087dcc,#03172f);
+ width:64px;height:64px;padding:0;border-radius:50%;
+ font-size:25px;background:radial-gradient(circle,#087dcc,#03172f);
  box-shadow:0 0 25px #008cff;
 }
+#install{display:none;border-color:#49dfff;color:#fff}
+.footer{color:#347b9b;font-size:10px;letter-spacing:3px}
 
-#install{
- display:none;
- border-color:#49dfff;
- color:#fff;
-}
-
-.footer{
- color:#347b9b;
- font-size:10px;
- letter-spacing:3px;
-}
-
-@media(max-height:740px){
+@media(max-height:700px){
  .app{padding-top:12px;padding-bottom:12px}
  .stage{width:min(68vw,300px)}
- .clock-panel{margin-top:10px;padding:7px 18px}
- #clock{font-size:27px}
+ .timebox{margin-top:7px}
 }
-
 </style>
 </head>
 
 <body>
-
 <div class="app">
-
 <header>
  <div class="logo">J.A.R.V.I.S</div>
  <div class="status">ADVANCED AI SYSTEM</div>
-
- <div class="clock-panel">
+ <div class="timebox">
   <div id="clock">00:00:00</div>
   <div id="date">טוען תאריך...</div>
  </div>
@@ -307,7 +238,21 @@ button:active{transform:scale(.95)}
  <div class="ring r1"></div>
  <div class="orbit"></div>
  <div class="orbit two"></div>
- <div class="orb"></div>
+
+ <div class="orb">
+  <div class="orb-inner"></div>
+  <div class="orb-core"></div>
+  <div class="orb-dot"></div>
+  <div class="energy"></div>
+  <div class="energy two"></div>
+  <div class="wave-bars">
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+  </div>
+ </div>
 </div>
 
 <div class="info">
@@ -323,7 +268,6 @@ button:active{transform:scale(.95)}
 </div>
 
 <div class="footer">STARK INDUSTRIES • AI INTERFACE</div>
-
 </div>
 
 <script>
@@ -333,54 +277,36 @@ const stage=document.getElementById("stage");
 const stateText=document.getElementById("state");
 const answerText=document.getElementById("answer");
 const installButton=document.getElementById("install");
+const clockElement=document.getElementById("clock");
+const dateElement=document.getElementById("date");
 
 let recognition=null;
 let listening=false;
 let speaking=false;
+let busy=false;
+let wakeArmed=false;
 let audioPlayer=null;
 let installPrompt=null;
-let recognitionBusy=false;
-
-// =====================================
-// 1. LIVE CLOCK AND DATE
-// =====================================
+let restartTimer=null;
 
 function updateClock(){
  const now=new Date();
-
- document.getElementById("clock").textContent=
-  now.toLocaleTimeString("he-IL",{
-   hour:"2-digit",
-   minute:"2-digit",
-   second:"2-digit",
-   hour12:false
-  });
-
- document.getElementById("date").textContent=
-  now.toLocaleDateString("he-IL",{
-   weekday:"long",
-   day:"numeric",
-   month:"long",
-   year:"numeric"
-  });
+ clockElement.textContent=now.toLocaleTimeString("he-IL",{
+  hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false
+ });
+ dateElement.textContent=now.toLocaleDateString("he-IL",{
+  weekday:"long",day:"numeric",month:"long",year:"numeric"
+ });
 }
-
 updateClock();
 setInterval(updateClock,1000);
-
-// =====================================
-// 2. STATE
-// =====================================
 
 function setState(mode,text){
  stage.className="stage "+mode;
  stateText.textContent=text;
 }
 
-// =====================================
-// 3. PWA INSTALLATION
-// =====================================
-
+// התקנת PWA
 window.addEventListener("beforeinstallprompt",event=>{
  event.preventDefault();
  installPrompt=event;
@@ -389,10 +315,8 @@ window.addEventListener("beforeinstallprompt",event=>{
 
 installButton.onclick=async()=>{
  if(!installPrompt)return;
-
  installPrompt.prompt();
  await installPrompt.userChoice;
-
  installPrompt=null;
  installButton.style.display="none";
 };
@@ -409,232 +333,17 @@ if("serviceWorker" in navigator){
  });
 }
 
-// =====================================
-// 4. LOCAL VOICE RESPONSE
-// =====================================
-
-function localSpeak(text){
- if("speechSynthesis" in window){
-  speechSynthesis.cancel();
-
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang="he-IL";
-  utterance.rate=0.95;
-  utterance.pitch=0.9;
-
-  speechSynthesis.speak(utterance);
- }
+function restartRecognition(){
+ if(!listening||speaking||busy||!recognition)return;
+ clearTimeout(restartTimer);
+ restartTimer=setTimeout(()=>{
+  try{recognition.start()}catch(error){}
+ },700);
 }
-
-// =====================================
-// 5. OPEN AND SET ANDROID ALARM
-// =====================================
-
-function openAlarm(hour,minute){
- const message="JARVIS - שעון מעורר";
-
- const intent=
-  "intent://#Intent;" +
-  "action=android.intent.action.SET_ALARM;" +
-  "S.android.intent.extra.alarm.MESSAGE="+encodeURIComponent(message)+";" +
-  "i.android.intent.extra.alarm.HOUR="+hour+";" +
-  "i.android.intent.extra.alarm.MINUTES="+minute+";" +
-  "B.android.intent.extra.alarm.SKIP_UI=false;" +
-  "end";
-
- answerText.textContent=
-  "פותח את אפליקציית השעון להגדרת התראה לשעה "+
-  String(hour).padStart(2,"0")+":"+
-  String(minute).padStart(2,"0")+
-  ". יש לאשר את ההתראה במכשיר.";
-
- localSpeak("פותח את השעון. נא לאשר את ההתראה.");
-
- setTimeout(()=>{
-  window.location.href=intent;
- },500);
-}
-
-// =====================================
-// 6. OPEN ANDROID APPLICATIONS
-// =====================================
-
-function openApp(app){
- const apps={
-  whatsapp:{
-   name:"WhatsApp",
-   url:"intent://send#Intent;scheme=whatsapp;package=com.whatsapp;end"
-  },
-
-  youtube:{
-   name:"YouTube",
-   url:"intent://www.youtube.com#Intent;scheme=https;package=com.google.android.youtube;end"
-  },
-
-  camera:{
-   name:"המצלמה",
-   url:"intent://#Intent;action=android.media.action.IMAGE_CAPTURE;end"
-  },
-
-  settings:{
-   name:"ההגדרות",
-   url:"intent://#Intent;action=android.settings.SETTINGS;end"
-  },
-
-  phone:{
-   name:"הטלפון",
-   url:"intent://#Intent;action=android.intent.action.DIAL;end"
-  },
-
-  maps:{
-   name:"Google Maps",
-   url:"intent://maps.google.com#Intent;scheme=https;package=com.google.android.apps.maps;end"
-  },
-
-  chrome:{
-   name:"Chrome",
-   url:"intent://www.google.com#Intent;scheme=https;package=com.android.chrome;end"
-  },
-
-  clock:{
-   name:"השעון",
-   url:"intent://#Intent;action=android.intent.action.SHOW_ALARMS;end"
-  }
- };
-
- const selected=apps[app];
-
- if(!selected)return false;
-
- answerText.textContent="פותח את "+selected.name+"...";
- localSpeak("פותח את "+selected.name);
-
- setTimeout(()=>{
-  window.location.href=selected.url;
- },400);
-
- return true;
-}
-
-// =====================================
-// 7. PARSE ALARM TIME
-// =====================================
-
-function parseAlarmTime(text){
- const normalized=text
-  .replace(/[.,؟?!]/g," ")
-  .replace(/בשעה|לשעה|לשעת|ל|בשביל/g," ")
-  .replace(/\s+/g," ")
-  .trim();
-
- // Supports 07:30, 7:30, 19.30
- const match=normalized.match(/\b([01]?\d|2[0-3])\s*[:.]\s*([0-5]\d)\b/);
-
- if(match){
-  return {
-   hour:Number(match[1]),
-   minute:Number(match[2])
-  };
- }
-
- // Supports full hour, e.g. "לשעה 7"
- const fullHour=normalized.match(/\b([01]?\d|2[0-3])\b/);
-
- if(fullHour){
-  return {
-   hour:Number(fullHour[1]),
-   minute:0
-  };
- }
-
- return null;
-}
-
-// =====================================
-// 8. LOCAL COMMANDS
-// =====================================
-
-function handleLocalCommand(text){
- const value=text.toLowerCase().trim();
-
- // Alarm commands
- if(
-  /שעון מעורר|תעיר אותי|תעיר|תכוון שעון|הגדר התראה|תגדיר התראה|תכוון התראה/.test(value)
- ){
-  const time=parseAlarmTime(value);
-
-  if(!time){
-   answerText.textContent=
-    "לא הצלחתי לזהות את השעה. אמור למשל: גרוויס, תכוון שעון מעורר לשעה 07:30.";
-   localSpeak("לא הצלחתי לזהות את השעה. אמור שעה מדויקת, למשל שבע ושלושים.");
-   return true;
-  }
-
-  openAlarm(time.hour,time.minute);
-  return true;
- }
-
- // WhatsApp
- if(/פתח.*(וואטסאפ|ווטסאפ|whatsapp)/.test(value)){
-  openApp("whatsapp");
-  return true;
- }
-
- // YouTube
- if(/פתח.*(יוטיוב|youtube)/.test(value)){
-  openApp("youtube");
-  return true;
- }
-
- // Camera
- if(/פתח.*(מצלמה|מצלמת)/.test(value)){
-  openApp("camera");
-  return true;
- }
-
- // Settings
- if(/פתח.*(הגדרות|הגדרות המכשיר)/.test(value)){
-  openApp("settings");
-  return true;
- }
-
- // Phone
- if(/פתח.*(טלפון|חייגן)/.test(value)){
-  openApp("phone");
-  return true;
- }
-
- // Maps
- if(/פתח.*(מפות|גוגל מפות|ניווט)/.test(value)){
-  openApp("maps");
-  return true;
- }
-
- // Chrome
- if(/פתח.*(כרום|chrome|דפדפן)/.test(value)){
-  openApp("chrome");
-  return true;
- }
-
- // Clock
- if(/פתח.*(שעון|שעונים)/.test(value)){
-  openApp("clock");
-  return true;
- }
-
- return false;
-}
-
-// =====================================
-// 9. PLAY ELEVENLABS AUDIO
-// =====================================
 
 function speakAudio(base64){
  return new Promise(resolve=>{
-  if(!base64){
-   resolve();
-   return;
-  }
+  if(!base64){resolve();return}
 
   if(audioPlayer){
    audioPlayer.pause();
@@ -643,7 +352,6 @@ function speakAudio(base64){
 
   audioPlayer=new Audio("data:audio/mpeg;base64,"+base64);
   speaking=true;
-
   setState("speaking","JARVIS SPEAKING");
 
   audioPlayer.onended=()=>{
@@ -666,13 +374,10 @@ function speakAudio(base64){
  });
 }
 
-// =====================================
-// 10. ASK JARVIS AI
-// =====================================
-
 async function askJarvis(message){
- if(!message.trim())return;
+ if(!message.trim()||busy)return;
 
+ busy=true;
  setState("thinking","PROCESSING...");
  answerText.textContent="מעבד את הבקשה שלך...";
 
@@ -683,15 +388,10 @@ async function askJarvis(message){
    body:JSON.stringify({message})
   });
 
-  if(!response.ok){
-   throw new Error("Server error: "+response.status);
-  }
+  if(!response.ok)throw new Error("Server error: "+response.status);
 
   const data=await response.json();
-
-  if(data.error){
-   throw new Error(data.error);
-  }
+  if(data.error)throw new Error(data.error);
 
   answerText.textContent=data.reply||"לא התקבלה תשובה.";
 
@@ -700,126 +400,100 @@ async function askJarvis(message){
   }else{
    setState(listening?"listening":"","SYSTEM ONLINE");
   }
-
  }catch(error){
   console.error(error);
   answerText.textContent="אדוני, קיימת בעיה בחיבור למערכת.";
   setState("","CONNECTION ERROR");
+ }finally{
+  busy=false;
+  restartRecognition();
  }
 }
-
-// =====================================
-// 11. PROCESS VOICE COMMAND
-// =====================================
-
-async function processVoiceText(text){
- const wakePattern=/היי\s*ג.?רוויס|הי\s*ג.?רוויס|היי\s*jarvis|הי\s*jarvis/i;
-
- let command=text.trim();
-
- const wakeMatch=command.match(wakePattern);
-
- if(wakeMatch){
-  command=command.replace(wakePattern,"").trim();
-
-  if(!command){
-   answerText.textContent="כן אדוני, אני מקשיב.";
-   setState("listening","LISTENING");
-   localSpeak("כן אדוני, אני מקשיב.");
-   return;
-  }
- }
-
- // Local commands first
- if(handleLocalCommand(command)){
-  return;
- }
-
- // Otherwise send to AI
- await askJarvis(command);
-}
-
-// =====================================
-// 12. SPEECH RECOGNITION
-// =====================================
 
 function setupRecognition(){
  const SpeechRecognition=
   window.SpeechRecognition||window.webkitSpeechRecognition;
 
  if(!SpeechRecognition){
-  answerText.textContent="זיהוי קולי אינו נתמך. נסה Chrome באנדרואיד.";
+  answerText.textContent="זיהוי קולי אינו נתמך. נסה Chrome.";
   return false;
  }
 
  recognition=new SpeechRecognition();
-
  recognition.lang="he-IL";
  recognition.continuous=true;
  recognition.interimResults=false;
 
  recognition.onresult=async event=>{
   const result=event.results[event.results.length-1];
-
   if(!result.isFinal)return;
-  if(recognitionBusy)return;
 
   const text=result[0].transcript.trim();
-
   console.log("Recognized:",text);
 
-  if(!text)return;
+  if(speaking||busy)return;
 
-  recognitionBusy=true;
+  const wakePattern=/היי\s*ג.?רוויס|הי\s*ג.?רוויס|היי\s*jarvis|הי\s*jarvis/i;
+  const wakeMatch=text.match(wakePattern);
 
-  try{
-   await processVoiceText(text);
-  }finally{
-   recognitionBusy=false;
+  if(wakeMatch){
+   const command=text.replace(wakePattern,"").trim();
+
+   if(!command){
+    wakeArmed=true;
+    answerText.textContent="כן אדוני, אני מקשיב.";
+    setState("listening","JARVIS ACTIVE");
+    return;
+   }
+
+   wakeArmed=false;
+   await askJarvis(command);
+   return;
+  }
+
+  if(wakeArmed){
+   wakeArmed=false;
+   await askJarvis(text);
   }
  };
 
  recognition.onerror=event=>{
   console.log("Speech error:",event.error);
+  if(event.error==="not-allowed"){
+   answerText.textContent="צריך לאשר גישה למיקרופון בהגדרות הדפדפן.";
+   listening=false;
+   setState("","MICROPHONE PERMISSION");
+  }
  };
 
  recognition.onend=()=>{
-  if(listening&&!speaking){
-   try{
-    recognition.start();
-   }catch(error){}
+  if(listening&&!speaking&&!busy){
+   restartRecognition();
   }
  };
 
  return true;
 }
 
-// =====================================
-// 13. START AND STOP LISTENING
-// =====================================
-
 function startListening(){
  if(!recognition&&!setupRecognition())return;
 
  listening=true;
+ wakeArmed=false;
 
- try{
-  recognition.start();
- }catch(error){}
+ try{recognition.start()}catch(error){}
 
  setState("listening","VOICE SYSTEM ACTIVE");
-
- answerText.textContent=
-  'אמור "היי ג׳רוויס" ולאחר מכן את הפקודה שלך.';
+ answerText.textContent='אמור "היי ג׳רוויס" ולאחר מכן את הפקודה שלך.';
 }
 
 function stopListening(){
  listening=false;
+ wakeArmed=false;
+ clearTimeout(restartTimer);
 
  if(recognition){
-  try{
-   recognition.stop();
-  }catch(error){}
+  try{recognition.stop()}catch(error){}
  }
 
  if(audioPlayer){
@@ -827,29 +501,14 @@ function stopListening(){
   audioPlayer=null;
  }
 
- if("speechSynthesis" in window){
-  speechSynthesis.cancel();
- }
-
  speaking=false;
+ busy=false;
  setState("","SYSTEM STANDBY");
- answerText.textContent="מערכת ההאזנה נעצרה.";
+ answerText.textContent="ההאזנה נעצרה.";
 }
 
-// =====================================
-// 14. BUTTONS
-// =====================================
-
 document.getElementById("mic").onclick=()=>{
- if(!recognition&&!setupRecognition())return;
-
- listening=true;
-
- try{
-  recognition.start();
- }catch(error){}
-
- setState("listening","LISTENING");
+ startListening();
  answerText.textContent="אני מקשיב...";
 };
 
@@ -857,11 +516,13 @@ document.getElementById("wake").onclick=startListening;
 document.getElementById("stop").onclick=stopListening;
 
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape"){
-  stopListening();
- }
+ if(event.key==="Escape")stopListening();
 });
 
+// ניסיון רישום Service Worker והכנת המערכת
+window.addEventListener("load",()=>{
+ setState("","SYSTEM ONLINE");
+});
 </script>
 </body>
 </html>
