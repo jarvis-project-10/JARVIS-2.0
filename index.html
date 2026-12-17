@@ -2,953 +2,388 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#030914">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020916">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>J.A.R.V.I.S AI</title>
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.json">
+<title>JARVIS AI</title>
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 
 <style>
-:root {
-  --cyan:#48eaff;
-  --blue:#168bff;
-  --line:rgba(63,210,255,.22);
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+ color:#e8faff;
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 38%,#063b68 0%,transparent 42%),
+ radial-gradient(ellipse at 10% 90%,#061c3d 0%,transparent 45%),
+ linear-gradient(145deg,#01040c,#061426 55%,#020711);
 }
-* {box-sizing:border-box}
-html,body {
-  margin:0;width:100%;height:100%;overflow:hidden;
-  background:#030914;color:#e9faff;
-  font-family:Arial,sans-serif;
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background-image:
+ linear-gradient(#48cfff0b 1px,transparent 1px),
+ linear-gradient(90deg,#48cfff0b 1px,transparent 1px);
+ background-size:42px 42px;
+ mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);
 }
-body {
-  height:100dvh;
-  background:radial-gradient(ellipse at 50% 35%,#103452,#07182a 40%,#030914 80%);
+#app{
+ height:100dvh;max-width:1000px;margin:auto;
+ padding:env(safe-area-inset-top) 13px env(safe-area-inset-bottom);
+ display:flex;flex-direction:column;position:relative;
 }
-body:before {
-  content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;
-  background-image:
-    linear-gradient(rgba(50,190,255,.08) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(50,190,255,.08) 1px,transparent 1px);
-  background-size:40px 40px;
+header{
+ height:58px;flex-shrink:0;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #4bdcff35;
 }
-#app {
-  height:100dvh;width:100%;max-width:1100px;margin:auto;
-  display:flex;flex-direction:column;
-  padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);
-  position:relative;
+.logo{font-size:19px;font-weight:bold;letter-spacing:4px;color:#9beeff}
+.sub{font-size:9px;letter-spacing:2px;color:#6596ad;margin-top:3px}
+.status{font-size:10px;color:#66eec4}
+.status:before{content:"●";margin-left:7px;color:#54ffbd}
+button{
+ border:1px solid #4bdcff55;background:#092c48;color:#b9f4ff;
+ border-radius:10px;padding:10px 13px;cursor:pointer;
 }
-header {
-  height:48px;flex:none;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--line);
+button:active{transform:scale(.97)}
+main{
+ flex:1;min-height:0;display:flex;flex-direction:column;
+ align-items:center;position:relative;
 }
-.brand {font-size:16px;font-weight:bold;letter-spacing:3px}
-.brand span {color:var(--cyan)}
-.status {font-size:9px;color:#70cddd}
-.status i {
-  display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:#3dffc1;margin-left:6px;box-shadow:0 0 10px #3dffc1;
+.stage{
+ width:100%;height:min(59vh,510px);min-height:285px;
+ position:relative;display:flex;justify-content:center;
+ align-items:center;overflow:hidden;
 }
-#installBtn {
-  position:fixed;z-index:50;top:calc(env(safe-area-inset-top) + 8px);
-  left:8px;border:1px solid #4beaff;
-  background:linear-gradient(135deg,#0d3854,#07192d);
-  color:#a9f7ff;border-radius:20px;padding:8px 11px;
-  font-size:11px;font-weight:bold;
+.stage-title{
+ position:absolute;top:14px;z-index:5;
+ color:#70dfff;font-size:10px;letter-spacing:4px;
 }
-main {
-  flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;
+.halo{
+ position:absolute;width:min(90vw,440px);height:340px;
+ border-radius:50%;
+ background:radial-gradient(ellipse,#008dff38,transparent 68%);
+ filter:blur(18px);
+ animation:halo 4s ease-in-out infinite alternate;
 }
-.hero {
-  flex:0 0 47%;min-height:190px;max-height:420px;
-  position:relative;display:flex;align-items:center;
-  justify-content:center;overflow:hidden;
+@keyframes halo{to{transform:scale(1.13);opacity:.65}}
+model-viewer{
+ position:absolute;z-index:3;
+ width:min(100%,450px);height:100%;
+ background:transparent;
+ --poster-color:transparent;
+ filter:drop-shadow(0 0 18px #20cfff75);
 }
-#headCanvas {width:min(100%,420px);height:76%;display:block;z-index:2}
-.holo-label {
-  position:absolute;top:8px;right:8px;
-  color:#5edfff;font-size:8px;letter-spacing:2px;
+.scan{
+ position:absolute;z-index:4;left:10%;right:10%;height:2px;
+ background:linear-gradient(90deg,transparent,#b5faff,transparent);
+ box-shadow:0 0 15px #2ddcff;
+ animation:scan 5s linear infinite;pointer-events:none;
 }
-.holo-label.left {right:auto;left:8px}
-#rings {
-  position:absolute;width:min(82vw,350px);height:85px;
-  bottom:0;left:50%;transform:translateX(-50%);
-  perspective:500px;z-index:1;
+@keyframes scan{
+ 0%{top:12%;opacity:0}
+ 15%{opacity:.8}
+ 85%{opacity:.5}
+ 100%{top:85%;opacity:0}
 }
-.ring {
-  position:absolute;left:50%;top:50%;
-  width:var(--w);height:var(--h);
-  transform:translate(-50%,-50%) rotateX(66deg);
-  border:1px solid rgba(61,224,255,var(--o));
-  border-radius:50%;
-  box-shadow:0 0 12px #00bfff25;
-  animation:ringPulse var(--speed) ease-in-out infinite alternate;
+.rings{
+ position:absolute;z-index:2;bottom:4px;width:100%;
+ height:125px;display:flex;align-items:center;justify-content:center;
+ perspective:500px;
 }
-@keyframes ringPulse {
-  from {transform:translate(-50%,-50%) rotateX(66deg) scale(.94);opacity:.4}
-  to {transform:translate(-50%,-50%) rotateX(66deg) scale(1.08);opacity:1}
+.ring{
+ position:absolute;width:var(--w);height:var(--h);
+ border:1px solid #55dfff;
+ border-radius:50%;transform:rotateX(68deg);
+ opacity:var(--o);
+ box-shadow:0 0 13px #13bfff55;
+ animation:ring 3s ease-in-out infinite alternate;
 }
-#ringCore {
-  position:absolute;left:50%;top:50%;width:8px;height:8px;
-  transform:translate(-50%,-50%);
-  background:#8af7ff;border-radius:50%;
-  box-shadow:0 0 12px 5px #00bfff,0 0 40px 12px #007dff;
+@keyframes ring{
+ to{transform:rotateX(68deg) scale(1.12);opacity:calc(var(--o) + .15)}
 }
-.hero-caption {
-  position:absolute;bottom:1px;z-index:3;
-  font-size:9px;letter-spacing:3px;color:#61dfff;
+.ring-core{
+ position:absolute;bottom:20px;width:120px;height:22px;
+ border-radius:50%;background:#14bfff;filter:blur(20px);
 }
-.panel {
-  flex:1;min-height:0;display:flex;flex-direction:column;
-  border:1px solid var(--line);border-radius:14px;
-  background:linear-gradient(145deg,rgba(8,26,46,.92),rgba(3,12,25,.9));
-  overflow:hidden;
+.particles{position:absolute;inset:0;pointer-events:none}
+.particle{
+ position:absolute;width:2px;height:2px;border-radius:50%;
+ background:#a8f8ff;box-shadow:0 0 8px #43dfff;
+ animation:float var(--duration) linear infinite;
 }
-.panel-head {
-  flex:none;padding:8px 11px;border-bottom:1px solid var(--line);
-  display:flex;justify-content:space-between;
-  font-size:10px;color:#70ddf4;
+@keyframes float{
+ from{transform:translateY(40px);opacity:0}
+ 20%{opacity:.9}
+ to{transform:translateY(-190px);opacity:0}
 }
-#chat {
-  flex:1;min-height:0;overflow-y:auto;padding:9px;
-  display:flex;flex-direction:column;gap:8px;
+.caption{
+ position:absolute;bottom:0;z-index:5;
+ font-size:9px;letter-spacing:3px;color:#70a9c1;
 }
-.msg {
-  max-width:88%;padding:9px 11px;border-radius:12px;
-  font-size:13px;line-height:1.5;white-space:pre-wrap;
-  overflow-wrap:anywhere;
+.chat{
+ width:100%;max-width:760px;flex:1;min-height:115px;
+ max-height:30vh;display:flex;flex-direction:column;
+ background:#06182bdc;border:1px solid #49cfff38;
+ border-radius:14px;overflow:hidden;
+ box-shadow:0 0 28px #008dff12;
 }
-.msg.ai {align-self:flex-start;background:#0a2940;border:1px solid #1b617b}
-.msg.user {align-self:flex-end;background:#103d60;border:1px solid #227db2}
-.msg small {display:block;color:#6fc9df;font-size:9px;margin-bottom:4px}
-#typing {color:#61dfff;font-size:10px;padding:3px 10px;display:none}
-.composer {
-  flex:none;display:flex;gap:6px;padding:7px;
-  border-top:1px solid var(--line);align-items:center;
+.chat-head{
+ padding:9px 12px;border-bottom:1px solid #4bdcff22;
+ font-size:10px;color:#80bfd5;display:flex;justify-content:space-between;
 }
-#message {
-  min-width:0;flex:1;height:40px;border-radius:11px;
-  border:1px solid #24516b;background:#061525;color:white;
-  padding:0 11px;font-size:14px;outline:none;
+.messages{
+ flex:1;min-height:0;overflow:auto;padding:10px;
+ display:flex;flex-direction:column;gap:8px;
 }
-.action {
-  height:38px;min-width:38px;border-radius:10px;
-  border:1px solid #246080;background:#0a2942;color:#9beeff;
-  font-size:16px;
+.msg{
+ max-width:88%;padding:10px 12px;border-radius:10px;
+ font-size:13px;line-height:1.55;white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-.action.primary {background:#075b8b;border-color:#48dfff;color:white}
-.action.active {background:#6b1830;border-color:#ff6c91}
-.toolbar {
-  flex:none;display:flex;gap:6px;justify-content:center;padding:2px 0 5px;
+.bot{align-self:flex-start;background:#0b3852;border:1px solid #3dd2ff30}
+.user{align-self:flex-end;background:#104a70;border:1px solid #56bfff45}
+.input-row{
+ display:flex;gap:7px;padding:9px;border-top:1px solid #4bdcff22;
 }
-.tool {
-  border:1px solid var(--line);background:#071a2b;color:#82dff1;
-  border-radius:8px;padding:7px 9px;font-size:10px;
+input{
+ flex:1;min-width:0;background:#020c19;color:white;
+ border:1px solid #4bdcff35;border-radius:9px;
+ padding:12px;outline:none;font-size:13px;
 }
-footer {
-  flex:none;height:15px;text-align:center;color:#39788d;font-size:8px;
+input::placeholder{color:#64889d}
+.send{background:#087eb4;color:white}
+footer{
+ height:48px;flex-shrink:0;display:flex;
+ align-items:center;justify-content:space-between;
+ color:#6e9bb1;font-size:10px;
 }
-.overlay {
-  display:none;position:fixed;inset:0;z-index:70;
-  background:#020812ed;align-items:center;justify-content:center;padding:16px;
-}
-.overlay.show {display:flex}
-.modal {
-  width:100%;max-width:460px;max-height:85dvh;overflow:auto;
-  background:#081c30;border:1px solid #2e9fbd;border-radius:17px;
-  padding:17px;box-shadow:0 0 35px #00aaff30;
-}
-.modal h2,.modal h3 {color:#8beeff;margin:0 0 12px}
-.modal p {font-size:13px;line-height:1.6;color:#c8e9f3}
-.modal button {
-  background:#0b4261;border:1px solid #3ac9ec;color:white;
-  border-radius:9px;padding:10px 13px;margin:5px 3px;
-}
-.modal input {
-  width:100%;background:#03101e;color:white;
-  border:1px solid #28546a;border-radius:9px;padding:10px;margin:5px 0;
-}
-.item {padding:10px;border-bottom:1px solid #21445a;font-size:12px}
-.setup-step {
-  padding:13px;margin:10px 0;border:1px solid #24546d;
-  background:#06182a;border-radius:11px;
-}
-.setup-step.active {border-color:#45eaff;box-shadow:0 0 15px #00bfff25}
-#setupPhrase {font-size:19px;color:#a6f4ff;text-align:center;padding:12px}
-.progress {height:5px;background:#173247;border-radius:8px;overflow:hidden}
-#progressFill {height:100%;width:0;background:#39eaff;transition:width .3s}
-@media(max-height:700px) {
-  header {height:40px}
-  .hero {flex-basis:42%;min-height:155px}
-  #rings {height:65px}
-  .msg {padding:7px 9px;font-size:12px}
-  .composer {padding:5px}
-  .action {height:35px;min-width:35px}
-  #message {height:36px}
-}
-@media(max-width:380px) {
-  #app {padding-left:6px;padding-right:6px}
-  .tool {padding:7px 7px}
+.footer-actions{display:flex;gap:6px}
+.footer-actions button{font-size:10px;padding:8px}
+#install{border-color:#44dcff;color:#a5f4ff}
+@media(max-height:680px){
+ .stage{height:44vh;min-height:240px}
+ .chat{max-height:32vh}
 }
 </style>
 </head>
 
 <body>
-<button id="installBtn">⬇ הורדת JARVIS</button>
-
 <div id="app">
 <header>
-  <div class="brand">J.A.R.V.I.S <span>AI</span></div>
-  <div class="status"><i></i><span id="systemStatus">SYSTEM ONLINE</span></div>
+ <div>
+  <div class="logo">J.A.R.V.I.S</div>
+  <div class="sub">PERSONAL AI SYSTEM</div>
+ </div>
+ <div class="status" id="status">SYSTEM ONLINE</div>
 </header>
 
 <main>
-<section class="hero">
-  <div class="holo-label">HOLOGRAPHIC INTERFACE</div>
-  <div class="holo-label left">AI CORE / 01</div>
-  <canvas id="headCanvas"></canvas>
-  <div id="rings">
-    <div class="ring" style="--w:98%;--h:25%;--o:.9;--speed:2.5s"></div>
-    <div class="ring" style="--w:88%;--h:34%;--o:.7;--speed:3s"></div>
-    <div class="ring" style="--w:78%;--h:43%;--o:.8;--speed:2.2s"></div>
-    <div class="ring" style="--w:68%;--h:52%;--o:.6;--speed:3.5s"></div>
-    <div class="ring" style="--w:58%;--h:61%;--o:.8;--speed:2.8s"></div>
-    <div class="ring" style="--w:48%;--h:70%;--o:.6;--speed:3.2s"></div>
-    <div class="ring" style="--w:38%;--h:78%;--o:.8;--speed:2.4s"></div>
-    <div id="ringCore"></div>
-  </div>
-  <div class="hero-caption" id="avatarStatus">JARVIS IS READY</div>
-</section>
+ <section class="stage">
+  <div class="stage-title">HOLOGRAPHIC NEURAL CORE</div>
+  <div class="halo"></div>
+  <div class="particles" id="particles"></div>
 
-<section class="panel">
-  <div class="panel-head">
-    <span>SECURE COMMUNICATION</span>
-    <span id="clock">--:--</span>
-  </div>
-  <div id="chat">
-    <div class="msg ai"><small>J.A.R.V.I.S</small>שלום. אני JARVIS. איך אוכל לעזור לך?</div>
-  </div>
-  <div id="typing">JARVIS חושב...</div>
-  <div class="composer">
-    <button class="action" id="micBtn" title="הפעלת האזנה">🎙</button>
-    <input id="message" placeholder="כתוב הודעה ל-JARVIS..." autocomplete="off">
-    <button class="action primary" id="sendBtn">➤</button>
-  </div>
-</section>
+  <model-viewer
+   id="human"
+   src="https://cdn.mint.gg/owned-artifacts/80fd458c2699dad7e140454fa4df89440b27a4cd693f41fd46e953cdaa37594c"
+   alt="Holographic bald human head"
+   camera-controls
+   disable-zoom
+   disable-pan
+   interaction-prompt="none"
+   camera-target="0m 1.35m 0m"
+   camera-orbit="0deg 78deg 1.8m"
+   field-of-view="25deg"
+   exposure="1.3"
+   shadow-intensity="0"
+   environment-image="neutral"
+   loading="eager">
+  </model-viewer>
 
-<div class="toolbar">
-  <button class="tool" id="memoryBtn">◈ זיכרון</button>
-  <button class="tool" id="historyBtn">▤ היסטוריה</button>
-  <button class="tool" id="reminderBtn">◷ תזכורות</button>
-  <button class="tool" id="clearBtn">נקה שיחה</button>
-</div>
+  <div class="scan"></div>
+
+  <div class="rings">
+   <div class="ring" style="--w:100px;--h:25px;--o:.9"></div>
+   <div class="ring" style="--w:155px;--h:39px;--o:.7"></div>
+   <div class="ring" style="--w:215px;--h:54px;--o:.52"></div>
+   <div class="ring" style="--w:275px;--h:68px;--o:.38"></div>
+   <div class="ring" style="--w:335px;--h:83px;--o:.25"></div>
+   <div class="ring" style="--w:395px;--h:98px;--o:.16"></div>
+   <div class="ring-core"></div>
+  </div>
+  <div class="caption">JARVIS · HOLOGRAM ACTIVE</div>
+ </section>
+
+ <section class="chat">
+  <div class="chat-head">
+   <span>◈ NEURAL COMMUNICATION</span>
+   <span id="clock">--:--</span>
+  </div>
+  <div class="messages" id="messages">
+   <div class="msg bot">שלום. אני ג'רוויס. איך אפשר לעזור?</div>
+  </div>
+  <div class="input-row">
+   <button id="mic" title="דיבור">🎙</button>
+   <input id="input" placeholder="כתוב הודעה לג'רוויס...">
+   <button class="send" id="send">➤</button>
+  </div>
+ </section>
 </main>
-<footer>PERSONAL ARTIFICIAL INTELLIGENCE SYSTEM</footer>
+
+<footer>
+ <span>SECURE AI CONNECTION</span>
+ <div class="footer-actions">
+  <button id="memory">זיכרון</button>
+  <button id="history">היסטוריה</button>
+  <button id="install">⇩ התקנה</button>
+ </div>
+</footer>
 </div>
 
-<div class="overlay" id="modalOverlay">
-  <div class="modal">
-    <h3 id="modalTitle">JARVIS</h3>
-    <div id="modalContent"></div>
-    <button id="closeModal">סגירה</button>
-  </div>
-</div>
-
-<!-- מסך היכרות קולית בפעם הראשונה -->
-<div class="overlay" id="voiceSetup">
-  <div class="modal">
-    <h2>JARVIS VOICE SETUP</h2>
-    <p>ברוך הבא. לפני שנתחיל, נעשה בדיקת מיקרופון קצרה כדי לוודא ש-JARVIS מצליח להבין את הדיבור שלך.</p>
-    <p>אמור את שלושת המשפטים שיופיעו כאן. אין צורך לצעוק, דבר בקול רגיל.</p>
-    <div class="progress"><div id="progressFill"></div></div>
-    <div id="setupCount" style="text-align:center;color:#65dff5;margin-top:10px">שלב 0 מתוך 3</div>
-    <div class="setup-step">
-      <div id="setupInstruction">לחץ על התחלת הכיול כדי לאפשר גישה למיקרופון.</div>
-      <div id="setupPhrase">ממתין להתחלה...</div>
-    </div>
-    <div id="setupResult" style="font-size:12px;color:#9adbe9;min-height:30px"></div>
-    <button id="startSetupBtn">🎙 התחל כיול קולי</button>
-    <button id="finishSetupBtn" style="display:none">סיום והפעלת JARVIS</button>
-    <button id="skipSetupBtn">דלג בינתיים</button>
-    <p style="font-size:10px;color:#7ba9b9">הכיול שומר את תוצאות זיהוי המשפטים במכשיר. הוא אינו יוצר זיהוי ביומטרי של זהות הדובר.</p>
-  </div>
-</div>
-
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-
-/* הגדרות */
+<script>
 const API_URL="https://jarvis-ai1.reuvennfarhi12.workers.dev/";
-const MEMORY_KEY="jarvis_memory_v2";
-const REMINDER_KEY="jarvis_reminders_v2";
-const HISTORY_KEY="jarvis_history_v2";
-const SETUP_KEY="jarvis_voice_setup_v1";
-
-const $=id=>document.getElementById(id);
-let memory=readStore(MEMORY_KEY,[]);
-let reminders=readStore(REMINDER_KEY,[]);
-let history=readStore(HISTORY_KEY,[]);
+const messages=document.getElementById("messages");
+const input=document.getElementById("input");
+const statusEl=document.getElementById("status");
 let busy=false;
-let speaking=false;
-let wakeMode=false;
-let awaitingCommand=false;
-let wakeRecognition=null;
-let commandRecognition=null;
-let deferredPrompt=null;
-let currentAudio=null;
-let restartTimer=null;
-let setupRecognition=null;
-let setupIndex=0;
-let setupResults=[];
+let installPrompt=null;
 
-const phrases=[
-  "שלום ג'רוויס, אני מוכן להתחיל",
-  "מה מזג האוויר היום?",
-  "פתח את המערכת ועזור לי בבקשה"
-];
-
-function readStore(key,fallback=[]) {
-  try{return JSON.parse(localStorage.getItem(key))??fallback}
-  catch{return fallback}
+function addMessage(text,type="bot"){
+ const el=document.createElement("div");
+ el.className="msg "+type;
+ el.textContent=text;
+ messages.appendChild(el);
+ messages.scrollTop=messages.scrollHeight;
+ const history=JSON.parse(localStorage.getItem("jarvis_history_v2")||"[]");
+ history.push({text,type,time:Date.now()});
+ localStorage.setItem("jarvis_history_v2",JSON.stringify(history.slice(-150)));
 }
-function saveStore(key,value) {
-  localStorage.setItem(key,JSON.stringify(value));
-}
-function updateClock() {
-  $("clock").textContent=new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
-}
-updateClock();
-setInterval(updateClock,10000);
-
-function setStatus(text) {
-  $("avatarStatus").textContent=text;
-  $("systemStatus").textContent=text;
-}
-function addMessage(role,text) {
-  const div=document.createElement("div");
-  div.className="msg "+(role==="user"?"user":"ai");
-  const small=document.createElement("small");
-  small.textContent=role==="user"?"YOU":"J.A.R.V.I.S";
-  const content=document.createElement("div");
-  content.textContent=text;
-  div.append(small,content);
-  $("chat").appendChild(div);
-  $("chat").scrollTop=$("chat").scrollHeight;
-}
-function escapeHTML(s) {
-  return String(s).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-/* ראש תלת-ממדי הולוגרפי */
-const canvas=$("headCanvas");
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(34,1,.1,100);
-camera.position.set(0,0,7.2);
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setClearColor(0x000000,0);
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-
-scene.add(new THREE.AmbientLight(0x8bdfff,2));
-const keyLight=new THREE.PointLight(0x38dfff,18,15);
-keyLight.position.set(-3,3,5);
-scene.add(keyLight);
-const rimLight=new THREE.PointLight(0x087bff,20,12);
-rimLight.position.set(3,0,-3);
-scene.add(rimLight);
-
-const headGroup=new THREE.Group();
-scene.add(headGroup);
-
-const holo=new THREE.MeshPhysicalMaterial({
-  color:0x55dfff,metalness:.35,roughness:.24,
-  transparent:true,opacity:.58,emissive:0x087ba9,
-  emissiveIntensity:1.2,transmission:.15,side:THREE.DoubleSide
-});
-const bright=new THREE.MeshStandardMaterial({
-  color:0x9df4ff,emissive:0x1a9dcc,
-  emissiveIntensity:1.5,transparent:true,opacity:.9
-});
-
-function makeHeadGeometry() {
-  const g=new THREE.SphereGeometry(1,64,64);
-  const p=g.attributes.position;
-  for(let i=0;i<p.count;i++) {
-    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-    const lower=Math.max(0,-y);
-    const jaw=1-lower*.2;
-    p.setXYZ(i,x*jaw,y*1.34,z*(1-lower*.08));
+async function sendMessage(){
+ const text=input.value.trim();
+ if(!text||busy)return;
+ busy=true;
+ addMessage(text,"user");
+ input.value="";
+ statusEl.textContent="THINKING...";
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:text})
+  });
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  const reply=data.reply||"לא התקבלה תשובה מהשרת.";
+  addMessage(reply);
+  if(data.audio){
+   const audio=new Audio("data:audio/mpeg;base64,"+data.audio);
+   audio.play().catch(()=>speak(reply));
+  }else speak(reply);
+  if(data.searched&&data.sources){
+   const sources=data.sources.map(s=>s.title||s.url||"").filter(Boolean);
+   if(sources.length)addMessage("מקורות:\n"+sources.join("\n"));
   }
-  g.computeVertexNormals();
-  return g;
+  statusEl.textContent="SYSTEM ONLINE";
+ }catch(e){
+  addMessage("לא הצלחתי להתחבר לשרת. בדוק את החיבור ונסה שוב.");
+  statusEl.textContent="CONNECTION ERROR";
+ }finally{busy=false}
 }
-const head=new THREE.Mesh(makeHeadGeometry(),holo);
-head.position.y=.05;
-headGroup.add(head);
-
-for(const side of [-1,1]) {
-  const ear=new THREE.Mesh(new THREE.SphereGeometry(.16,24,24),holo);
-  ear.scale.set(.55,1.25,.45);
-  ear.position.set(side*.91,.02,0);
-  headGroup.add(ear);
-
-  const eye=new THREE.Mesh(
-    new THREE.SphereGeometry(.105,24,24),
-    new THREE.MeshStandardMaterial({
-      color:0x8cefff,emissive:0x126a91,
-      emissiveIntensity:1.2,transparent:true,opacity:.9
-    })
-  );
-  eye.scale.set(1.3,.58,.55);
-  eye.position.set(side*.34,.25,.79);
-  headGroup.add(eye);
-
-  const iris=new THREE.Mesh(
-    new THREE.SphereGeometry(.047,20,20),
-    new THREE.MeshStandardMaterial({color:0x071d35,emissive:0x28cfff,emissiveIntensity:2})
-  );
-  iris.position.set(side*.34,.25,.875);
-  headGroup.add(iris);
-
-  const brow=new THREE.Mesh(new THREE.TorusGeometry(.15,.018,8,24,Math.PI),bright);
-  brow.position.set(side*.34,.39,.78);
-  headGroup.add(brow);
+function speak(text){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="he-IL";
+ speechSynthesis.speak(u);
 }
-const nose=new THREE.Mesh(new THREE.ConeGeometry(.105,.43,32),holo);
-nose.position.set(0,.02,.88);
-nose.rotation.x=-.12;
-headGroup.add(nose);
+document.getElementById("send").onclick=sendMessage;
+input.addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
 
-const noseTip=new THREE.Mesh(new THREE.SphereGeometry(.105,24,24),bright);
-noseTip.scale.set(1,.58,.75);
-noseTip.position.set(0,-.16,.91);
-headGroup.add(noseTip);
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById("mic").onclick=()=>{
+ if(!Speech){addMessage("זיהוי דיבור אינו נתמך בדפדפן הזה.");return}
+ const r=new Speech();
+ r.lang="he-IL";
+ r.onresult=e=>{input.value=e.results[0][0].transcript;sendMessage()};
+ r.onerror=()=>addMessage("לא הצלחתי לזהות דיבור. בדוק הרשאת מיקרופון.");
+ try{r.start()}catch{}
+};
 
-const mouthGroup=new THREE.Group();
-mouthGroup.position.set(0,-.39,.83);
-headGroup.add(mouthGroup);
-const mouthShape=new THREE.Mesh(
-  new THREE.SphereGeometry(.13,24,16),
-  new THREE.MeshBasicMaterial({color:0x03101d,transparent:true,opacity:.9})
-);
-mouthShape.scale.set(1.4,.12,.18);
-mouthGroup.add(mouthShape);
-const lip=new THREE.Mesh(new THREE.TorusGeometry(.13,.018,8,32,Math.PI),bright);
-lip.scale.set(1.35,.45,1);
-mouthGroup.add(lip);
+document.getElementById("memory").onclick=()=>{
+ const m=JSON.parse(localStorage.getItem("jarvis_memory_v2")||"[]");
+ addMessage(m.length?"הזיכרון:\n"+m.join("\n"):"הזיכרון עדיין ריק.");
+};
+document.getElementById("history").onclick=()=>{
+ const h=JSON.parse(localStorage.getItem("jarvis_history_v2")||"[]");
+ addMessage(h.length?"נשמרו "+h.length+" הודעות בהיסטוריה.":"אין עדיין היסטוריה.");
+};
 
-const scanLines=new THREE.Group();
-for(let i=0;i<18;i++) {
-  const y=-.95+i*.105;
-  const width=Math.sqrt(Math.max(.1,1-(y/1.35)**2))*.85;
-  const curve=new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-width,y,.63),
-    new THREE.Vector3(0,y,.88),
-    new THREE.Vector3(width,y,.63)
-  ]);
-  scanLines.add(new THREE.Mesh(
-    new THREE.TubeGeometry(curve,36,.004,5,false),
-    new THREE.MeshBasicMaterial({color:0x50eaff,transparent:true,opacity:.3})
-  ));
+function clock(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
 }
-headGroup.add(scanLines);
+setInterval(clock,1000);clock();
 
-const count=420;
-const positions=new Float32Array(count*3);
-for(let i=0;i<count;i++) {
-  const a=Math.random()*Math.PI*2,r=.9+Math.random()*.65;
-  positions[i*3]=Math.cos(a)*r;
-  positions[i*3+1]=(Math.random()-.5)*2.7;
-  positions[i*3+2]=(Math.random()-.5)*.9;
-}
-const particleGeo=new THREE.BufferGeometry();
-particleGeo.setAttribute("position",new THREE.BufferAttribute(positions,3));
-const particles=new THREE.Points(particleGeo,
-  new THREE.PointsMaterial({color:0x48dfff,size:.012,transparent:true,opacity:.7})
-);
-headGroup.add(particles);
-
-function resize3D() {
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  if(!w||!h)return;
-  renderer.setSize(w,h,false);
-  camera.aspect=w/h;
-  camera.updateProjectionMatrix();
-}
-new ResizeObserver(resize3D).observe(canvas);
-resize3D();
-
-let blink=0,blinkTimer=0;
-const clock3D=new THREE.Clock();
-const eyeMeshes=headGroup.children.filter(x=>x.geometry?.type==="SphereGeometry"&&x.position.z===.79);
-
-function animate() {
-  requestAnimationFrame(animate);
-  const t=clock3D.getElapsedTime();
-  headGroup.rotation.y=Math.sin(t*.25)*.045;
-  headGroup.rotation.x=Math.sin(t*.3)*.018;
-  headGroup.position.y=Math.sin(t*.8)*.025;
-  particles.rotation.y=t*.035;
-  scanLines.position.y=Math.sin(t*.6)*.012;
-  blinkTimer+=.016;
-  if(blinkTimer>4.5+Math.random()*2){blink=1;blinkTimer=0}
-  blink=Math.max(0,blink-.12);
-  eyeMeshes.forEach(e=>e.scale.y=.58*(1-blink*.92));
-  const open=speaking?.12+Math.abs(Math.sin(t*13))*.48:.12;
-  mouthShape.scale.y=open;
-  lip.scale.y=.45+open*.35;
-  renderer.render(scene,camera);
-}
-animate();
-
-/* קול ותשובות */
-function base64ToBlob(base64,type) {
-  const clean=base64.includes(",")?base64.split(",").pop():base64;
-  const bytes=atob(clean);
-  const arr=new Uint8Array(bytes.length);
-  for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);
-  return new Blob([arr],{type});
+for(let i=0;i<35;i++){
+ const p=document.createElement("span");
+ p.className="particle";
+ p.style.left=Math.random()*100+"%";
+ p.style.top=35+Math.random()*65+"%";
+ p.style.setProperty("--duration",4+Math.random()*8+"s");
+ p.style.animationDelay=-Math.random()*10+"s";
+ document.getElementById("particles").appendChild(p);
 }
 
-function resumeWake() {
-  if(!wakeMode||busy||speaking||awaitingCommand)return;
-  clearTimeout(restartTimer);
-  restartTimer=setTimeout(startWakeRecognition,1000);
-}
-
-async function playAudio(blob) {
-  if(currentAudio) {
-    currentAudio.pause();
-    URL.revokeObjectURL(currentAudio.src);
+/* צביעה הולוגרפית של המודל */
+const human=document.getElementById("human");
+human.addEventListener("load",()=>{
+ try{
+  for(const material of human.model.materials){
+   const pbr=material.pbrMetallicRoughness;
+   pbr.setBaseColorFactor([0.025,0.48,0.92,0.72]);
+   pbr.setMetallicFactor(0.72);
+   pbr.setRoughnessFactor(0.2);
+   material.setAlphaMode("BLEND");
+   material.setEmissiveFactor([0.02,0.25,0.65]);
   }
-  const url=URL.createObjectURL(blob);
-  const audio=new Audio(url);
-  currentAudio=audio;
-  audio.onplay=()=>{speaking=true;setStatus("SPEAKING")};
-  audio.onended=()=>{
-    speaking=false;
-    URL.revokeObjectURL(url);
-    setStatus("JARVIS IS READY");
-    resumeWake();
-  };
-  audio.onerror=()=>{
-    speaking=false;
-    URL.revokeObjectURL(url);
-    resumeWake();
-  };
-  await audio.play();
-}
-
-function speakFallback(text) {
-  if(!("speechSynthesis" in window)) {
-    resumeWake();
-    return;
-  }
-  speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang="he-IL";
-  utterance.rate=1;
-  utterance.onstart=()=>{speaking=true;setStatus("SPEAKING")};
-  utterance.onend=()=>{
-    speaking=false;
-    setStatus("JARVIS IS READY");
-    resumeWake();
-  };
-  utterance.onerror=()=>{
-    speaking=false;
-    resumeWake();
-  };
-  speechSynthesis.speak(utterance);
-}
-
-async function sendMessage(text) {
-  text=(text||"").trim();
-  if(!text||busy)return;
-  busy=true;
-  awaitingCommand=false;
-  $("message").value="";
-  addMessage("user",text);
-  history.push({role:"user",text,time:Date.now()});
-  saveStore(HISTORY_KEY,history.slice(-200));
-  $("typing").style.display="block";
-  setStatus("PROCESSING");
-  $("sendBtn").disabled=true;
-
-  const memoryText=memory.length
-    ?"\nמידע שנשמר בזיכרון המשתמש:\n"+memory.map(x=>typeof x==="string"?x:x.text||"").join("\n")
-    :"";
-
-  try {
-    const response=await fetch(API_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:text+memoryText})
-    });
-    if(!response.ok)throw new Error("שגיאת שרת: "+response.status);
-    const data=await response.json();
-    const reply=data.reply||data.response||data.message||"לא התקבלה תשובה מהשרת.";
-    addMessage("ai",reply);
-    history.push({role:"assistant",text:reply,time:Date.now()});
-    saveStore(HISTORY_KEY,history.slice(-200));
-
-    if(data.audio) {
-      try {await playAudio(base64ToBlob(data.audio,"audio/mpeg"))}
-      catch(e){speakFallback(reply)}
-    } else speakFallback(reply);
-
-    if(data.searched&&Array.isArray(data.sources)&&data.sources.length) {
-      const sources=data.sources.map(s=>typeof s==="string"?s:(s.title||s.url||"")).filter(Boolean);
-      if(sources.length)addMessage("ai","מקורות:\n"+sources.join("\n"));
-    }
-  } catch(error) {
-    addMessage("ai","לא הצלחתי להתחבר לשרת. בדוק את האינטרנט ונסה שוב.");
-  } finally {
-    busy=false;
-    $("typing").style.display="none";
-    $("sendBtn").disabled=false;
-    if(!speaking)resumeWake();
-  }
-}
-
-$("sendBtn").onclick=()=>sendMessage($("message").value);
-$("message").addEventListener("keydown",e=>{
-  if(e.key==="Enter")sendMessage($("message").value);
+ }catch(e){console.log("Material adjustment:",e)}
 });
 
-/* זיהוי מילת הפעלה */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* תנועת ראש עדינה */
+let angle=0;
+function animateHead(){
+ angle+=0.003;
+ human.cameraOrbit=(Math.sin(angle)*2)+"deg 78deg 1.8m";
+ requestAnimationFrame(animateHead);
+}
+requestAnimationFrame(animateHead);
 
-function normalizeSpeech(s) {
-  return s.toLowerCase()
-    .replace(/[.,!?،؛]/g," ")
-    .replace(/\s+/g," ")
-    .trim();
-}
-function isWakeWord(s) {
-  const t=normalizeSpeech(s);
-  return t.includes("היי ג'רוויס") ||
-    t.includes("היי ג׳רוויס") ||
-    t.includes("היי ג'ארוויס") ||
-    t.includes("היי ג׳ארוויס") ||
-    t.includes("היי גראוויס") ||
-    t.includes("היי גוויס");
-}
-function removeWakeWord(s) {
-  return s.replace(/היי\s+ג['׳]?(?:רוויס|ארוויס|ראוויס|וויס)/i,"").trim();
-}
-
-function startWakeRecognition() {
-  if(!wakeMode||busy||speaking||awaitingCommand||!SR)return;
-  try {
-    wakeRecognition=new SR();
-    wakeRecognition.lang="he-IL";
-    wakeRecognition.continuous=false;
-    wakeRecognition.interimResults=false;
-    wakeRecognition.maxAlternatives=3;
-
-    wakeRecognition.onresult=e=>{
-      const heard=e.results[0][0].transcript||"";
-      if(!isWakeWord(heard))return;
-      awaitingCommand=true;
-      try{wakeRecognition.stop()}catch(e){}
-      const rest=removeWakeWord(heard);
-      setStatus("I'M LISTENING");
-      if(rest.length>2) {
-        sendMessage(rest);
-      } else {
-        addMessage("ai","כן, אני מקשיב.");
-        startCommandRecognition();
-      }
-    };
-    wakeRecognition.onerror=()=>resumeWake();
-    wakeRecognition.onend=()=>{
-      if(!awaitingCommand)resumeWake();
-    };
-    wakeRecognition.start();
-    setStatus("LISTENING FOR JARVIS");
-  } catch(e) {
-    resumeWake();
-  }
-}
-
-function startCommandRecognition() {
-  if(!SR)return;
-  try {
-    commandRecognition=new SR();
-    commandRecognition.lang="he-IL";
-    commandRecognition.continuous=false;
-    commandRecognition.interimResults=false;
-    commandRecognition.onresult=e=>{
-      const command=e.results[0][0].transcript.trim();
-      awaitingCommand=false;
-      if(command)sendMessage(command);
-      else resumeWake();
-    };
-    commandRecognition.onerror=()=>{
-      awaitingCommand=false;
-      resumeWake();
-    };
-    commandRecognition.onend=()=>{
-      if(awaitingCommand) {
-        awaitingCommand=false;
-        resumeWake();
-      }
-    };
-    commandRecognition.start();
-  } catch(e) {
-    awaitingCommand=false;
-    resumeWake();
-  }
-}
-
-function enableWakeMode() {
-  if(!SR) {
-    addMessage("ai","הדפדפן הזה אינו תומך בזיהוי דיבור. נסה Chrome באנדרואיד.");
-    return;
-  }
-  wakeMode=true;
-  $("micBtn").classList.add("active");
-  $("micBtn").textContent="🟢";
-  awaitingCommand=false;
-  startWakeRecognition();
-}
-function disableWakeMode() {
-  wakeMode=false;
-  awaitingCommand=false;
-  clearTimeout(restartTimer);
-  try{wakeRecognition?.stop()}catch(e){}
-  try{commandRecognition?.stop()}catch(e){}
-  $("micBtn").classList.remove("active");
-  $("micBtn").textContent="🎙";
-  setStatus("JARVIS IS READY");
-}
-$("micBtn").onclick=()=>{
-  if(wakeMode) {
-    disableWakeMode();
-    addMessage("ai","האזנה אוטומטית כובתה.");
-  } else {
-    enableWakeMode();
-    addMessage("ai","האזנה הופעלה. אמור: היי ג'רוויס.");
-  }
-};
-
-/* מסך כיול קול ראשוני */
-function showSetup() {
-  $("voiceSetup").classList.add("show");
-  $("app").style.visibility="hidden";
-  $("installBtn").style.display="none";
-}
-function hideSetup() {
-  $("voiceSetup").classList.remove("show");
-  $("app").style.visibility="visible";
-  $("installBtn").style.display="block";
-}
-function updateSetupUI() {
-  $("setupCount").textContent=`שלב ${setupIndex} מתוך 3`;
-  $("progressFill").style.width=(setupIndex/3*100)+"%";
-  if(setupIndex<3) {
-    $("setupInstruction").textContent="אמור את המשפט הבא בקול רגיל:";
-    $("setupPhrase").textContent="״"+phrases[setupIndex]+"״";
-  } else {
-    $("setupInstruction").textContent="הכיול הושלם בהצלחה.";
-    $("setupPhrase").textContent="JARVIS מוכן להכיר אותך.";
-    $("finishSetupBtn").style.display="inline-block";
-    $("startSetupBtn").style.display="none";
-  }
-}
-async function beginVoiceSetup() {
-  if(!SR) {
-    $("setupResult").textContent="הדפדפן אינו תומך בזיהוי דיבור. אפשר לדלג ולהמשיך.";
-    return;
-  }
-  try {
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    stream.getTracks().forEach(track=>track.stop());
-    $("setupResult").textContent="המיקרופון אושר. מתחילים...";
-    $("startSetupBtn").style.display="none";
-    listenToSetupPhrase();
-  } catch(e) {
-    $("setupResult").textContent="לא התקבלה הרשאת מיקרופון. אפשר לאשר בהגדרות הדפדפן ולנסות שוב.";
-  }
-}
-function listenToSetupPhrase() {
-  if(setupIndex>=3) {
-    updateSetupUI();
-    return;
-  }
-  updateSetupUI();
-  try {
-    setupRecognition=new SR();
-    setupRecognition.lang="he-IL";
-    setupRecognition.continuous=false;
-    setupRecognition.interimResults=false;
-    setupRecognition.onresult=e=>{
-      const result=e.results[0][0].transcript.trim();
-      setupResults.push({expected:phrases[setupIndex],recognized:result});
-      $("setupResult").textContent="זיהיתי: "+result;
-      setupIndex++;
-      setTimeout(listenToSetupPhrase,900);
-    };
-    setupRecognition.onerror=()=>{
-      $("setupResult").textContent="לא הצלחתי לזהות. נסה שוב.";
-      $("startSetupBtn").textContent="נסה שוב";
-      $("startSetupBtn").style.display="inline-block";
-    };
-    setupRecognition.onend=()=>{};
-    setupRecognition.start();
-  } catch(e) {
-    $("setupResult").textContent="לא ניתן להפעיל את המיקרופון כרגע. נסה שוב.";
-    $("startSetupBtn").style.display="inline-block";
-  }
-}
-$("startSetupBtn").onclick=beginVoiceSetup;
-$("finishSetupBtn").onclick=()=>{
-  saveStore(SETUP_KEY,{
-    completed:true,
-    results:setupResults,
-    completedAt:Date.now()
-  });
-  hideSetup();
-  enableWakeMode();
-  addMessage("ai","הכיול הושלם. עכשיו אפשר לומר: היי ג'רוויס.");
-};
-$("skipSetupBtn").onclick=()=>{
-  saveStore(SETUP_KEY,{completed:true,skipped:true,completedAt:Date.now()});
-  hideSetup();
-  addMessage("ai","אפשר להפעיל את ההאזנה באמצעות כפתור המיקרופון.");
-};
-if(!readStore(SETUP_KEY,null)?.completed) {
-  showSetup();
-} else {
-  /* ניסיון להתחיל האזנה אוטומטית בכניסה חוזרת.
-     ייתכן שהדפדפן ידרוש הפעלה ידנית. */
-  setTimeout(()=>{
-    if(SR)enableWakeMode();
-    else setStatus("MICROPHONE NOT SUPPORTED");
-  },1200);
-}
-
-/* זיכרון */
-function openModal(title,html) {
-  $("modalTitle").textContent=title;
-  $("modalContent").innerHTML=html;
-  $("modalOverlay").classList.add("show");
-}
-function closeModal(){$("modalOverlay").classList.remove("show")}
-$("closeModal").onclick=closeModal;
-$("modalOverlay").onclick=e=>{
-  if(e.target===$("modalOverlay"))closeModal();
-};
-
-$("memoryBtn").onclick=()=>{
-  const items=memory.map((m,i)=>`
-    <div class="item">${escapeHTML(typeof m==="string"?m:m.text||"")}
-    <button data-del-m="${i}">מחיקה</button></div>`).join("");
-  openModal("הזיכרון של JARVIS",`
-    ${items||"<p>עדיין אין פריטים בזיכרון.</p>"}
-    <input id="newMemory" placeholder="כתוב משהו לשמירה בזיכרון">
-    <button id="saveMemory">שמור בזיכרון</button>
-  `);
-  $("saveMemory").onclick=()=>{
-    const value=$("newMemory").value.trim();
-    if(!value)return;
-    memory.push({text:value,time:Date.now()});
-    saveStore(MEMORY_KEY,memory);
-    $("memoryBtn").click();
-  };
-  $("modalContent").querySelectorAll("[data-del-m]").forEach(b=>{
-    b.onclick=()=>{
-      memory.splice(+b.dataset.delM,1);
-      saveStore(MEMORY_KEY,memory);
-      $("memoryBtn").click();
-    };
-  });
-};
-
-$("historyBtn").onclick=()=>{
-  const items=history.slice().reverse().slice(0,60).map(m=>`
-    <div class="item"><b>${m.role==="user"?"אתה":"JARVIS"}</b><br>
-    ${escapeHTML(m.text||"")}</div>`).join("");
-  openModal("היסטוריית שיחות",items||"אין עדיין היסטוריה.");
-};
-
-$("reminderBtn").onclick=()=>{
-  const items=reminders.map((r,i)=>`
-    <div class="item">${escapeHTML(r.text)}
-    <br><small>${new Date(r.time).toLocaleString("he-IL")}</small>
-    <button data-del-r="${i}">מחיקה</button></div>`).join("");
-  openModal("תזכורות",`
-    ${items||"<p>אין תזכורות שמורות.</p>"}
-    <input id="reminderText" placeholder="מה להזכיר לך?">
-    <input id="reminderTime" type="datetime-local">
-    <button id="addReminder">הוסף תזכורת</button>
-    <p>התזכורות נבדקות כשהאפליקציה פתוחה.</p>
-  `);
-  $("addReminder").onclick=()=>{
-    const text=$("reminderText").value.trim();
-    const time=new Date($("reminderTime").value).getTime();
-    if(!text||!time||time<Date.now())return alert("בדוק את פרטי התזכורת.");
-    reminders.push({text,time,done:false});
-    saveStore(REMINDER_KEY,reminders);
-    $("reminderBtn").click();
-  };
-  $("modalContent").querySelectorAll("[data-del-r]").forEach(b=>{
-    b.onclick=()=>{
-      reminders.splice(+b.dataset.delR,1);
-      saveStore(REMINDER_KEY,reminders);
-      $("reminderBtn").click();
-    };
-  });
-};
-function checkReminders() {
-  const now=Date.now();
-  reminders.forEach(r=>{
-    if(!r.done&&r.time<=now) {
-      r.done=true;
-      alert("JARVIS — תזכורת:\n"+r.text);
-    }
-  });
-  saveStore(REMINDER_KEY,reminders);
-}
-setInterval(checkReminders,15000);
-
-$("clearBtn").onclick=()=>{
-  if(!confirm("לנקות את השיחה הנוכחית? ההיסטוריה השמורה לא תימחק."))return;
-  $("chat").innerHTML="";
-};
-
-/* התקנת האפליקציה */
+/* התקנה */
 window.addEventListener("beforeinstallprompt",e=>{
-  e.preventDefault();
-  deferredPrompt=e;
+ e.preventDefault();
+ installPrompt=e;
+ document.getElementById("install").textContent="⇩ התקן JARVIS";
 });
-$("installBtn").onclick=async()=>{
-  if(deferredPrompt) {
-    deferredPrompt.prompt();
-    const result=await deferredPrompt.userChoice;
-    if(result.outcome==="accepted") {
-      $("installBtn").textContent="✓ JARVIS הותקן";
-      setTimeout(()=>$("installBtn").style.display="none",1800);
-    }
-    deferredPrompt=null;
-  } else if(window.matchMedia("(display-mode: standalone)").matches) {
-    alert("JARVIS כבר מותקן כאפליקציה!");
-  } else {
-    alert("להתקנת JARVIS:\n1. פתח את האתר ב-Chrome.\n2. לחץ על ⋮.\n3. בחר 'התקנת אפליקציה' או 'הוספה למסך הבית'.\n4. אשר.");
-  }
+document.getElementById("install").onclick=async()=>{
+ if(installPrompt){
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt=null;
+ }else if(window.matchMedia("(display-mode: standalone)").matches){
+  addMessage("JARVIS כבר מותקן במכשיר.");
+ }else{
+  addMessage("להתקנה: פתח את תפריט Chrome ⋮ ובחר 'התקנת אפליקציה' או 'הוספה למסך הבית'.");
+ }
 };
-window.addEventListener("appinstalled",()=>{
-  $("installBtn").textContent="✓ JARVIS הותקן";
-});
 
-/* Service Worker הקיים */
-if("serviceWorker" in navigator) {
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(err=>console.warn("Service Worker:",err));
-  });
+/* שירות PWA */
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ });
 }
 </script>
 </body>
