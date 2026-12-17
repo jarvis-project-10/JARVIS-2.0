@@ -4,69 +4,165 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#020711">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>JARVIS 2.0</title>
+
 <style>
 *{box-sizing:border-box}
-:root{--cyan:#00d9ff;--blue:#087cff;--light:#c8f8ff;--muted:#5da9c2}
+:root{
+ --cyan:#00d9ff;
+ --blue:#087cff;
+ --light:#c8f8ff;
+ --muted:#5da9c2;
+}
 body{
- margin:0;min-height:100vh;overflow-x:hidden;overflow-y:auto;
+ margin:0;min-height:100vh;overflow-x:hidden;
  background:radial-gradient(ellipse at 50% 45%,#092b43 0%,#03121f 38%,#01050c 82%);
  color:var(--light);font-family:Arial,sans-serif
 }
 body:before{
  content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
  background-image:linear-gradient(rgba(0,180,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,.13) 1px,transparent 1px);
- background-size:48px 48px;mask-image:radial-gradient(ellipse,black,transparent 76%)
+ background-size:48px 48px;
+ mask-image:radial-gradient(ellipse,black,transparent 76%)
 }
 body:after{
  content:"";position:fixed;inset:0;pointer-events:none;
  background:radial-gradient(ellipse,transparent 40%,#000 100%)
 }
-.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #0b526c;padding-bottom:14px}
+.app{
+ position:relative;z-index:1;min-height:100vh;
+ display:flex;flex-direction:column;padding:20px
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;border-bottom:1px solid #0b526c;padding-bottom:14px
+}
 .brand{font-size:20px;letter-spacing:6px;text-shadow:0 0 18px var(--cyan);white-space:nowrap}
 .system{font-size:10px;letter-spacing:2px;color:#61b7ce}
-.main{flex:1;display:grid;grid-template-columns:1fr minmax(280px,520px) 1fr;align-items:center;gap:20px}
-.panel{border:1px solid #0a6685;background:linear-gradient(135deg,#06243a99,#03101b88);box-shadow:0 0 25px #008cff18,inset 0 0 25px #008cff0c;padding:18px;min-height:190px;backdrop-filter:blur(8px)}
+.main{
+ flex:1;display:grid;
+ grid-template-columns:1fr minmax(280px,520px) 1fr;
+ align-items:center;gap:20px
+}
+.panel{
+ border:1px solid #0a6685;
+ background:linear-gradient(135deg,#06243a99,#03101b88);
+ box-shadow:0 0 25px #008cff18,inset 0 0 25px #008cff0c;
+ padding:18px;min-height:190px;backdrop-filter:blur(8px)
+}
 .panel-title{font-size:10px;letter-spacing:3px;color:#55c9e8;margin-bottom:18px}
 .metric{font-size:13px;margin:13px 0;color:#a9eaff}
-.metric span{color:#4b9db9;float:left}
+.metric span{color:#4bdbbd;float:left}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
-.face-wrap{position:relative;width:min(68vw,360px);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 0 25px #00bfff55)}
+.face-wrap{
+ position:relative;width:min(68vw,360px);aspect-ratio:1;
+ display:grid;place-items:center;
+ filter:drop-shadow(0 0 25px #00bfff55)
+}
 .ring{position:absolute;border-radius:50%;border:1px solid #00cfff99}
 .r1{inset:3%;border-width:2px;box-shadow:0 0 22px #00cfff44}
 .r2{inset:10%;border-style:dashed;animation:rotate 28s linear infinite}
 .r3{inset:18%;border-width:2px;border-color:#4ceaff55;animation:rotate 18s linear infinite reverse}
 .r4{inset:25%;border-style:dotted;animation:rotate 12s linear infinite}
-.face{position:relative;width:52%;height:66%;filter:drop-shadow(0 0 14px #00cfff);animation:float 4s ease-in-out infinite}
+.face{
+ position:relative;width:58%;height:70%;
+ filter:drop-shadow(0 0 14px #00cfff);
+ animation:float 4s ease-in-out infinite
+}
 .face svg{width:100%;height:100%;overflow:visible}
-.face-line{fill:rgba(0,173,230,.10);stroke:#8af5ff;stroke-width:1.8;stroke-linejoin:round}
-.face-detail{fill:none;stroke:#42dfff;stroke-width:1.7;stroke-linecap:round}
-.eye{fill:#baffff;filter:drop-shadow(0 0 5px #00dfff)}
-.mouth{fill:none;stroke:#a8f8ff;stroke-width:2.5;stroke-linecap:round;transform-origin:100px 159px}
-.scan{position:absolute;left:14%;right:14%;height:2px;top:25%;background:linear-gradient(90deg,transparent,#bafaff,#00cfff,transparent);box-shadow:0 0 14px #00dfff;opacity:.7;animation:scan 3.5s linear infinite;pointer-events:none}
+.face-line{
+ fill:rgba(0,173,230,.10);
+ stroke:#8af5ff;stroke-width:1.8;
+ stroke-linejoin:round
+}
+.face-detail{
+ fill:none;stroke:#42dfff;stroke-width:1.7;
+ stroke-linecap:round;stroke-linejoin:round
+}
+.eye{
+ fill:#caffff;
+ filter:drop-shadow(0 0 6px #00dfff)
+}
+.mouth{
+ fill:none;stroke:#baffff;stroke-width:2.5;
+ stroke-linecap:round;transform-origin:100px 166px
+}
+.scan{
+ position:absolute;left:14%;right:14%;height:2px;top:25%;
+ background:linear-gradient(90deg,transparent,#bafaff,#00cfff,transparent);
+ box-shadow:0 0 14px #00dfff;opacity:.7;
+ animation:scan 3.5s linear infinite;pointer-events:none
+}
 @keyframes rotate{to{transform:rotate(360deg)}}
 @keyframes float{50%{transform:translateY(-7px)}}
-@keyframes scan{0%{top:20%;opacity:0}15%{opacity:.8}85%{opacity:.8}100%{top:78%;opacity:0}}
-.center-label{margin-top:10px;font-size:12px;letter-spacing:5px;color:#8beaff;text-shadow:0 0 12px #00cfff}
+@keyframes scan{
+ 0%{top:20%;opacity:0}
+ 15%{opacity:.8}
+ 85%{opacity:.8}
+ 100%{top:78%;opacity:0}
+}
+.center-label{
+ margin-top:10px;font-size:12px;letter-spacing:5px;
+ color:#8beaff;text-shadow:0 0 12px #00cfff
+}
 .status{margin-top:10px;font-size:11px;color:#69c5df;letter-spacing:2px;text-align:center}
-.response{position:relative;width:min(92%,620px);min-height:74px;max-height:150px;overflow:auto;margin-top:16px;padding:14px 18px;text-align:center;line-height:1.7;font-size:15px;color:#d8faff;background:linear-gradient(135deg,#05243acc,#03101dcc);border:1px solid #0a9bc4;box-shadow:0 0 18px #00aaff22,inset 0 0 18px #00aaff12}
-.response:before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,#a8faff,transparent);animation:bar 3s linear infinite}
-@keyframes bar{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-footer{display:flex;justify-content:center;align-items:center;gap:10px;padding-top:14px;border-top:1px solid #0b526c;flex-wrap:wrap}
+.response{
+ position:relative;width:min(92%,620px);min-height:74px;
+ max-height:150px;overflow:auto;margin-top:16px;padding:14px 18px;
+ text-align:center;line-height:1.7;font-size:15px;color:#d8faff;
+ background:linear-gradient(135deg,#05243acc,#03101dcc);
+ border:1px solid #0a9bc4;
+ box-shadow:0 0 18px #00aaff22,inset 0 0 18px #00aaff12
+}
+.response:before{
+ content:"";position:absolute;left:0;right:0;top:-1px;height:2px;
+ background:linear-gradient(90deg,transparent,#a8faff,transparent);
+ animation:bar 3s linear infinite
+}
+@keyframes bar{
+ 0%{transform:translateX(-100%)}
+ 100%{transform:translateX(100%)}
+}
+footer{
+ display:flex;justify-content:center;align-items:center;
+ gap:10px;padding-top:14px;border-top:1px solid #0b526c;flex-wrap:wrap
+}
 button,input{font:inherit}
-button{border:1px solid #087fa8;color:#a9f2ff;background:#031b2a;padding:12px 18px;cursor:pointer;letter-spacing:.5px;box-shadow:0 0 15px #008cff22}
+button{
+ border:1px solid #087fa8;color:#a9f2ff;background:#031b2a;
+ padding:12px 18px;cursor:pointer;letter-spacing:.5px;
+ box-shadow:0 0 15px #008cff22
+}
 button:hover{background:#07334a}
 button:disabled{opacity:.45;cursor:not-allowed}
-input{width:min(42vw,360px);min-width:120px;background:#03131f;border:1px solid #087fa8;color:white;padding:12px;outline:none}
+input{
+ width:min(42vw,360px);min-width:120px;
+ background:#03131f;border:1px solid #087fa8;
+ color:white;padding:12px;outline:none
+}
 input::placeholder{color:#477d91}
+#install{
+ display:none;border-color:#00d9ff;color:#baffff;
+ box-shadow:0 0 20px #00d9ff44
+}
 .listening .face{filter:drop-shadow(0 0 24px #00eaff)}
 .listening .r1{box-shadow:0 0 45px #00eaff}
 .thinking .r2{animation-duration:3s}
 .speaking .mouth{animation:talk .16s ease-in-out infinite alternate}
 .speaking .face{filter:drop-shadow(0 0 28px #00eaff)}
-@keyframes talk{from{transform:scaleY(.55)}to{transform:scaleY(1.8)}}
-.small-note{font-size:10px;color:#5c9bb1;text-align:center;margin-top:8px;max-width:600px;line-height:1.5}
+@keyframes talk{
+ from{transform:scaleY(.55)}
+ to{transform:scaleY(1.8)}
+}
+.small-note{
+ font-size:10px;color:#5c9bb1;text-align:center;
+ margin-top:8px;max-width:600px;line-height:1.5
+}
 @media(max-width:700px){
  .app{padding:13px}
  .main{display:flex;flex-direction:column;justify-content:center;gap:10px}
@@ -84,12 +180,18 @@ input::placeholder{color:#477d91}
  header .system:nth-child(2){display:none}
 }
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+ *,*:before,*:after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important
+ }
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header>
  <div class="brand">J.A.R.V.I.S</div>
  <div class="system">ARTIFICIAL INTELLIGENCE SYSTEM</div>
@@ -97,62 +199,126 @@ input::placeholder{color:#477d91}
 </header>
 
 <main class="main">
- <section class="panel left">
-  <div class="panel-title">SYSTEM DIAGNOSTICS</div>
-  <div class="metric">CORE <span>ACTIVE</span></div>
-  <div class="metric">AI ENGINE <span>GROQ</span></div>
-  <div class="metric">VOICE ENGINE <span>ELEVENLABS</span></div>
-  <div class="metric">INTERFACE <span>ONLINE</span></div>
- </section>
 
- <section class="center">
-  <div class="face-wrap" id="visual">
-   <div class="ring r1"></div>
-   <div class="ring r2"></div>
-   <div class="ring r3"></div>
-   <div class="ring r4"></div>
-   <div class="face">
-    <svg viewBox="0 0 200 230" role="img" aria-label="פנים הולוגרפיות קירחות">
-     <path class="face-line" d="M100 12 C55 12 39 47 42 91 L48 145 C53 184 73 210 100 218 C127 210 147 184 152 145 L158 91 C161 47 145 12 100 12Z"/>
-     <path class="face-detail" d="M49 77 Q100 45 151 77 M44 104 L30 120 L48 132 M156 104 L170 120 L152 132"/>
-     <path class="face-detail" d="M60 105 Q78 94 91 105 M109 105 Q122 94 140 105"/>
-     <ellipse class="eye" cx="76" cy="108" rx="7" ry="3.5"/>
-     <ellipse class="eye" cx="124" cy="108" rx="7" ry="3.5"/>
-     <path class="face-detail" d="M100 111 L94 145 Q100 150 106 145"/>
-     <path class="face-detail" d="M79 169 Q100 176 121 169"/>
-     <path class="mouth" d="M82 169 Q100 172 118 169"/>
-     <path class="face-detail" d="M64 185 Q100 201 136 185 M70 35 Q100 22 130 35"/>
-     <path class="face-detail" d="M56 82 L62 93 M144 82 L138 93 M55 151 L68 166 M145 151 L132 166"/>
-     <circle cx="100" cy="15" r="3" fill="#baffff"/>
-    </svg>
-   </div>
-   <div class="scan"></div>
-  </div>
+<section class="panel left">
+ <div class="panel-title">SYSTEM DIAGNOSTICS</div>
+ <div class="metric">CORE <span>ACTIVE</span></div>
+ <div class="metric">AI ENGINE <span>GROQ</span></div>
+ <div class="metric">VOICE ENGINE <span>ELEVENLABS</span></div>
+ <div class="metric">INTERFACE <span>ONLINE</span></div>
+</section>
 
-  <div class="center-label">JARVIS 2.0</div>
-  <div class="status" id="status">SYSTEM STANDBY</div>
-  <div class="response" id="answer" aria-live="polite">
-   שלום אדוני. אני JARVIS. אמור "היי גרוויס" כדי להפעיל אותי.
-  </div>
-  <div class="small-note">
-   האזנה רציפה פועלת כשהדפדפן פתוח והמסך פעיל. נדרשת הרשאת מיקרופון.
-  </div>
- </section>
+<section class="center">
 
- <section class="panel right">
-  <div class="panel-title">LIVE SYSTEM STATUS</div>
-  <div class="metric">NETWORK <span id="network">CONNECTED</span></div>
-  <div class="metric">SECURITY <span>ACTIVE</span></div>
-  <div class="metric">VOICE <span id="voiceState">READY</span></div>
-  <div class="metric">MODE <span id="mode">WAKE WORD</span></div>
- </section>
+<div class="face-wrap" id="visual">
+ <div class="ring r1"></div>
+ <div class="ring r2"></div>
+ <div class="ring r3"></div>
+ <div class="ring r4"></div>
+
+ <div class="face">
+  <svg viewBox="0 0 200 230" role="img" aria-label="פנים מצוירות הולוגרפיות">
+
+   <defs>
+    <linearGradient id="headGlow" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0%" stop-color="#62eaff" stop-opacity=".25"/>
+     <stop offset="100%" stop-color="#087cff" stop-opacity=".10"/>
+    </linearGradient>
+   </defs>
+
+   <!-- צוואר -->
+   <path d="M76 181 L72 218 L128 218 L124 181"
+    fill="url(#headGlow)" stroke="#65eaff" stroke-width="1.8"/>
+
+   <!-- אוזניים -->
+   <path d="M44 99 Q27 88 34 119 Q38 136 48 139
+            M156 99 Q173 88 166 119 Q162 136 152 139"
+    fill="url(#headGlow)" stroke="#83f4ff" stroke-width="2"/>
+
+   <!-- ראש קירח -->
+   <path class="face-line" fill="url(#headGlow)"
+    d="M100 13
+       C62 13 43 39 43 82
+       L45 126
+       C47 164 69 190 100 197
+       C131 190 153 164 155 126
+       L157 82
+       C157 39 138 13 100 13Z"/>
+
+   <!-- גבות פשוטות -->
+   <path class="face-detail"
+    d="M59 91 Q76 82 92 91
+       M108 91 Q124 82 141 91"/>
+
+   <!-- עיניים -->
+   <path class="face-detail"
+    d="M59 104 Q76 93 93 104
+       M107 104 Q124 93 141 104"/>
+
+   <ellipse class="eye" cx="76" cy="105" rx="8" ry="4"/>
+   <ellipse class="eye" cx="124" cy="105" rx="8" ry="4"/>
+   <circle cx="76" cy="105" r="2" fill="#ffffff"/>
+   <circle cx="124" cy="105" r="2" fill="#ffffff"/>
+
+   <!-- אף פשוט -->
+   <path class="face-detail"
+    d="M100 108 L95 137 Q100 145 105 137"/>
+
+   <!-- פה -->
+   <path class="face-detail"
+    d="M82 163 Q100 157 118 163"/>
+   <path class="mouth"
+    d="M82 165 Q100 171 118 165"/>
+
+   <!-- סנטר -->
+   <path class="face-detail"
+    d="M73 180 Q100 192 127 180"/>
+
+   <!-- קווי אור -->
+   <path class="face-detail" opacity=".45"
+    d="M52 65 Q100 43 148 65
+       M53 151 L61 164
+       M147 151 L139 164"/>
+
+   <circle cx="100" cy="15" r="2.5" fill="#baffff"/>
+
+  </svg>
+ </div>
+
+ <div class="scan"></div>
+</div>
+
+<div class="center-label">JARVIS 2.0</div>
+<div class="status" id="status">SYSTEM STANDBY</div>
+
+<div class="response" id="answer" aria-live="polite">
+ שלום אדוני. אני JARVIS. אמור "היי גרוויס" כדי להפעיל אותי.
+</div>
+
+<div class="small-note">
+ האזנה רציפה פועלת כשהדפדפן פתוח והמסך פעיל.
+ נדרשת הרשאת מיקרופון.
+</div>
+
+</section>
+
+<section class="panel right">
+ <div class="panel-title">LIVE SYSTEM STATUS</div>
+ <div class="metric">NETWORK <span id="network">CONNECTED</span></div>
+ <div class="metric">SECURITY <span>ACTIVE</span></div>
+ <div class="metric">VOICE <span id="voiceState">READY</span></div>
+ <div class="metric">MODE <span id="mode">WAKE WORD</span></div>
+</section>
+
 </main>
 
 <footer>
+ <button id="install" type="button">התקן JARVIS</button>
  <button id="mic" type="button">הפעל האזנה רציפה</button>
  <input id="message" type="text" placeholder="כתוב פקודה ל-JARVIS...">
  <button id="send" type="button">שלח</button>
 </footer>
+
 </div>
 
 <script>
@@ -213,12 +379,13 @@ function findWakeWord(text){
  const t=cleanTranscript(text);
 
  for(const w of WAKE_WORDS){
-  const i=t.indexOf(cleanTranscript(w));
+  const word=cleanTranscript(w);
+  const i=t.indexOf(word);
 
   if(i>=0){
    return {
     found:true,
-    rest:t.slice(i+cleanTranscript(w).length).trim()
+    rest:t.slice(i+word.length).trim()
    };
   }
  }
@@ -233,7 +400,6 @@ function makeRecognition(){
  if(!Recognition)return null;
 
  const r=new Recognition();
-
  r.lang="he-IL";
  r.interimResults=false;
  r.maxAlternatives=1;
@@ -252,7 +418,6 @@ function makeRecognition(){
  r.onresult=(event)=>{
   for(let i=event.resultIndex;i<event.results.length;i++){
    if(!event.results[i].isFinal)continue;
-
    const transcript=event.results[i][0].transcript.trim();
    handleVoiceText(transcript);
   }
@@ -273,7 +438,6 @@ function makeRecognition(){
  r.onend=()=>{
   if(listeningEnabled&&!busy){
    clearTimeout(restartTimer);
-
    restartTimer=setTimeout(()=>{
     try{recognition.start()}catch(e){}
    },650);
@@ -298,20 +462,19 @@ function startListening(){
  recognition=makeRecognition();
 
  mic.textContent="עצור האזנה";
- mic.disabled=false;
 
  try{
   recognition.start();
  }catch(e){
   answerEl.textContent="לא ניתן להפעיל מיקרופון. בדוק הרשאות.";
   listeningEnabled=false;
+  mic.textContent="הפעל האזנה רציפה";
  }
 }
 
 function stopListening(){
  listeningEnabled=false;
  wakeArmed=false;
-
  clearTimeout(restartTimer);
 
  if(recognition){
@@ -428,9 +591,7 @@ async function askJarvis(message){
 
 function sendText(){
  const message=input.value.trim();
-
  if(!message)return;
-
  input.value="";
  askJarvis(message);
 }
@@ -462,10 +623,42 @@ setInterval(updateClock,1000);
 
 window.addEventListener("load",()=>{
  const greeting=getGreeting();
-
- answerEl.textContent=
-  greeting.he+" | "+greeting.en;
+ answerEl.textContent=greeting.he+" | "+greeting.en;
 });
+
+/* התקנת JARVIS כאפליקציה */
+let installPrompt=null;
+const installButton=document.getElementById("install");
+
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ installPrompt=event;
+ installButton.style.display="inline-block";
+});
+
+installButton.addEventListener("click",async()=>{
+ if(!installPrompt){
+  alert("פתח את תפריט Chrome ובחר התקנת אפליקציה או הוספה למסך הבית.");
+  return;
+ }
+
+ installPrompt.prompt();
+ await installPrompt.userChoice;
+ installPrompt=null;
+ installButton.style.display="none";
+});
+
+window.addEventListener("appinstalled",()=>{
+ installButton.style.display="none";
+});
+
+/* טעינת קובצי האפליקציה */
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .catch(error=>console.error("Service Worker:",error));
+ });
+}
 </script>
 </body>
 </html>
