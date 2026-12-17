@@ -6,484 +6,652 @@
 <meta name="theme-color" content="#020711">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="JARVIS">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>JARVIS 2.0</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>JARVIS AI</title>
+
+<link rel="manifest" href="manifest.json">
 
 <style>
-:root{
-  --cyan:#00e5ff;
-  --blue:#087cff;
-  --light:#d9fbff;
-  --muted:#62a9c6;
-  --panel:rgba(3,23,42,.82);
-  --glow:0 0 25px rgba(0,205,255,.3);
+:root {
+  --cyan: #43dfff;
+  --blue: #168cff;
+  --dark: #020711;
+  --panel: rgba(5, 25, 43, .78);
+  --line: rgba(67, 223, 255, .35);
+  --text: #e9faff;
+  --muted: #8cb9ca;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  overflow-x:hidden;
-  color:var(--light);
-  background:radial-gradient(ellipse at 50% 40%,#103650 0%,#041625 48%,#01050d 100%);
-  font-family:Arial,sans-serif;
+
+* {
+  box-sizing: border-box;
 }
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.2;
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--dark);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, #08233a 0%, #03101e 38%, #020711 75%);
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#app {
+  width: 100%;
+  max-width: 900px;
+  min-height: 100dvh;
+  margin: auto;
+  padding: 14px 14px calc(22px + env(safe-area-inset-bottom));
+  position: relative;
+  isolation: isolate;
+}
+
+#ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
   background-image:
-    linear-gradient(#00aaff20 1px,transparent 1px),
-    linear-gradient(90deg,#00aaff20 1px,transparent 1px);
-  background-size:42px 42px;
-  mask-image:radial-gradient(ellipse,black,transparent 80%);
+    linear-gradient(rgba(42, 174, 220, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 174, 220, .035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
 }
-#holoBackground{
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:0;
+
+.wave {
+  position: absolute;
+  width: 150%;
+  height: 170px;
+  left: -25%;
+  border: 1px solid rgba(47, 205, 255, .15);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 12px rgba(25, 174, 255, .18));
+  animation: waveMove 12s ease-in-out infinite alternate;
 }
-.wave{
-  position:absolute;
-  width:150%;
-  height:35%;
-  left:-25%;
-  border:1px solid #00cfff55;
-  border-radius:50%;
-  filter:drop-shadow(0 0 14px #00bfff);
-  animation:waveMove 12s ease-in-out infinite alternate;
+
+.wave:nth-child(1) { top: 18%; }
+.wave:nth-child(2) { top: 28%; animation-delay: -4s; transform: scaleX(.8); }
+.wave:nth-child(3) { top: 39%; animation-delay: -7s; transform: scaleX(1.1); }
+
+@keyframes waveMove {
+  from { transform: translateX(-3%) scaleY(.8) rotate(-3deg); }
+  to { transform: translateX(3%) scaleY(1.25) rotate(3deg); }
 }
-.wave:nth-child(1){top:15%}
-.wave:nth-child(2){top:38%;animation-delay:-4s}
-.wave:nth-child(3){top:61%;animation-delay:-8s}
-@keyframes waveMove{
-  from{transform:translateY(-25px) rotate(-5deg) scaleX(.9)}
-  to{transform:translateY(25px) rotate(5deg) scaleX(1.1)}
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  top: -5%;
+  background: linear-gradient(90deg, transparent, rgba(51, 220, 255, .5), transparent);
+  box-shadow: 0 0 18px rgba(51, 220, 255, .4);
+  animation: scan 8s linear infinite;
 }
-.app{
-  position:relative;
-  z-index:1;
-  min-height:100vh;
-  padding:18px;
-  display:flex;
-  flex-direction:column;
+
+@keyframes scan {
+  to { top: 105%; }
 }
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding-bottom:14px;
-  border-bottom:1px solid #08708b88;
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 2px 14px;
+  border-bottom: 1px solid rgba(67, 223, 255, .2);
 }
-.brand{
-  font-size:22px;
-  font-weight:bold;
-  letter-spacing:5px;
-  color:#d8fbff;
-  text-shadow:0 0 18px var(--cyan);
+
+.brand {
+  color: var(--cyan);
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px rgba(67, 223, 255, .55);
 }
-.header-info{
-  color:#6fcde7;
-  font-size:11px;
-  letter-spacing:2px;
-  text-align:left;
+
+.system-status {
+  color: #8deecb;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
-.status{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  font-size:11px;
-  color:#70e8bd;
-  margin-top:5px;
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: #4dffc1;
+  box-shadow: 0 0 10px #4dffc1;
 }
-.status-dot{
-  width:7px;height:7px;border-radius:50%;
-  background:#37ffae;
-  box-shadow:0 0 10px #37ffae;
+
+#clock {
+  color: var(--cyan);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  margin-top: 15px;
+  letter-spacing: 2px;
 }
-.clock-area{
-  text-align:center;
-  margin:16px 0 4px;
+
+#date {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  margin-top: 4px;
 }
-#clock{
-  font-size:32px;
-  font-weight:300;
-  letter-spacing:4px;
-  text-shadow:0 0 18px #00cfff;
-  font-variant-numeric:tabular-nums;
+
+#visualArea {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: 8px auto 0;
+  height: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-#date{
-  color:#70b9d2;
-  font-size:13px;
-  margin-top:4px;
+
+#visualArea::before,
+#visualArea::after {
+  content: "";
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border: 1px solid rgba(50, 209, 255, .22);
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(28, 169, 255, .12), inset 0 0 24px rgba(28, 169, 255, .08);
 }
-.face-section{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex:1;
-  min-height:310px;
-  padding:8px 0;
+
+#visualArea::after {
+  width: 320px;
+  height: 320px;
+  border-style: dashed;
+  opacity: .45;
+  animation: rotate 35s linear infinite;
 }
-.face-frame{
-  position:relative;
-  width:min(82vw,340px);
-  aspect-ratio:1/1.12;
-  display:flex;
-  justify-content:center;
-  align-items:center;
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
 }
-.face-frame:before,.face-frame:after{
-  content:"";
-  position:absolute;
-  width:95%;
-  height:95%;
-  border:1px solid #00cfff55;
-  border-radius:50%;
-  box-shadow:0 0 25px #00bfff33,inset 0 0 25px #00bfff22;
-  animation:orbit 14s linear infinite;
+
+.ring {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(41, 194, 255, .11);
+  border-radius: 50%;
+  animation: rotate 50s linear infinite reverse;
 }
-.face-frame:after{
-  width:110%;
-  height:85%;
-  transform:rotateX(65deg);
-  animation:orbit2 10s linear infinite;
+
+.ring::before,
+.ring::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+  top: 16%;
+  left: 17%;
 }
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes orbit2{to{transform:rotateX(65deg) rotate(360deg)}}
-.face-svg{
-  width:78%;
-  height:90%;
-  overflow:visible;
-  filter:drop-shadow(0 0 18px #008dce55);
-  z-index:1;
+
+.ring::after {
+  top: auto;
+  left: auto;
+  bottom: 15%;
+  right: 18%;
 }
-.skin{
-  fill:url(#skinGradient);
-  stroke:#a6d6e5;
-  stroke-width:1.3;
+
+#faceFrame {
+  position: relative;
+  z-index: 2;
+  width: 250px;
+  max-width: 75vw;
+  filter: drop-shadow(0 0 14px rgba(41, 189, 255, .23));
 }
-.face-shadow{fill:#253e55;opacity:.22}
-.eye-white{fill:#071b2c}
-.eye-iris{
-  fill:#08cfff;
-  filter:url(#eyeGlow);
+
+#faceSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
-.eye-pupil{fill:#00121d}
-.eye-light{fill:white;opacity:.9}
-.eyelid{
-  fill:#8cb7c8;
-  transform:scaleY(0);
-  transform-origin:center;
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.7s infinite;
 }
-.eye{
-  animation:eyeBlink 5s infinite;
+
+.eye.right { animation-delay: .12s; }
+
+@keyframes blink {
+  0%, 44%, 48%, 78%, 82%, 100% { transform: scaleY(1); }
+  46%, 80% { transform: scaleY(.07); }
 }
-@keyframes eyeBlink{
-  0%,43%,47%,100%{transform:scaleY(1)}
-  45%{transform:scaleY(.08)}
+
+#mouth {
+  transform-origin: center;
+  transition: transform .08s linear;
 }
-.brow{
-  fill:none;
-  stroke:#607f91;
-  stroke-width:4;
-  stroke-linecap:round;
+
+.speaking #mouth {
+  animation: talk .22s infinite alternate;
 }
-.nose{
-  fill:none;
-  stroke:#9bbdca;
-  stroke-width:2;
-  opacity:.75;
+
+@keyframes talk {
+  from { transform: scaleY(.35); }
+  to { transform: scaleY(1.5); }
 }
-.ear{
-  fill:#9db9c8;
-  stroke:#668b9d;
-  stroke-width:1.5;
+
+.face-glow {
+  animation: faceGlow 4s ease-in-out infinite alternate;
 }
-.mouth{
-  fill:#301c2b;
-  stroke:#e0a7ad;
-  stroke-width:2;
-  transform-box:fill-box;
-  transform-origin:center;
+
+@keyframes faceGlow {
+  from { opacity: .65; }
+  to { opacity: 1; }
 }
-.lips{
-  fill:none;
-  stroke:#d58c9a;
-  stroke-width:2;
+
+#faceLabel {
+  position: absolute;
+  bottom: 2px;
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 9px var(--cyan);
 }
-.speaking .mouth{
-  animation:talk .22s infinite alternate;
+
+#activity {
+  color: #85c9dd;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+  min-height: 18px;
+  margin: 3px 0 12px;
 }
-@keyframes talk{
-  from{transform:scaleY(.25)}
-  to{transform:scaleY(1.7)}
+
+#activity span {
+  animation: pulse 1.3s infinite alternate;
 }
-.face-label{
-  position:absolute;
-  bottom:-8px;
-  font-size:10px;
-  letter-spacing:4px;
-  color:#55cce9;
-  text-shadow:0 0 12px #00bfff;
+
+@keyframes pulse {
+  to { opacity: .35; }
 }
-.scan-line{
-  position:absolute;
-  width:90%;
-  height:2px;
-  background:#00d9ff99;
-  box-shadow:0 0 15px #00d9ff;
-  z-index:2;
-  animation:scan 5s ease-in-out infinite;
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 auto 12px;
+  max-width: 550px;
 }
-@keyframes scan{
-  0%,100%{top:12%;opacity:0}
-  10%,90%{opacity:.8}
-  50%{top:88%}
+
+.hud-box {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 6px;
+  text-align: center;
+  border: 1px solid rgba(67, 223, 255, .2);
+  background: rgba(3, 25, 43, .48);
+  border-radius: 7px;
 }
-.info-row{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin:12px 0;
+
+.hud-box strong {
+  display: block;
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 1px;
 }
-.info-box{
-  background:rgba(0,35,57,.65);
-  border:1px solid #087b9b66;
-  border-radius:12px;
-  padding:10px 5px;
-  text-align:center;
+
+.hud-box small {
+  display: block;
+  color: #7ca9bb;
+  font-size: 9px;
+  margin-top: 4px;
 }
-.info-box strong{
-  display:block;
-  color:#00dfff;
-  font-size:13px;
-  margin-bottom:4px;
+
+.waveform {
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0 auto 13px;
 }
-.info-box span{
-  color:#78abc0;
-  font-size:10px;
+
+.waveform i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--cyan);
+  opacity: .65;
 }
-.panel{
-  background:var(--panel);
-  border:1px solid #087b9b88;
-  border-radius:16px;
-  box-shadow:var(--glow);
-  padding:14px;
-  margin-top:12px;
+
+.speaking .waveform i {
+  animation: bars .45s ease-in-out infinite alternate;
 }
-.panel-title{
-  color:#00dfff;
-  font-size:12px;
-  letter-spacing:2px;
-  margin-bottom:10px;
+
+.waveform i:nth-child(2n) { animation-delay: -.2s; }
+.waveform i:nth-child(3n) { animation-delay: -.35s; }
+
+@keyframes bars {
+  to { height: 23px; opacity: 1; }
 }
-#chat{
-  height:190px;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-  padding:3px;
-  scroll-behavior:smooth;
+
+#searchPanel {
+  display: none;
+  width: 100%;
+  max-width: 570px;
+  margin: 0 auto 14px;
+  padding: 12px;
+  border: 1px solid rgba(67, 223, 255, .42);
+  border-radius: 10px;
+  background: rgba(3, 19, 34, .82);
+  box-shadow: 0 0 22px rgba(24, 176, 255, .12), inset 0 0 20px rgba(24, 176, 255, .045);
+  backdrop-filter: blur(12px);
 }
-.message{
-  max-width:90%;
-  padding:10px 12px;
-  border-radius:12px;
-  font-size:13px;
-  line-height:1.5;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+
+#searchPanel.visible { display: block; }
+
+.search-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(67, 223, 255, .2);
 }
-.message.jarvis{
-  align-self:flex-start;
-  background:#06334b;
-  border:1px solid #087ca0;
+
+#searchStatus {
+  color: #8cb9ca;
+  font-size: 10px;
+  margin: 9px 0;
 }
-.message.user{
-  align-self:flex-end;
-  background:#073d70;
-  border:1px solid #087cff;
+
+.search-result {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(67, 223, 255, .12);
 }
-.message small{
-  display:block;
-  font-size:9px;
-  opacity:.55;
-  margin-top:4px;
+
+.search-result:last-child { border-bottom: 0; }
+
+.search-result a {
+  color: #76e6ff;
+  font-size: 12px;
+  text-decoration: none;
 }
-.input-row{
-  display:flex;
-  gap:8px;
-  margin-top:12px;
+
+.search-result a:active { color: white; }
+
+.search-result p {
+  color: #a8c6d2;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 5px 0 0;
 }
-#userInput{
-  flex:1;
-  min-width:0;
-  border:1px solid #087b9b;
-  border-radius:12px;
-  padding:13px;
-  color:white;
-  background:#031522;
-  outline:none;
-  font-size:14px;
-  direction:rtl;
+
+#chat {
+  width: 100%;
+  max-width: 570px;
+  height: 220px;
+  overflow-y: auto;
+  margin: 0 auto 12px;
+  padding: 12px;
+  border: 1px solid rgba(67, 223, 255, .23);
+  border-radius: 10px;
+  background: rgba(2, 13, 25, .72);
+  scroll-behavior: smooth;
 }
-#userInput:focus{border-color:#00dfff;box-shadow:0 0 12px #00bfff55}
-button{
-  border:1px solid #079ac0;
-  background:linear-gradient(135deg,#07517a,#06304d);
-  color:#dffaff;
-  border-radius:11px;
-  padding:11px 14px;
-  font-size:13px;
-  cursor:pointer;
-  transition:.2s;
+
+.message {
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-button:active{transform:scale(.95)}
-button:disabled{opacity:.45}
-.send-btn{background:linear-gradient(135deg,#087cff,#00517e)}
-.voice-btn{min-width:48px;font-size:18px}
-.tools{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin-top:12px;
+
+.message.user { color: #a7dfff; }
+.message.jarvis { color: #e4f8ff; }
+
+.message .who {
+  display: block;
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+  margin-bottom: 3px;
 }
-.tool-btn{
-  padding:12px 4px;
-  font-size:11px;
-  background:#05253a;
+
+#inputArea {
+  max-width: 570px;
+  margin: auto;
 }
-.tool-btn span{
-  display:block;
-  font-size:17px;
-  margin-bottom:5px;
+
+#messageInput {
+  width: 100%;
+  min-height: 48px;
+  max-height: 120px;
+  resize: vertical;
+  color: white;
+  background: rgba(4, 22, 38, .9);
+  border: 1px solid rgba(67, 223, 255, .42);
+  border-radius: 9px;
+  padding: 13px;
+  outline: none;
+  direction: rtl;
 }
-#reminders{
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  font-size:12px;
+
+#messageInput:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(67, 223, 255, .16);
 }
-.reminder{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:9px;
-  background:#06283b;
-  border-radius:9px;
-  border:1px solid #08718a;
+
+#sendButton {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 44px;
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  background: linear-gradient(100deg, rgba(4, 93, 142, .8), rgba(8, 48, 79, .9));
+  color: white;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
-.reminder button{padding:5px 9px;font-size:11px}
-footer{
-  text-align:center;
-  padding:18px 0 6px;
-  color:#3f849e;
-  font-size:10px;
-  letter-spacing:2px;
+
+#sendButton:disabled {
+  opacity: .5;
 }
-#toast{
-  position:fixed;
-  z-index:20;
-  bottom:20px;
-  left:50%;
-  transform:translate(-50%,20px);
-  opacity:0;
-  pointer-events:none;
-  background:#06354c;
-  border:1px solid #00cfff;
-  color:#e5fbff;
-  padding:12px 18px;
-  border-radius:12px;
-  font-size:12px;
-  transition:.3s;
-  max-width:90%;
-  text-align:center;
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  max-width: 570px;
+  margin: 10px auto;
 }
-#toast.show{opacity:1;transform:translate(-50%,0)}
-.modal{
-  position:fixed;
-  inset:0;
-  z-index:30;
-  background:#000b;
-  display:none;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
+
+.control {
+  min-height: 42px;
+  color: #aeeeff;
+  background: rgba(5, 31, 51, .75);
+  border: 1px solid rgba(67, 223, 255, .25);
+  border-radius: 7px;
+  font-size: 11px;
 }
-.modal.show{display:flex}
-.modal-card{
-  width:100%;
-  max-width:380px;
-  padding:20px;
-  background:#041b2b;
-  border:1px solid #00bfe8;
-  border-radius:16px;
-  box-shadow:0 0 35px #008dce55;
+
+.control:active {
+  background: rgba(16, 105, 145, .65);
 }
-.modal-card h3{color:#00dfff;margin-top:0}
-.modal-card p{font-size:13px;color:#9ac8d8;line-height:1.5}
-.modal-card button{margin-top:12px}
-@media(min-width:700px){
-  .app{max-width:650px;margin:auto}
-  .face-frame{width:340px}
-  #chat{height:230px}
+
+#bottomStatus {
+  color: #608a9b;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 13px;
 }
-@media(max-height:740px){
-  .face-section{min-height:260px}
-  .face-frame{width:min(68vw,280px)}
-  #chat{height:145px}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  padding: 20px;
+  background: rgba(0, 5, 12, .82);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.open { display: flex; }
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 80dvh;
+  overflow: auto;
+  padding: 18px;
+  background: #061827;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(35, 184, 255, .16);
+}
+
+.modal-card h3 {
+  color: var(--cyan);
+  margin-top: 0;
+}
+
+.modal-card input,
+.modal-card textarea {
+  width: 100%;
+  padding: 11px;
+  margin: 6px 0;
+  color: white;
+  background: #03101c;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.modal-card button {
+  padding: 10px 13px;
+  margin: 5px 3px 0 0;
+  color: white;
+  background: #075078;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.reminder-item {
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(67, 223, 255, .15);
+  font-size: 12px;
+}
+
+.reminder-item button {
+  float: left;
+  padding: 4px 7px;
+  font-size: 10px;
+}
+
+@media (max-width: 430px) {
+  #app { padding-left: 10px; padding-right: 10px; }
+  #visualArea { height: 315px; }
+  #visualArea::before { width: 260px; height: 260px; }
+  #visualArea::after { width: 285px; height: 285px; }
+  .ring { width: 305px; height: 305px; }
+  #faceFrame { width: 225px; }
+  #chat { height: 190px; }
+  .brand { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 </style>
 </head>
 
 <body>
-<div id="holoBackground">
+<div id="ambient">
   <div class="wave"></div>
   <div class="wave"></div>
   <div class="wave"></div>
+  <div class="scanline"></div>
 </div>
 
-<div class="app">
+<main id="app">
+
 <header>
-  <div>
-    <div class="brand">J.A.R.V.I.S</div>
-    <div class="status">
-      <span class="status-dot"></span>
-      <span id="connectionStatus">SYSTEM ONLINE</span>
-    </div>
-  </div>
-  <div class="header-info">
-    PERSONAL AI<br>
-    VERSION 2.0
+  <div class="brand">J.A.R.V.I.S</div>
+  <div class="system-status">
+    <span class="status-dot"></span> SYSTEM ONLINE
   </div>
 </header>
 
-<section class="clock-area">
-  <div id="clock">00:00:00</div>
-  <div id="date">טוען תאריך...</div>
-</section>
+<div id="clock">00:00:00</div>
+<div id="date"></div>
 
-<section class="face-section">
-  <div class="face-frame" id="faceFrame">
-    <div class="scan-line"></div>
-    <svg class="face-svg" viewBox="0 0 300 350" role="img" aria-label="פנים הולוגרפיות">
+<section id="visualArea">
+  <div class="ring"></div>
+
+  <div id="faceFrame">
+    <svg id="faceSvg" viewBox="0 0 300 370" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="skinGradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#d7e5e9"/>
-          <stop offset="45%" stop-color="#9ebbc9"/>
-          <stop offset="100%" stop-color="#526f83"/>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f2c9ad"/>
+          <stop offset=".35" stop-color="#dcae94"/>
+          <stop offset=".72" stop-color="#b77f70"/>
+          <stop offset="1" stop-color="#754d4d"/>
         </linearGradient>
+
+        <linearGradient id="skinLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f6d6bd"/>
+          <stop offset="1" stop-color="#b77e70"/>
+        </linearGradient>
+
+        <linearGradient id="neck" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c99580"/>
+          <stop offset=".5" stop-color="#e0b29a"/>
+          <stop offset="1" stop-color="#805b55"/>
+        </linearGradient>
+
+        <radialGradient id="iris">
+          <stop offset="0" stop-color="#e4ffff"/>
+          <stop offset=".18" stop-color="#66edff"/>
+          <stop offset=".55" stop-color="#159be9"/>
+          <stop offset="1" stop-color="#07509b"/>
+        </radialGradient>
+
+        <radialGradient id="faceLight">
+          <stop offset="0" stop-color="#ffe1c8" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#d79e89" stop-opacity="0"/>
+        </radialGradient>
+
         <filter id="eyeGlow">
-          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feGaussianBlur stdDeviation="3" result="blur"/>
           <feMerge>
             <feMergeNode in="blur"/>
             <feMergeNode in="SourceGraphic"/>
@@ -491,862 +659,914 @@ footer{
         </filter>
       </defs>
 
-      <!-- אוזניים -->
-      <path class="ear" d="M55 145 Q25 120 30 175 Q34 210 65 205Z"/>
-      <path class="ear" d="M245 145 Q275 120 270 175 Q266 210 235 205Z"/>
+      <!-- Neck and shoulders -->
+      <path d="M80 330 Q92 306 119 302 L181 302 Q210 307 222 330
+               L260 370 L40 370 Z"
+            fill="url(#neck)" stroke="#9e7469" stroke-width="1"/>
 
-      <!-- ראש קירח -->
-      <path class="skin" d="
-        M150 22
-        C78 22 55 75 58 145
-        C60 222 91 293 150 318
-        C209 293 240 222 242 145
-        C245 75 222 22 150 22Z"/>
+      <path d="M118 291 L115 328 Q150 350 185 328 L181 291 Z"
+            fill="url(#skin)"/>
 
-      <!-- הצללות פנים -->
-      <path class="face-shadow" d="M150 25 C205 35 225 80 225 150
-        C225 220 195 278 150 310 C185 250 190 100 150 25Z"/>
-      <path class="face-shadow" d="M65 160 Q75 240 110 280 Q85 240 88 160Z"/>
+      <!-- Ears -->
+      <path d="M70 151 Q44 130 48 171 Q51 208 77 213 L84 185 Z"
+            fill="url(#skin)" stroke="#9d7067" stroke-width="2"/>
+      <path d="M230 151 Q256 130 252 171 Q249 208 223 213 L216 185 Z"
+            fill="url(#skin)" stroke="#9d7067" stroke-width="2"/>
 
-      <!-- גבות -->
-      <path class="brow" d="M82 119 Q108 103 132 118"/>
-      <path class="brow" d="M168 118 Q192 103 218 119"/>
+      <path d="M65 165 Q55 155 60 184 Q65 199 73 194"
+            fill="none" stroke="#a6756b" stroke-width="3"/>
+      <path d="M235 165 Q245 155 240 184 Q235 199 227 194"
+            fill="none" stroke="#a6756b" stroke-width="3"/>
 
-      <!-- עיניים -->
+      <!-- Head silhouette -->
+      <path d="M150 24
+        C91 24 64 62 64 125
+        L67 184
+        C69 251 99 299 150 311
+        C201 299 231 251 233 184
+        L236 125
+        C236 62 209 24 150 24 Z"
+        fill="url(#skin)" stroke="#b98878" stroke-width="1.5"/>
+
+      <!-- Face light -->
+      <ellipse cx="150" cy="160" rx="75" ry="125" fill="url(#faceLight)"/>
+
+      <!-- Forehead shading -->
+      <path d="M78 112 Q100 62 150 63 Q200 62 222 112"
+            fill="none" stroke="#f7d2b8" stroke-opacity=".45" stroke-width="9"/>
+
+      <!-- Brow shadows -->
+      <path d="M86 139 Q109 123 133 137"
+            fill="none" stroke="#815d56" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+      <path d="M167 137 Q191 123 214 139"
+            fill="none" stroke="#815d56" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+
+      <!-- Eye whites -->
       <g class="eye">
-        <ellipse class="eye-white" cx="108" cy="145" rx="25" ry="13"/>
-        <circle class="eye-iris" cx="108" cy="145" r="9"/>
-        <circle class="eye-pupil" cx="108" cy="145" r="4"/>
-        <circle class="eye-light" cx="111" cy="141" r="2.5"/>
-        <path class="eyelid" d="M82 145 Q108 117 134 145 Q108 135 82 145Z"/>
-      </g>
-      <g class="eye">
-        <ellipse class="eye-white" cx="192" cy="145" rx="25" ry="13"/>
-        <circle class="eye-iris" cx="192" cy="145" r="9"/>
-        <circle class="eye-pupil" cx="192" cy="145" r="4"/>
-        <circle class="eye-light" cx="195" cy="141" r="2.5"/>
-        <path class="eyelid" d="M166 145 Q192 117 218 145 Q192 135 166 145Z"/>
+        <path d="M83 155 Q106 135 133 154 Q108 177 83 155 Z"
+              fill="#f1e8df" stroke="#855f5b" stroke-width="2"/>
+        <ellipse cx="108" cy="155" rx="11" ry="12" fill="url(#iris)" filter="url(#eyeGlow)"/>
+        <ellipse cx="108" cy="155" rx="4.5" ry="7" fill="#071b35"/>
+        <circle cx="104" cy="150" r="3" fill="white"/>
       </g>
 
-      <!-- אף -->
-      <path class="nose" d="M150 148 Q145 180 137 205 Q150 218 164 205"/>
-      <path class="nose" d="M137 205 Q150 212 164 205"/>
+      <g class="eye right">
+        <path d="M167 154 Q194 135 217 155 Q192 177 167 154 Z"
+              fill="#f1e8df" stroke="#855f5b" stroke-width="2"/>
+        <ellipse cx="192" cy="155" rx="11" ry="12" fill="url(#iris)" filter="url(#eyeGlow)"/>
+        <ellipse cx="192" cy="155" rx="4.5" ry="7" fill="#071b35"/>
+        <circle cx="188" cy="150" r="3" fill="white"/>
+      </g>
 
-      <!-- לחיים -->
-      <path class="nose" d="M77 190 Q90 210 112 207"/>
-      <path class="nose" d="M223 190 Q210 210 188 207"/>
+      <!-- Eyelids -->
+      <path d="M82 154 Q108 132 135 153"
+            fill="none" stroke="#795651" stroke-width="3" stroke-linecap="round"/>
+      <path d="M165 153 Q192 132 219 154"
+            fill="none" stroke="#795651" stroke-width="3" stroke-linecap="round"/>
 
-      <!-- פה -->
-      <path class="mouth" id="mouthShape"
-        d="M119 248 Q150 238 181 248 Q150 263 119 248Z"/>
-      <path class="lips" d="M119 248 Q150 238 181 248"/>
+      <!-- Nose bridge and tip -->
+      <path d="M148 153 Q143 183 133 207 Q132 218 150 220 Q168 218 167 207 Q157 183 152 153"
+            fill="url(#skinLight)" opacity=".8"/>
 
-      <!-- סנטר -->
-      <path class="nose" d="M112 278 Q150 298 188 278" opacity=".45"/>
+      <path d="M133 209 Q119 219 132 228 Q150 237 168 228 Q181 219 167 209"
+            fill="#d6a18b" stroke="#986c63" stroke-width="1.5"/>
+
+      <path d="M137 226 Q150 232 163 226"
+            fill="none" stroke="#885d58" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Cheeks -->
+      <ellipse cx="94" cy="211" rx="22" ry="13" fill="#e6a18e" opacity=".18"/>
+      <ellipse cx="206" cy="211" rx="22" ry="13" fill="#e6a18e" opacity=".18"/>
+
+      <!-- Philtrum -->
+      <path d="M145 235 L143 249 M155 235 L157 249"
+            stroke="#986d63" stroke-opacity=".4" stroke-width="1.5"/>
+
+      <!-- Lips and animated mouth -->
+      <g id="mouth">
+        <path d="M119 260 Q135 248 150 254 Q165 248 181 260
+                 Q165 272 150 269 Q135 272 119 260 Z"
+              fill="#9e5e5d" stroke="#784b4b" stroke-width="1.5"/>
+        <path d="M124 260 Q150 265 176 260"
+              fill="none" stroke="#e4a09a" stroke-width="2"/>
+      </g>
+
+      <!-- Jaw and chin shading -->
+      <path d="M93 253 Q110 292 150 300 Q190 292 207 253"
+            fill="none" stroke="#8b5e58" stroke-opacity=".35" stroke-width="3"/>
+
+      <path d="M127 290 Q150 298 173 290"
+            fill="none" stroke="#f0c0a6" stroke-opacity=".4" stroke-width="3"/>
+
+      <!-- Subtle facial highlights -->
+      <path class="face-glow" d="M88 185 Q91 205 99 218"
+            fill="none" stroke="#ffe0c6" stroke-opacity=".4" stroke-width="3"/>
+      <path class="face-glow" d="M212 185 Q209 205 201 218"
+            fill="none" stroke="#ffe0c6" stroke-opacity=".4" stroke-width="3"/>
     </svg>
-    <div class="face-label">ARTIFICIAL INTELLIGENCE</div>
   </div>
+
+  <div id="faceLabel">JARVIS HOLOGRAPHIC INTERFACE</div>
 </section>
 
-<section class="info-row">
-  <div class="info-box">
-    <strong id="systemState">READY</strong>
-    <span>מערכת</span>
-  </div>
-  <div class="info-box">
-    <strong id="memoryCount">0</strong>
-    <span>זיכרונות</span>
-  </div>
-  <div class="info-box">
-    <strong id="reminderCount">0</strong>
-    <span>תזכורות</span>
-  </div>
-</section>
+<div id="activity"><span>● SYSTEM STANDBY</span></div>
 
-<section class="panel">
-  <div class="panel-title">COMMUNICATION TERMINAL</div>
-  <div id="chat">
-    <div class="message jarvis">
-      שלום. אני JARVIS, המערכת האישית שלך.
-      איך אוכל לעזור לך היום?
-    </div>
+<div class="hud-row">
+  <div class="hud-box">
+    <strong>AI CORE</strong>
+    <small>ONLINE</small>
   </div>
-  <div class="input-row">
-    <input id="userInput" type="text" placeholder="כתוב הודעה ל-JARVIS..." autocomplete="off">
-    <button class="voice-btn" id="voiceButton" title="דיבור">🎙️</button>
-    <button class="send-btn" id="sendButton">שלח</button>
+  <div class="hud-box">
+    <strong>VOICE</strong>
+    <small id="voiceStatus">READY</small>
   </div>
-</section>
-
-<section class="tools">
-  <button class="tool-btn" id="memoryButton"><span>🧠</span>זיכרון</button>
-  <button class="tool-btn" id="reminderButton"><span>⏰</span>תזכורת</button>
-  <button class="tool-btn" id="clearButton"><span>🗑️</span>ניקוי צ'אט</button>
-  <button class="tool-btn" id="installButton"><span>📲</span>התקנה</button>
-</section>
-
-<section class="panel">
-  <div class="panel-title">ACTIVE REMINDERS</div>
-  <div id="reminders">
-    <div style="color:#6b9db1">אין כרגע תזכורות פעילות</div>
+  <div class="hud-box">
+    <strong>NETWORK</strong>
+    <small id="networkStatus">CONNECTED</small>
   </div>
-</section>
-
-<footer>JARVIS 2.0 · ADVANCED PERSONAL ASSISTANT</footer>
 </div>
 
-<div id="toast"></div>
+<div class="waveform" id="waveform">
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i>
+</div>
 
+<section id="searchPanel">
+  <div class="search-heading">
+    <span>◈ LIVE WEB SEARCH</span>
+    <span id="searchTag">WIKIPEDIA</span>
+  </div>
+  <div id="searchStatus">ממתין לחיפוש...</div>
+  <div id="searchResults"></div>
+</section>
+
+<section id="chat" aria-live="polite">
+  <div class="message jarvis">
+    <span class="who">JARVIS</span>
+    שלום. המערכת פעילה ומוכנה לפקודתך.
+  </div>
+</section>
+
+<section id="inputArea">
+  <textarea id="messageInput" rows="2"
+    placeholder="כתוב הודעה ל-JARVIS..."></textarea>
+  <button id="sendButton">שלח פקודה</button>
+</section>
+
+<div class="controls">
+  <button class="control" id="micButton">🎙 מיקרופון</button>
+  <button class="control" id="memoryButton">זיכרון</button>
+  <button class="control" id="reminderButton">תזכורות</button>
+  <button class="control" id="clearButton">נקה שיחה</button>
+</div>
+
+<div id="bottomStatus">JARVIS AI SYSTEM · PERSONAL ASSISTANT</div>
+
+</main>
+
+<!-- MEMORY MODAL -->
 <div class="modal" id="memoryModal">
   <div class="modal-card">
-    <h3>🧠 הזיכרון של JARVIS</h3>
-    <p id="memoryText">אין עדיין זיכרונות שמורים.</p>
-    <button id="closeMemory">סגור</button>
-    <button id="clearMemory">מחק זיכרון</button>
+    <h3>הזיכרון של JARVIS</h3>
+    <textarea id="memoryInput" rows="6"
+      placeholder="מידע ש-JARVIS צריך לזכור..."></textarea>
+    <button id="saveMemory">שמור זיכרון</button>
+    <button class="closeModal">סגור</button>
+  </div>
+</div>
+
+<!-- REMINDERS MODAL -->
+<div class="modal" id="reminderModal">
+  <div class="modal-card">
+    <h3>תזכורות</h3>
+    <input id="reminderText" placeholder="מה להזכיר לך?">
+    <label>תאריך ושעה:</label>
+    <input id="reminderDate" type="datetime-local">
+    <button id="addReminder">הוסף תזכורת</button>
+    <div id="reminderList"></div>
+    <button class="closeModal">סגור</button>
   </div>
 </div>
 
 <script>
 "use strict";
 
-/* ================================
-   CONFIGURATION
-================================ */
+// ============================================
+// CONFIGURATION
+// ============================================
 
 const API_URL =
-"https://jarvis-ai1.reuvennfarhi12.workers.dev/";
+  "https://jarvis-ai1.reuvennfarhi12.workers.dev/";
 
+const HISTORY_KEY = "jarvis_history_v2";
 const MEMORY_KEY = "jarvis_memory_v2";
 const REMINDERS_KEY = "jarvis_reminders_v2";
-const HISTORY_KEY = "jarvis_history_v2";
 
-let memory = loadJSON(MEMORY_KEY, []);
-let reminders = loadJSON(REMINDERS_KEY, []);
-let history = loadJSON(HISTORY_KEY, []);
+let history = loadStorage(HISTORY_KEY, []);
+let reminders = loadStorage(REMINDERS_KEY, []);
+let memory = loadStorage(MEMORY_KEY, "");
 let isBusy = false;
+let currentAudio = null;
 let recognition = null;
-let deferredInstallPrompt = null;
-let reminderTimer = null;
 
-/* ================================
-   BASIC HELPERS
-================================ */
+// ============================================
+// ELEMENTS
+// ============================================
 
-function loadJSON(key, fallback){
-  try{
-    const value = JSON.parse(localStorage.getItem(key));
-    return value ?? fallback;
-  }catch(error){
+const chat = document.getElementById("chat");
+const messageInput = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+const activity = document.getElementById("activity");
+const searchPanel = document.getElementById("searchPanel");
+const searchStatus = document.getElementById("searchStatus");
+const searchResults = document.getElementById("searchResults");
+const visualArea = document.getElementById("visualArea");
+const voiceStatus = document.getElementById("voiceStatus");
+
+// ============================================
+// STORAGE
+// ============================================
+
+function loadStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    console.error("Storage error:", error);
     return fallback;
   }
 }
 
-function saveJSON(key, value){
-  try{
+function saveStorage(key, value) {
+  try {
     localStorage.setItem(key, JSON.stringify(value));
-  }catch(error){
-    console.warn("Storage error:", error);
+  } catch (error) {
+    console.error("Could not save:", error);
   }
 }
 
-function toast(message){
-  const element = document.getElementById("toast");
-  element.textContent = message;
-  element.classList.add("show");
-  setTimeout(()=>element.classList.remove("show"),2800);
-}
+// ============================================
+// CLOCK AND DATE
+// ============================================
 
-function setState(text){
-  document.getElementById("systemState").textContent = text;
-}
-
-function updateClock(){
+function updateClock() {
   const now = new Date();
 
   document.getElementById("clock").textContent =
-    now.toLocaleTimeString("he-IL",{
-      hour:"2-digit",
-      minute:"2-digit",
-      second:"2-digit",
-      hour12:false
+    now.toLocaleTimeString("he-IL", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
     });
 
   document.getElementById("date").textContent =
-    now.toLocaleDateString("he-IL",{
-      weekday:"long",
-      day:"numeric",
-      month:"long",
-      year:"numeric"
+    now.toLocaleDateString("he-IL", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
     });
 }
 
-setInterval(updateClock,1000);
 updateClock();
+setInterval(updateClock, 1000);
 
-/* ================================
-   CHAT DISPLAY
-================================ */
+// ============================================
+// CHAT DISPLAY
+// ============================================
 
-const chatElement = document.getElementById("chat");
-
-function addMessage(text, type, save=true){
+function addMessage(sender, text) {
   const message = document.createElement("div");
-  message.className = "message " + type;
-  message.textContent = text;
+  message.className =
+    "message " + (sender === "user" ? "user" : "jarvis");
 
-  const time = document.createElement("small");
-  time.textContent = new Date().toLocaleTimeString("he-IL",{
-    hour:"2-digit",
-    minute:"2-digit"
-  });
+  const who = document.createElement("span");
+  who.className = "who";
+  who.textContent = sender === "user" ? "YOU" : "JARVIS";
 
-  message.appendChild(time);
-  chatElement.appendChild(message);
-  chatElement.scrollTop = chatElement.scrollHeight;
+  const content = document.createElement("div");
+  content.textContent = text;
 
-  if(save){
-    history.push({
-      text,
-      type,
-      time:Date.now()
-    });
+  message.appendChild(who);
+  message.appendChild(content);
+  chat.appendChild(message);
 
-    if(history.length > 100){
-      history = history.slice(-100);
-    }
-
-    saveJSON(HISTORY_KEY,history);
-  }
+  chat.scrollTop = chat.scrollHeight;
 }
 
-function restoreHistory(){
-  if(!Array.isArray(history)) history=[];
+function saveHistory() {
+  saveStorage(HISTORY_KEY, history.slice(-40));
+}
 
-  if(history.length){
-    chatElement.innerHTML="";
-    history.slice(-40).forEach(item=>{
-      const message = document.createElement("div");
-      message.className = "message " +
-        (item.type === "user" ? "user" : "jarvis");
-      message.textContent = item.text;
+function restoreHistory() {
+  if (!Array.isArray(history)) history = [];
 
-      const time = document.createElement("small");
-      time.textContent = item.time
-        ? new Date(item.time).toLocaleTimeString("he-IL",{
-            hour:"2-digit",
-            minute:"2-digit"
-          })
-        : "";
+  history.slice(-30).forEach(item => {
+    if (!item || !item.role || !item.content) return;
 
-      message.appendChild(time);
-      chatElement.appendChild(message);
-    });
-  }
-
-  chatElement.scrollTop=chatElement.scrollHeight;
+    addMessage(
+      item.role === "user" ? "user" : "jarvis",
+      item.content
+    );
+  });
 }
 
 restoreHistory();
 
-/* ================================
-   FACE ANIMATION
-================================ */
+// ============================================
+// ACTIVITY DISPLAY
+// ============================================
 
-function setSpeaking(active){
-  document.getElementById("faceFrame")
-    .classList.toggle("speaking",active);
+function setActivity(text) {
+  activity.innerHTML = "";
+  const span = document.createElement("span");
+  span.textContent = "● " + text;
+  activity.appendChild(span);
 }
 
-/* ================================
-   AUDIO PLAYBACK
-================================ */
+function setBusy(value) {
+  isBusy = value;
+  sendButton.disabled = value;
+  sendButton.textContent = value ? "מעבד..." : "שלח פקודה";
+}
 
-let currentAudio = null;
+function setSpeaking(value) {
+  visualArea.classList.toggle("speaking", value);
+  voiceStatus.textContent = value ? "SPEAKING" : "READY";
+}
 
-async function playAudio(base64){
-  if(!base64) return;
+// ============================================
+// SEARCH PANEL
+// ============================================
 
-  try{
-    stopSpeaking();
+function showSearchLoading() {
+  searchPanel.classList.add("visible");
+  searchStatus.textContent = "מחפש מידע במקורות מקוונים...";
+  searchResults.replaceChildren();
+  searchTag.textContent = "SEARCHING";
+}
+
+function renderSearchResults(data) {
+  if (!data || !data.searched) {
+    searchPanel.classList.remove("visible");
+    return;
+  }
+
+  searchPanel.classList.add("visible");
+  searchTag.textContent = data.searchProvider || "WEB SEARCH";
+  searchResults.replaceChildren();
+
+  const sources = Array.isArray(data.sources) ? data.sources : [];
+
+  if (sources.length === 0) {
+    searchStatus.textContent =
+      "החיפוש לא החזיר תוצאות. התשובה עשויה להתבסס על הידע של JARVIS.";
+    return;
+  }
+
+  searchStatus.textContent =
+    "נמצאו " + sources.length + " תוצאות חיפוש:";
+
+  sources.forEach(source => {
+    if (!source || !source.title || !source.url) return;
+
+    let safeUrl;
+
+    try {
+      safeUrl = new URL(source.url);
+
+      if (safeUrl.protocol !== "https:") return;
+    } catch (error) {
+      return;
+    }
+
+    const item = document.createElement("div");
+    item.className = "search-result";
+
+    const link = document.createElement("a");
+    link.href = safeUrl.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = source.title;
+
+    const snippet = document.createElement("p");
+    snippet.textContent = source.snippet || "";
+
+    item.appendChild(link);
+    item.appendChild(snippet);
+    searchResults.appendChild(item);
+  });
+}
+
+// ============================================
+// MEMORY
+// ============================================
+
+function openMemory() {
+  document.getElementById("memoryInput").value = memory || "";
+  document.getElementById("memoryModal").classList.add("open");
+}
+
+function saveMemory() {
+  memory = document.getElementById("memoryInput").value.trim();
+  saveStorage(MEMORY_KEY, memory);
+  document.getElementById("memoryModal").classList.remove("open");
+  addMessage("jarvis", "הזיכרון עודכן ונשמר במכשיר.");
+}
+
+document.getElementById("memoryButton").addEventListener("click", openMemory);
+document.getElementById("saveMemory").addEventListener("click", saveMemory);
+
+// ============================================
+// REMINDERS
+// ============================================
+
+function openReminders() {
+  document.getElementById("reminderModal").classList.add("open");
+  renderReminders();
+}
+
+function renderReminders() {
+  const list = document.getElementById("reminderList");
+  list.replaceChildren();
+
+  if (!Array.isArray(reminders)) reminders = [];
+
+  if (reminders.length === 0) {
+    list.textContent = "אין כרגע תזכורות.";
+    return;
+  }
+
+  reminders.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "reminder-item";
+
+    const date = new Date(item.time);
+    const dateText = Number.isNaN(date.getTime())
+      ? "תאריך לא תקין"
+      : date.toLocaleString("he-IL");
+
+    const text = document.createElement("span");
+    text.textContent = item.text + " — " + dateText;
+
+    const remove = document.createElement("button");
+    remove.textContent = "מחק";
+    remove.addEventListener("click", () => {
+      reminders.splice(index, 1);
+      saveStorage(REMINDERS_KEY, reminders);
+      renderReminders();
+    });
+
+    row.appendChild(text);
+    row.appendChild(remove);
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("reminderButton")
+  .addEventListener("click", openReminders);
+
+document.getElementById("addReminder")
+  .addEventListener("click", () => {
+    const text = document.getElementById("reminderText").value.trim();
+    const time = document.getElementById("reminderDate").value;
+
+    if (!text || !time) {
+      alert("יש למלא תיאור ותאריך לתזכורת.");
+      return;
+    }
+
+    const timestamp = new Date(time).getTime();
+
+    if (!Number.isFinite(timestamp) || timestamp <= Date.now()) {
+      alert("יש לבחור שעה עתידית.");
+      return;
+    }
+
+    reminders.push({
+      text,
+      time: timestamp,
+      notified: false
+    });
+
+    saveStorage(REMINDERS_KEY, reminders);
+
+    document.getElementById("reminderText").value = "";
+    document.getElementById("reminderDate").value = "";
+
+    renderReminders();
+    addMessage("jarvis", "התזכורת נשמרה.");
+  });
+
+// Check reminders while the app is active.
+function checkReminders() {
+  if (!Array.isArray(reminders)) return;
+
+  const now = Date.now();
+  let changed = false;
+
+  reminders.forEach(item => {
+    if (!item.notified && Number(item.time) <= now) {
+      item.notified = true;
+      changed = true;
+
+      const text = "תזכורת: " + item.text;
+      addMessage("jarvis", text);
+
+      if ("Notification" in window &&
+          Notification.permission === "granted") {
+        try {
+          new Notification("JARVIS - תזכורת", {
+            body: item.text
+          });
+        } catch (error) {
+          console.log("Notification unavailable");
+        }
+      }
+
+      speakText(text);
+    }
+  });
+
+  if (changed) {
+    saveStorage(REMINDERS_KEY, reminders);
+  }
+}
+
+setInterval(checkReminders, 15000);
+
+document.querySelectorAll(".closeModal").forEach(button => {
+  button.addEventListener("click", () => {
+    button.closest(".modal").classList.remove("open");
+  });
+});
+
+// ============================================
+// SPEECH OUTPUT
+// ============================================
+
+function stopSpeech() {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio = null;
+  }
+
+  setSpeaking(false);
+}
+
+function speakText(text) {
+  if (!text || !("speechSynthesis" in window)) return;
+
+  stopSpeech();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "he-IL";
+  utterance.rate = 1;
+  utterance.pitch = 0.95;
+
+  utterance.onstart = () => setSpeaking(true);
+  utterance.onend = () => setSpeaking(false);
+  utterance.onerror = () => setSpeaking(false);
+
+  speechSynthesis.speak(utterance);
+}
+
+async function playAudio(base64) {
+  if (!base64) return false;
+
+  try {
+    stopSpeech();
 
     const binary = atob(base64);
     const bytes = new Uint8Array(binary.length);
 
-    for(let i=0;i<binary.length;i++){
-      bytes[i]=binary.charCodeAt(i);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
     }
 
-    const blob = new Blob([bytes],{type:"audio/mpeg"});
+    const blob = new Blob([bytes], { type: "audio/mpeg" });
     const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
 
-    currentAudio = new Audio(url);
+    currentAudio = audio;
 
-    currentAudio.onplay=()=>setSpeaking(true);
-    currentAudio.onended=()=>{
+    audio.onplay = () => setSpeaking(true);
+
+    audio.onended = () => {
       setSpeaking(false);
       URL.revokeObjectURL(url);
-      currentAudio=null;
-    };
-    currentAudio.onerror=()=>{
-      setSpeaking(false);
-      URL.revokeObjectURL(url);
-      currentAudio=null;
+      if (currentAudio === audio) currentAudio = null;
     };
 
-    await currentAudio.play();
-  }catch(error){
+    audio.onerror = () => {
+      setSpeaking(false);
+      URL.revokeObjectURL(url);
+      if (currentAudio === audio) currentAudio = null;
+    };
+
+    await audio.play();
+    return true;
+
+  } catch (error) {
+    console.error("Audio playback error:", error);
     setSpeaking(false);
-    console.warn("Audio playback failed:",error);
-  }
-}
-
-function stopSpeaking(){
-  if(currentAudio){
-    currentAudio.pause();
-    currentAudio.currentTime=0;
-    currentAudio=null;
-  }
-  setSpeaking(false);
-
-  if("speechSynthesis" in window){
-    window.speechSynthesis.cancel();
-  }
-}
-
-function speakText(text){
-  if(!("speechSynthesis" in window)) return;
-
-  stopSpeaking();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang="he-IL";
-  utterance.rate=1;
-  utterance.pitch=0.95;
-
-  utterance.onstart=()=>setSpeaking(true);
-  utterance.onend=()=>setSpeaking(false);
-  utterance.onerror=()=>setSpeaking(false);
-
-  window.speechSynthesis.speak(utterance);
-}
-
-/* ================================
-   MEMORY SYSTEM
-================================ */
-
-function updateMemoryCount(){
-  document.getElementById("memoryCount").textContent =
-    Array.isArray(memory) ? memory.length : 0;
-}
-
-function addMemory(text){
-  const item={
-    text:String(text).slice(0,500),
-    created:Date.now()
-  };
-
-  memory.push(item);
-
-  if(memory.length>100){
-    memory=memory.slice(-100);
-  }
-
-  saveJSON(MEMORY_KEY,memory);
-  updateMemoryCount();
-}
-
-function getMemoryContext(){
-  if(!memory.length) return "";
-
-  return memory
-    .slice(-30)
-    .map(item=>"- "+item.text)
-    .join("\n");
-}
-
-function openMemory(){
-  const element=document.getElementById("memoryText");
-
-  if(!memory.length){
-    element.textContent="אין עדיין זיכרונות שמורים.";
-  }else{
-    element.textContent=memory
-      .map((item,index)=>(index+1)+". "+item.text)
-      .join("\n\n");
-  }
-
-  document.getElementById("memoryModal").classList.add("show");
-}
-
-document.getElementById("memoryButton")
-  .addEventListener("click",openMemory);
-
-document.getElementById("closeMemory")
-  .addEventListener("click",()=>{
-    document.getElementById("memoryModal").classList.remove("show");
-  });
-
-document.getElementById("clearMemory")
-  .addEventListener("click",()=>{
-    if(!confirm("למחוק את כל הזיכרונות של JARVIS?")) return;
-
-    memory=[];
-    saveJSON(MEMORY_KEY,memory);
-    updateMemoryCount();
-    openMemory();
-    toast("הזיכרון נמחק");
-  });
-
-updateMemoryCount();
-
-/* ================================
-   REMINDERS
-================================ */
-
-function saveReminders(){
-  saveJSON(REMINDERS_KEY,reminders);
-  renderReminders();
-}
-
-function renderReminders(){
-  const container=document.getElementById("reminders");
-  document.getElementById("reminderCount").textContent=reminders.length;
-
-  container.innerHTML="";
-
-  if(!reminders.length){
-    container.textContent="אין כרגע תזכורות פעילות";
-    container.style.color="#6b9db1";
-    return;
-  }
-
-  container.style.color="";
-
-  reminders.forEach((item,index)=>{
-    const row=document.createElement("div");
-    row.className="reminder";
-
-    const text=document.createElement("span");
-    text.textContent=item.text+" · "+
-      new Date(item.time).toLocaleString("he-IL");
-
-    const remove=document.createElement("button");
-    remove.textContent="✕";
-    remove.addEventListener("click",()=>{
-      reminders.splice(index,1);
-      saveReminders();
-      toast("התזכורת נמחקה");
-    });
-
-    row.append(text,remove);
-    container.appendChild(row);
-  });
-}
-
-function addReminder(text,time){
-  const timestamp=new Date(time).getTime();
-
-  if(!Number.isFinite(timestamp) || timestamp<=Date.now()){
-    toast("צריך לבחור זמן עתידי");
     return false;
   }
-
-  reminders.push({
-    text:String(text).slice(0,250),
-    time:timestamp,
-    notified:false
-  });
-
-  reminders.sort((a,b)=>a.time-b.time);
-  saveReminders();
-
-  toast("התזכורת נשמרה");
-  return true;
 }
 
-function checkReminders(){
-  const now=Date.now();
-  let changed=false;
+// ============================================
+// SEND MESSAGE TO WORKER
+// ============================================
 
-  reminders.forEach(item=>{
-    if(!item.notified && item.time<=now){
-      item.notified=true;
-      changed=true;
+async function sendMessage() {
+  const userText = messageInput.value.trim();
 
-      const message="תזכורת: "+item.text;
-      addMessage(message,"jarvis");
-      toast(message);
+  if (!userText || isBusy) return;
 
-      if("Notification" in window &&
-         Notification.permission==="granted" &&
-         document.visibilityState==="visible"){
-        try{
-          new Notification("JARVIS - תזכורת",{
-            body:item.text,
-            icon:"./icon.svg"
-          });
-        }catch(error){}
-      }
+  messageInput.value = "";
 
-      speakText(message);
+  addMessage("user", userText);
+
+  history.push({
+    role: "user",
+    content: userText
+  });
+
+  saveHistory();
+
+  setBusy(true);
+  setActivity("ANALYZING REQUEST");
+
+  const likelySearch =
+    /^(מתי|מי|מה|איפה|היכן|כמה|למה|מדוע|איך|באיזו שנה|באיזה תאריך|which|when|who|what|where|why|how)\b/i
+      .test(userText) ||
+    /חפש|תחפש|חפשי|בדוק באינטרנט|תבדוק באינטרנט|search online|look up/i
+      .test(userText) ||
+    userText.includes("?") ||
+    userText.includes("؟");
+
+  if (likelySearch) {
+    showSearchLoading();
+    setActivity("SEARCHING ONLINE");
+  }
+
+  try {
+    const recentHistory = history.slice(-12);
+
+    const memoryContext = memory
+      ? "\nמידע שמור בזיכרון של JARVIS:\n" + memory
+      : "";
+
+    const historyContext = recentHistory
+      .slice(0, -1)
+      .map(item =>
+        (item.role === "user" ? "משתמש: " : "JARVIS: ") +
+        item.content
+      )
+      .join("\n");
+
+    const fullMessage =
+      (historyContext
+        ? "היסטוריית שיחה:\n" + historyContext + "\n\n"
+        : "") +
+      memoryContext +
+      "\n\nהודעה חדשה מהמשתמש:\n" +
+      userText;
+
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: fullMessage
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.error) {
+      throw new Error(
+        data.details || data.error || "Server error"
+      );
     }
-  });
 
-  if(changed){
-    reminders=reminders.filter(item=>!item.notified);
-    saveReminders();
-  }
-}
+    const reply = data.reply || "לא התקבלה תשובה.";
 
-function requestNotificationPermission(){
-  if("Notification" in window &&
-     Notification.permission==="default"){
-    Notification.requestPermission().catch(()=>{});
-  }
-}
+    addMessage("jarvis", reply);
 
-document.getElementById("reminderButton")
-  .addEventListener("click",()=>{
-    const text=prompt("מה להזכיר לך?");
-    if(!text || !text.trim()) return;
+    history.push({
+      role: "assistant",
+      content: reply
+    });
 
-    const time=prompt(
-      "מתי להזכיר? כתוב תאריך ושעה בפורמט:\n2026-12-17T18:30"
+    saveHistory();
+
+    renderSearchResults(data);
+
+    setActivity(
+      data.searched
+        ? "SEARCH COMPLETE"
+        : "SYSTEM READY"
     );
 
-    if(!time) return;
+    let played = false;
 
-    if(addReminder(text.trim(),time)){
-      requestNotificationPermission();
-    }
-  });
-
-renderReminders();
-reminderTimer=setInterval(checkReminders,1000);
-
-/* ================================
-   APP COMMANDS
-================================ */
-
-function handleLocalCommand(text){
-  const lower=text.toLowerCase().trim();
-
-  if(
-    lower.startsWith("תזכור ש") ||
-    lower.startsWith("תזכור:") ||
-    lower.startsWith("זכור ש") ||
-    lower.startsWith("תשמור ש")
-  ){
-    const value=text
-      .replace(/^(תזכור ש|תזכור:|זכור ש|תשמור ש)/i,"")
-      .trim();
-
-    if(value){
-      addMemory(value);
-      return "שמרתי את זה בזיכרון שלי.";
-    }
-  }
-
-  if(
-    lower.includes("מה השעה") ||
-    lower.includes("מה השעה עכשיו")
-  ){
-    return "השעה עכשיו "+new Date().toLocaleTimeString("he-IL");
-  }
-
-  if(
-    lower.includes("מה התאריך") ||
-    lower.includes("איזה יום היום")
-  ){
-    return "היום "+new Date().toLocaleDateString("he-IL",{
-      weekday:"long",
-      day:"numeric",
-      month:"long",
-      year:"numeric"
-    });
-  }
-
-  if(
-    lower.includes("כמה זיכרונות") ||
-    lower.includes("מה אתה זוכר")
-  ){
-    if(!memory.length) return "עדיין אין לי זיכרונות שמורים.";
-
-    return "יש לי "+memory.length+
-      " זיכרונות שמורים. אפשר לפתוח את חלון הזיכרון כדי לראות אותם.";
-  }
-
-  if(
-    lower.includes("כמה תזכורות") ||
-    lower.includes("התזכורות שלי")
-  ){
-    return reminders.length
-      ? "יש לך "+reminders.length+" תזכורות פעילות."
-      : "אין לך כרגע תזכורות פעילות.";
-  }
-
-  if(
-    lower==="נקה צ'אט" ||
-    lower==="נקה את הצ'אט" ||
-    lower==="clear chat"
-  ){
-    history=[];
-    saveJSON(HISTORY_KEY,history);
-    chatElement.innerHTML="";
-    return "היסטוריית השיחה נוקתה.";
-  }
-
-  if(
-    lower==="עצור" ||
-    lower==="עצור דיבור" ||
-    lower==="stop"
-  ){
-    stopSpeaking();
-    return "עוצר את הדיבור.";
-  }
-
-  return null;
-}
-
-/* ================================
-   SEND MESSAGE TO BACKEND
-================================ */
-
-async function sendMessage(){
-  const input=document.getElementById("userInput");
-  const text=input.value.trim();
-
-  if(!text || isBusy) return;
-
-  input.value="";
-  addMessage(text,"user");
-
-  const localAnswer=handleLocalCommand(text);
-
-  if(localAnswer!==null){
-    addMessage(localAnswer,"jarvis");
-    speakText(localAnswer);
-    return;
-  }
-
-  isBusy=true;
-  document.getElementById("sendButton").disabled=true;
-  setState("THINKING");
-  document.getElementById("connectionStatus").textContent="PROCESSING...";
-
-  const memoryContext=getMemoryContext();
-
-  const fullMessage =
-    (memoryContext
-      ? "מידע מהזיכרון הקבוע של המשתמש:\n"+memoryContext+
-        "\n\n"
-      : "")+
-    "היסטוריית שיחה רלוונטית:\n"+
-    history.slice(-16).map(item=>
-      (item.type==="user"?"משתמש: ":"JARVIS: ")+item.text
-    ).join("\n")+
-    "\n\nהודעה חדשה מהמשתמש:\n"+text;
-
-  try{
-    const response=await fetch(API_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:fullMessage})
-    });
-
-    if(!response.ok){
-      throw new Error("Server error: "+response.status);
+    if (data.audio) {
+      played = await playAudio(data.audio);
     }
 
-    const data=await response.json();
-
-    if(!data || !data.reply){
-      throw new Error("Invalid server response");
-    }
-
-    const reply=String(data.reply);
-    addMessage(reply,"jarvis");
-
-    if(data.audio){
-      await playAudio(data.audio);
-    }else{
+    if (!played) {
       speakText(reply);
     }
 
-    document.getElementById("connectionStatus").textContent="SYSTEM ONLINE";
-    setState("READY");
-
-  }catch(error){
+  } catch (error) {
     console.error(error);
 
-    const message=
-      "נתקלתי בבעיה בהתחברות לשרת. בדוק את החיבור לאינטרנט ונסה שוב.";
+    const errorText =
+      "אירעה שגיאה בתקשורת עם JARVIS: " + error.message;
 
-    addMessage(message,"jarvis");
-    document.getElementById("connectionStatus").textContent="CONNECTION ERROR";
-    setState("ERROR");
+    addMessage("jarvis", errorText);
+    setActivity("CONNECTION ERROR");
 
-  }finally{
-    isBusy=false;
-    document.getElementById("sendButton").disabled=false;
+    if (likelySearch) {
+      searchStatus.textContent =
+        "לא ניתן להשלים את החיפוש כרגע.";
+    }
 
-    if(document.getElementById("systemState").textContent==="THINKING"){
-      setState("READY");
+  } finally {
+    setBusy(false);
+
+    if (!visualArea.classList.contains("speaking")) {
+      setActivity("SYSTEM STANDBY");
     }
   }
 }
 
-document.getElementById("sendButton")
-  .addEventListener("click",sendMessage);
+sendButton.addEventListener("click", sendMessage);
 
-document.getElementById("userInput")
-  .addEventListener("keydown",event=>{
-    if(event.key==="Enter"){
-      event.preventDefault();
-      sendMessage();
-    }
-  });
+messageInput.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
 
-/* ================================
-   VOICE RECOGNITION
-================================ */
+// ============================================
+// SPEECH RECOGNITION
+// ============================================
 
-function setupSpeechRecognition(){
+function startMicrophone() {
   const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
-  const button=document.getElementById("voiceButton");
-
-  if(!SpeechRecognition){
-    button.addEventListener("click",()=>{
-      toast("זיהוי קולי אינו נתמך בדפדפן הזה");
-    });
+  if (!SpeechRecognition) {
+    alert("הדפדפן הזה אינו תומך בזיהוי דיבור. נסה Chrome.");
     return;
   }
 
-  recognition=new SpeechRecognition();
-  recognition.lang="he-IL";
-  recognition.continuous=false;
-  recognition.interimResults=false;
-  recognition.maxAlternatives=1;
+  if (recognition) {
+    try {
+      recognition.stop();
+    } catch (error) {}
+    recognition = null;
+  }
 
-  recognition.onstart=()=>{
-    button.textContent="🔴";
-    setState("LISTENING");
-    toast("JARVIS מקשיב...");
+  recognition = new SpeechRecognition();
+  recognition.lang = "he-IL";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    voiceStatus.textContent = "LISTENING";
+    setActivity("LISTENING");
   };
 
-  recognition.onresult=event=>{
-    const transcript=event.results[0][0].transcript;
-    document.getElementById("userInput").value=transcript;
+  recognition.onresult = event => {
+    const transcript =
+      event.results[0][0].transcript;
+
+    messageInput.value = transcript;
     sendMessage();
   };
 
-  recognition.onerror=event=>{
-    console.warn("Speech recognition:",event.error);
-    toast("לא הצלחתי לזהות את הדיבור");
+  recognition.onerror = event => {
+    console.error("Microphone error:", event.error);
+    voiceStatus.textContent = "READY";
+    setActivity("SYSTEM STANDBY");
   };
 
-  recognition.onend=()=>{
-    button.textContent="🎙️";
-    if(document.getElementById("systemState").textContent==="LISTENING"){
-      setState("READY");
-    }
+  recognition.onend = () => {
+    voiceStatus.textContent = "READY";
   };
 
-  button.addEventListener("click",()=>{
-    try{
-      stopSpeaking();
-      recognition.start();
-    }catch(error){
-      console.warn(error);
-    }
-  });
+  try {
+    recognition.start();
+  } catch (error) {
+    console.error(error);
+  }
 }
 
-setupSpeechRecognition();
+document.getElementById("micButton")
+  .addEventListener("click", startMicrophone);
 
-/* ================================
-   CLEAR CHAT
-================================ */
+// ============================================
+// CLEAR CHAT
+// ============================================
 
 document.getElementById("clearButton")
-  .addEventListener("click",()=>{
-    if(!confirm("למחוק את היסטוריית הצ'אט?")) return;
+  .addEventListener("click", () => {
+    if (!confirm("למחוק את היסטוריית השיחה?")) return;
 
-    history=[];
-    saveJSON(HISTORY_KEY,history);
-    chatElement.innerHTML="";
+    history = [];
+    saveStorage(HISTORY_KEY, history);
 
-    addMessage("היי, חזרתי. במה אפשר לעזור?","jarvis");
-    toast("הצ'אט נוקה");
+    chat.replaceChildren();
+
+    addMessage(
+      "jarvis",
+      "היסטוריית השיחה נוקתה. אני מוכן לפקודה חדשה."
+    );
+
+    searchPanel.classList.remove("visible");
   });
 
-/* ================================
-   PWA INSTALLATION
-================================ */
+// ============================================
+// APP COMMANDS
+// ============================================
 
-window.addEventListener("beforeinstallprompt",event=>{
-  event.preventDefault();
-  deferredInstallPrompt=event;
-});
+async function requestNotificationPermission() {
+  if (!("Notification" in window)) {
+    addMessage("jarvis", "הדפדפן אינו תומך בהתראות.");
+    return;
+  }
 
-document.getElementById("installButton")
-  .addEventListener("click",async()=>{
-    if(deferredInstallPrompt){
-      deferredInstallPrompt.prompt();
+  const permission = await Notification.requestPermission();
 
-      const result=await deferredInstallPrompt.userChoice;
+  addMessage(
+    "jarvis",
+    permission === "granted"
+      ? "ההתראות אושרו."
+      : "ההתראות לא אושרו."
+  );
+}
 
-      if(result.outcome==="accepted"){
-        toast("האפליקציה תותקן");
-      }
+// ============================================
+// PWA SERVICE WORKER
+// ============================================
 
-      deferredInstallPrompt=null;
-    }else{
-      toast("אפשר להתקין דרך תפריט הדפדפן: הוספה למסך הבית");
-    }
-  });
-
-window.addEventListener("appinstalled",()=>{
-  toast("JARVIS הותקן בהצלחה!");
-});
-
-/* ================================
-   SERVICE WORKER
-================================ */
-
-if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
-      .then(()=>{
-        console.log("JARVIS service worker registered");
+      .then(registration => {
+        console.log(
+          "Service Worker registered:",
+          registration.scope
+        );
       })
-      .catch(error=>{
-        console.warn("Service worker registration failed:",error);
+      .catch(error => {
+        console.error(
+          "Service Worker registration failed:",
+          error
+        );
       });
   });
 }
 
-/* ================================
-   STARTUP
-================================ */
+// ============================================
+// NETWORK STATUS
+// ============================================
 
-function startup(){
-  updateClock();
-  updateMemoryCount();
-  renderReminders();
-  checkReminders();
+function updateNetworkStatus() {
+  const online = navigator.onLine;
 
-  document.getElementById("connectionStatus").textContent="SYSTEM ONLINE";
-  setState("READY");
+  document.getElementById("networkStatus").textContent =
+    online ? "CONNECTED" : "OFFLINE";
 
-  console.log("JARVIS 2.0 initialized");
+  document.getElementById("networkStatus").style.color =
+    online ? "#8deecb" : "#ff8585";
 }
 
-startup();
+window.addEventListener("online", updateNetworkStatus);
+window.addEventListener("offline", updateNetworkStatus);
+updateNetworkStatus();
 
+// ============================================
+// INITIALIZATION
+// ============================================
+
+if ("Notification" in window &&
+    Notification.permission === "default") {
+  // Permission is requested only after the user asks.
+}
+
+setActivity("SYSTEM STANDBY");
+
+console.log("JARVIS AI initialized successfully.");
 </script>
+
 </body>
 </html>
