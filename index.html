@@ -2,389 +2,302 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#020916">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020711">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json">
-<title>JARVIS AI</title>
-
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>J.A.R.V.I.S</title>
 
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
 body{
- color:#e8faff;
- font-family:Arial,sans-serif;
- background:
- radial-gradient(ellipse at 50% 38%,#063b68 0%,transparent 42%),
- radial-gradient(ellipse at 10% 90%,#061c3d 0%,transparent 45%),
- linear-gradient(145deg,#01040c,#061426 55%,#020711);
+ margin:0;min-height:100vh;overflow:hidden;
+ color:#dff8ff;font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at center,#09294c,#020b18 55%,#01040a);
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background-image:
- linear-gradient(#48cfff0b 1px,transparent 1px),
- linear-gradient(90deg,#48cfff0b 1px,transparent 1px);
- background-size:42px 42px;
- mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);
+.app{
+ min-height:100vh;min-height:100dvh;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:space-between;
+ padding:35px 18px 24px;
 }
-#app{
- height:100dvh;max-width:1000px;margin:auto;
- padding:env(safe-area-inset-top) 13px env(safe-area-inset-bottom);
- display:flex;flex-direction:column;position:relative;
-}
-header{
- height:58px;flex-shrink:0;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid #4bdcff35;
-}
-.logo{font-size:19px;font-weight:bold;letter-spacing:4px;color:#9beeff}
-.sub{font-size:9px;letter-spacing:2px;color:#6596ad;margin-top:3px}
-.status{font-size:10px;color:#66eec4}
-.status:before{content:"●";margin-left:7px;color:#54ffbd}
-button{
- border:1px solid #4bdcff55;background:#092c48;color:#b9f4ff;
- border-radius:10px;padding:10px 13px;cursor:pointer;
-}
-button:active{transform:scale(.97)}
-main{
- flex:1;min-height:0;display:flex;flex-direction:column;
- align-items:center;position:relative;
-}
+header{text-align:center}
+.logo{font-size:28px;letter-spacing:8px;color:#a9eaff;
+ text-shadow:0 0 20px #00aaff}
+.status{font-size:11px;letter-spacing:4px;color:#48baff;margin-top:12px}
 .stage{
- width:100%;height:min(59vh,510px);min-height:285px;
- position:relative;display:flex;justify-content:center;
- align-items:center;overflow:hidden;
+ width:min(88vw,410px);aspect-ratio:1;
+ position:relative;display:grid;place-items:center;
 }
-.stage-title{
- position:absolute;top:14px;z-index:5;
- color:#70dfff;font-size:10px;letter-spacing:4px;
-}
-.halo{
- position:absolute;width:min(90vw,440px);height:340px;
- border-radius:50%;
- background:radial-gradient(ellipse,#008dff38,transparent 68%);
- filter:blur(18px);
- animation:halo 4s ease-in-out infinite alternate;
-}
-@keyframes halo{to{transform:scale(1.13);opacity:.65}}
-model-viewer{
- position:absolute;z-index:3;
- width:min(100%,450px);height:100%;
- background:transparent;
- --poster-color:transparent;
- filter:drop-shadow(0 0 18px #20cfff75);
-}
-.scan{
- position:absolute;z-index:4;left:10%;right:10%;height:2px;
- background:linear-gradient(90deg,transparent,#b5faff,transparent);
- box-shadow:0 0 15px #2ddcff;
- animation:scan 5s linear infinite;pointer-events:none;
-}
-@keyframes scan{
- 0%{top:12%;opacity:0}
- 15%{opacity:.8}
- 85%{opacity:.5}
- 100%{top:85%;opacity:0}
-}
-.rings{
- position:absolute;z-index:2;bottom:4px;width:100%;
- height:125px;display:flex;align-items:center;justify-content:center;
- perspective:500px;
+.orb{
+ position:absolute;width:37%;height:37%;border-radius:50%;
+ background:radial-gradient(circle at 32% 25%,#fff 0%,#a8faff 5%,#20caff 20%,#0875dc 46%,#031a50 75%,#01091e);
+ box-shadow:0 0 25px #00cfff,0 0 65px #008cff,0 0 120px #006eff,
+ inset -10px -12px 30px #00102d,inset 5px 5px 20px #d8ffff;
+ z-index:3;animation:orb 4s ease-in-out infinite;
 }
 .ring{
- position:absolute;width:var(--w);height:var(--h);
- border:1px solid #55dfff;
- border-radius:50%;transform:rotateX(68deg);
- opacity:var(--o);
- box-shadow:0 0 13px #13bfff55;
- animation:ring 3s ease-in-out infinite alternate;
+ position:absolute;border:1px solid #30caff;border-radius:50%;
+ box-shadow:0 0 12px #008cff,inset 0 0 12px #008cff55;
 }
-@keyframes ring{
- to{transform:rotateX(68deg) scale(1.12);opacity:calc(var(--o) + .15)}
+.r1{width:57%;height:57%;animation:spin 9s linear infinite}
+.r2{width:72%;height:72%;border-width:2px;border-color:#168cff88;animation:spin 14s linear infinite reverse}
+.r3{width:88%;height:88%;border-style:dashed;border-color:#39dfff88;animation:spin 24s linear infinite}
+.r4{width:98%;height:98%;border-color:#159bff33;animation:pulse 3s infinite}
+.ring:after{
+ content:"";position:absolute;width:8px;height:8px;
+ border-radius:50%;background:#a9faff;
+ box-shadow:0 0 15px #00cfff,0 0 30px #008cff;
+ top:0;left:50%;
 }
-.ring-core{
- position:absolute;bottom:20px;width:120px;height:22px;
- border-radius:50%;background:#14bfff;filter:blur(20px);
+.r2:after{top:50%;left:0}
+.r3:after{top:80%;left:90%}
+.orbit{
+ position:absolute;width:100%;height:100%;border-radius:50%;
+ border:1px solid transparent;border-top-color:#72eaff;
+ transform:rotateX(68deg) rotateZ(25deg);
+ animation:spin 7s linear infinite;
 }
-.particles{position:absolute;inset:0;pointer-events:none}
-.particle{
- position:absolute;width:2px;height:2px;border-radius:50%;
- background:#a8f8ff;box-shadow:0 0 8px #43dfff;
- animation:float var(--duration) linear infinite;
+.orbit.two{
+ transform:rotateX(68deg) rotateZ(-55deg);
+ animation:spin 11s linear infinite reverse;border-top-color:#168cff;
 }
-@keyframes float{
- from{transform:translateY(40px);opacity:0}
- 20%{opacity:.9}
- to{transform:translateY(-190px);opacity:0}
+.core{
+ position:absolute;width:50%;height:50%;border-radius:50%;
+ background:#008cff;filter:blur(65px);opacity:.35;
+ animation:pulse 3s infinite;
 }
-.caption{
- position:absolute;bottom:0;z-index:5;
- font-size:9px;letter-spacing:3px;color:#70a9c1;
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes orb{50%{transform:scale(1.07);filter:brightness(1.3)}}
+@keyframes pulse{50%{opacity:.8;transform:scale(1.07)}}
+.stage.listening .orb,.stage.speaking .orb{
+ animation:listen .5s ease-in-out infinite alternate;
 }
-.chat{
- width:100%;max-width:760px;flex:1;min-height:115px;
- max-height:30vh;display:flex;flex-direction:column;
- background:#06182bdc;border:1px solid #49cfff38;
- border-radius:14px;overflow:hidden;
- box-shadow:0 0 28px #008dff12;
+.stage.listening .ring,.stage.speaking .ring{
+ border-color:#83faff;box-shadow:0 0 25px #00eaff;
 }
-.chat-head{
- padding:9px 12px;border-bottom:1px solid #4bdcff22;
- font-size:10px;color:#80bfd5;display:flex;justify-content:space-between;
+.stage.thinking .r1{animation-duration:1.5s}
+.stage.thinking .r2{animation-duration:2s}
+.stage.thinking .orb{animation:think .5s infinite alternate}
+@keyframes listen{to{transform:scale(1.18);filter:brightness(1.7)}}
+@keyframes think{to{transform:scale(.9);filter:hue-rotate(30deg)}}
+.info{text-align:center}
+#state{font-size:15px;letter-spacing:3px;color:#b6eeff;
+ text-shadow:0 0 15px #009dff}
+#answer{max-width:340px;min-height:45px;margin:15px auto;
+ color:#c4eaff;font-size:15px;line-height:1.7}
+.controls{
+ width:100%;display:flex;justify-content:center;
+ gap:12px;flex-wrap:wrap;
 }
-.messages{
- flex:1;min-height:0;overflow:auto;padding:10px;
- display:flex;flex-direction:column;gap:8px;
+button{
+ border:1px solid #168bca;
+ background:linear-gradient(135deg,#092d50,#041323);
+ color:#c9f4ff;border-radius:30px;padding:14px 20px;
+ font-size:14px;box-shadow:0 0 20px #007bba44;
 }
-.msg{
- max-width:88%;padding:10px 12px;border-radius:10px;
- font-size:13px;line-height:1.55;white-space:pre-wrap;
- overflow-wrap:anywhere;
+button:active{transform:scale(.95)}
+#mic{
+ width:64px;height:64px;padding:0;border-radius:50%;
+ font-size:25px;background:radial-gradient(circle,#087dcc,#03172f);
+ box-shadow:0 0 25px #008cff;
 }
-.bot{align-self:flex-start;background:#0b3852;border:1px solid #3dd2ff30}
-.user{align-self:flex-end;background:#104a70;border:1px solid #56bfff45}
-.input-row{
- display:flex;gap:7px;padding:9px;border-top:1px solid #4bdcff22;
-}
-input{
- flex:1;min-width:0;background:#020c19;color:white;
- border:1px solid #4bdcff35;border-radius:9px;
- padding:12px;outline:none;font-size:13px;
-}
-input::placeholder{color:#64889d}
-.send{background:#087eb4;color:white}
-footer{
- height:48px;flex-shrink:0;display:flex;
- align-items:center;justify-content:space-between;
- color:#6e9bb1;font-size:10px;
-}
-.footer-actions{display:flex;gap:6px}
-.footer-actions button{font-size:10px;padding:8px}
-#install{border-color:#44dcff;color:#a5f4ff}
-@media(max-height:680px){
- .stage{height:44vh;min-height:240px}
- .chat{max-height:32vh}
-}
+#install{display:none;border-color:#49dfff;color:#fff}
+.footer{color:#347b9b;font-size:10px;letter-spacing:3px}
 </style>
 </head>
 
 <body>
-<div id="app">
+<div class="app">
 <header>
- <div>
-  <div class="logo">J.A.R.V.I.S</div>
-  <div class="sub">PERSONAL AI SYSTEM</div>
- </div>
- <div class="status" id="status">SYSTEM ONLINE</div>
+ <div class="logo">J.A.R.V.I.S</div>
+ <div class="status">ADVANCED AI SYSTEM</div>
 </header>
 
-<main>
- <section class="stage">
-  <div class="stage-title">HOLOGRAPHIC NEURAL CORE</div>
-  <div class="halo"></div>
-  <div class="particles" id="particles"></div>
+<div class="stage" id="stage">
+ <div class="core"></div>
+ <div class="ring r4"></div>
+ <div class="ring r3"></div>
+ <div class="ring r2"></div>
+ <div class="ring r1"></div>
+ <div class="orbit"></div>
+ <div class="orbit two"></div>
+ <div class="orb"></div>
+</div>
 
-  <model-viewer
-   id="human"
-   src="https://cdn.mint.gg/owned-artifacts/80fd458c2699dad7e140454fa4df89440b27a4cd693f41fd46e953cdaa37594c"
-   alt="Holographic bald human head"
-   camera-controls
-   disable-zoom
-   disable-pan
-   interaction-prompt="none"
-   camera-target="0m 1.35m 0m"
-   camera-orbit="0deg 78deg 1.8m"
-   field-of-view="25deg"
-   exposure="1.3"
-   shadow-intensity="0"
-   environment-image="neutral"
-   loading="eager">
-  </model-viewer>
+<div class="info">
+ <div id="state">SYSTEM ONLINE</div>
+ <div id="answer">שלום אדוני. JARVIS מוכן לפקודתך.</div>
+</div>
 
-  <div class="scan"></div>
+<div class="controls">
+ <button id="mic">🎙</button>
+ <button id="wake">הפעל האזנה</button>
+ <button id="stop">עצור</button>
+ <button id="install">⬇ התקן את JARVIS</button>
+</div>
 
-  <div class="rings">
-   <div class="ring" style="--w:100px;--h:25px;--o:.9"></div>
-   <div class="ring" style="--w:155px;--h:39px;--o:.7"></div>
-   <div class="ring" style="--w:215px;--h:54px;--o:.52"></div>
-   <div class="ring" style="--w:275px;--h:68px;--o:.38"></div>
-   <div class="ring" style="--w:335px;--h:83px;--o:.25"></div>
-   <div class="ring" style="--w:395px;--h:98px;--o:.16"></div>
-   <div class="ring-core"></div>
-  </div>
-  <div class="caption">JARVIS · HOLOGRAM ACTIVE</div>
- </section>
-
- <section class="chat">
-  <div class="chat-head">
-   <span>◈ NEURAL COMMUNICATION</span>
-   <span id="clock">--:--</span>
-  </div>
-  <div class="messages" id="messages">
-   <div class="msg bot">שלום. אני ג'רוויס. איך אפשר לעזור?</div>
-  </div>
-  <div class="input-row">
-   <button id="mic" title="דיבור">🎙</button>
-   <input id="input" placeholder="כתוב הודעה לג'רוויס...">
-   <button class="send" id="send">➤</button>
-  </div>
- </section>
-</main>
-
-<footer>
- <span>SECURE AI CONNECTION</span>
- <div class="footer-actions">
-  <button id="memory">זיכרון</button>
-  <button id="history">היסטוריה</button>
-  <button id="install">⇩ התקנה</button>
- </div>
-</footer>
+<div class="footer">STARK INDUSTRIES • AI INTERFACE</div>
 </div>
 
 <script>
-const API_URL="https://jarvis-ai1.reuvennfarhi12.workers.dev/";
-const messages=document.getElementById("messages");
-const input=document.getElementById("input");
-const statusEl=document.getElementById("status");
-let busy=false;
+const WORKER_URL="https://YOUR-WORKER-URL.workers.dev";
+
+const stage=document.getElementById("stage");
+const stateText=document.getElementById("state");
+const answerText=document.getElementById("answer");
+
+let recognition=null;
+let listening=false;
+let speaking=false;
+let audioPlayer=null;
 let installPrompt=null;
 
-function addMessage(text,type="bot"){
- const el=document.createElement("div");
- el.className="msg "+type;
- el.textContent=text;
- messages.appendChild(el);
- messages.scrollTop=messages.scrollHeight;
- const history=JSON.parse(localStorage.getItem("jarvis_history_v2")||"[]");
- history.push({text,type,time:Date.now()});
- localStorage.setItem("jarvis_history_v2",JSON.stringify(history.slice(-150)));
-}
-async function sendMessage(){
- const text=input.value.trim();
- if(!text||busy)return;
- busy=true;
- addMessage(text,"user");
- input.value="";
- statusEl.textContent="THINKING...";
- try{
-  const response=await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:text})
-  });
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.json();
-  const reply=data.reply||"לא התקבלה תשובה מהשרת.";
-  addMessage(reply);
-  if(data.audio){
-   const audio=new Audio("data:audio/mpeg;base64,"+data.audio);
-   audio.play().catch(()=>speak(reply));
-  }else speak(reply);
-  if(data.searched&&data.sources){
-   const sources=data.sources.map(s=>s.title||s.url||"").filter(Boolean);
-   if(sources.length)addMessage("מקורות:\n"+sources.join("\n"));
-  }
-  statusEl.textContent="SYSTEM ONLINE";
- }catch(e){
-  addMessage("לא הצלחתי להתחבר לשרת. בדוק את החיבור ונסה שוב.");
-  statusEl.textContent="CONNECTION ERROR";
- }finally{busy=false}
-}
-function speak(text){
- if(!("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);
- u.lang="he-IL";
- speechSynthesis.speak(u);
-}
-document.getElementById("send").onclick=sendMessage;
-input.addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
-
-const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-document.getElementById("mic").onclick=()=>{
- if(!Speech){addMessage("זיהוי דיבור אינו נתמך בדפדפן הזה.");return}
- const r=new Speech();
- r.lang="he-IL";
- r.onresult=e=>{input.value=e.results[0][0].transcript;sendMessage()};
- r.onerror=()=>addMessage("לא הצלחתי לזהות דיבור. בדוק הרשאת מיקרופון.");
- try{r.start()}catch{}
-};
-
-document.getElementById("memory").onclick=()=>{
- const m=JSON.parse(localStorage.getItem("jarvis_memory_v2")||"[]");
- addMessage(m.length?"הזיכרון:\n"+m.join("\n"):"הזיכרון עדיין ריק.");
-};
-document.getElementById("history").onclick=()=>{
- const h=JSON.parse(localStorage.getItem("jarvis_history_v2")||"[]");
- addMessage(h.length?"נשמרו "+h.length+" הודעות בהיסטוריה.":"אין עדיין היסטוריה.");
-};
-
-function clock(){
- document.getElementById("clock").textContent=
- new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
-}
-setInterval(clock,1000);clock();
-
-for(let i=0;i<35;i++){
- const p=document.createElement("span");
- p.className="particle";
- p.style.left=Math.random()*100+"%";
- p.style.top=35+Math.random()*65+"%";
- p.style.setProperty("--duration",4+Math.random()*8+"s");
- p.style.animationDelay=-Math.random()*10+"s";
- document.getElementById("particles").appendChild(p);
+function setState(mode,text){
+ stage.className="stage "+mode;
+ stateText.textContent=text;
 }
 
-/* צביעה הולוגרפית של המודל */
-const human=document.getElementById("human");
-human.addEventListener("load",()=>{
- try{
-  for(const material of human.model.materials){
-   const pbr=material.pbrMetallicRoughness;
-   pbr.setBaseColorFactor([0.025,0.48,0.92,0.72]);
-   pbr.setMetallicFactor(0.72);
-   pbr.setRoughnessFactor(0.2);
-   material.setAlphaMode("BLEND");
-   material.setEmissiveFactor([0.02,0.25,0.65]);
-  }
- }catch(e){console.log("Material adjustment:",e)}
+// התקנת האפליקציה
+const installButton=document.getElementById("install");
+
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ installPrompt=event;
+ installButton.style.display="inline-block";
 });
 
-/* תנועת ראש עדינה */
-let angle=0;
-function animateHead(){
- angle+=0.003;
- human.cameraOrbit=(Math.sin(angle)*2)+"deg 78deg 1.8m";
- requestAnimationFrame(animateHead);
-}
-requestAnimationFrame(animateHead);
-
-/* התקנה */
-window.addEventListener("beforeinstallprompt",e=>{
- e.preventDefault();
- installPrompt=e;
- document.getElementById("install").textContent="⇩ התקן JARVIS";
-});
-document.getElementById("install").onclick=async()=>{
- if(installPrompt){
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt=null;
- }else if(window.matchMedia("(display-mode: standalone)").matches){
-  addMessage("JARVIS כבר מותקן במכשיר.");
- }else{
-  addMessage("להתקנה: פתח את תפריט Chrome ⋮ ובחר 'התקנת אפליקציה' או 'הוספה למסך הבית'.");
- }
+installButton.onclick=async()=>{
+ if(!installPrompt)return;
+ installPrompt.prompt();
+ await installPrompt.userChoice;
+ installPrompt=null;
+ installButton.style.display="none";
 };
 
-/* שירות PWA */
+window.addEventListener("appinstalled",()=>{
+ installButton.style.display="none";
+ answerText.textContent="JARVIS הותקן בהצלחה.";
+});
+
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  navigator.serviceWorker.register("./sw.js")
+   .catch(error=>console.error("SW:",error));
  });
 }
+
+function speakAudio(base64){
+ return new Promise(resolve=>{
+  if(!base64){resolve();return}
+  if(audioPlayer){audioPlayer.pause();audioPlayer=null}
+  audioPlayer=new Audio("data:audio/mpeg;base64,"+base64);
+  speaking=true;
+  setState("speaking","JARVIS SPEAKING");
+
+  audioPlayer.onended=()=>{
+   speaking=false;setState("","SYSTEM ONLINE");resolve();
+  };
+  audioPlayer.onerror=()=>{
+   speaking=false;setState("","SYSTEM ONLINE");resolve();
+  };
+  audioPlayer.play().catch(()=>{
+   speaking=false;setState("","SYSTEM ONLINE");resolve();
+  });
+ });
+}
+
+async function askJarvis(message){
+ if(!message.trim())return;
+ setState("thinking","PROCESSING...");
+ answerText.textContent="מעבד את הבקשה שלך...";
+
+ try{
+  const response=await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
+  if(!response.ok)throw new Error("Server error");
+  const data=await response.json();
+  if(data.error)throw new Error(data.error);
+
+  answerText.textContent=data.reply||"לא התקבלה תשובה.";
+  if(data.audio)await speakAudio(data.audio);
+  else setState("","SYSTEM ONLINE");
+ }catch(error){
+  console.error(error);
+  answerText.textContent="אדוני, קיימת בעיה בחיבור למערכת.";
+  setState("","CONNECTION ERROR");
+ }
+}
+
+function setupRecognition(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  answerText.textContent="זיהוי קולי אינו נתמך. נסה Chrome.";
+  return false;
+ }
+ recognition=new SpeechRecognition();
+ recognition.lang="he-IL";
+ recognition.continuous=true;
+ recognition.interimResults=false;
+
+ recognition.onresult=async event=>{
+  const result=event.results[event.results.length-1];
+  if(!result.isFinal)return;
+  const text=result[0].transcript.trim();
+
+  if(/היי\s*ג.?רוויס|הי\s*ג.?רוויס|היי\s*jarvis/i.test(text)){
+   answerText.textContent="כן אדוני, אני מקשיב.";
+   setState("listening","LISTENING");
+   return;
+  }
+  if(listening&&!speaking)await askJarvis(text);
+ };
+
+ recognition.onerror=event=>console.log("Speech:",event.error);
+ recognition.onend=()=>{
+  if(listening&&!speaking){
+   try{recognition.start()}catch(e){}
+  }
+ };
+ return true;
+}
+
+function startListening(){
+ if(!recognition&&!setupRecognition())return;
+ listening=true;
+ try{recognition.start()}catch(e){}
+ setState("listening","VOICE SYSTEM ACTIVE");
+ answerText.textContent='אמור "היי ג׳רוויס" ולאחר מכן את הפקודה שלך.';
+}
+
+function stopListening(){
+ listening=false;
+ if(recognition){try{recognition.stop()}catch(e){}}
+ if(audioPlayer){audioPlayer.pause();audioPlayer=null}
+ speaking=false;
+ setState("","SYSTEM STANDBY");
+}
+
+document.getElementById("mic").onclick=()=>{
+ if(!recognition&&!setupRecognition())return;
+ listening=false;
+ try{recognition.start()}catch(e){}
+ setState("listening","LISTENING");
+ answerText.textContent="אני מקשיב...";
+};
+
+document.getElementById("wake").onclick=startListening;
+document.getElementById("stop").onclick=stopListening;
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")stopListening();
+});
 </script>
 </body>
 </html>
