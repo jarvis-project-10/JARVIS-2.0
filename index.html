@@ -3,33 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#030914">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>J.A.R.V.I.S — AI System</title>
+<meta name="theme-color" content="#020813">
+<title>J.A.R.V.I.S — Advanced AI</title>
+
+<!-- ספריית הדמות התלת-ממדית -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+    "@interviewflowai/talking-avatar": "https://cdn.jsdelivr.net/npm/@interviewflowai/talking-avatar@0.3.1/dist/index.js"
+  }
+}
+</script>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  --bg:#030914;
-  --panel:rgba(9,24,43,.78);
-  --line:rgba(66,190,255,.23);
-  --blue:#48caff;
-  --cyan:#8cecff;
-  --text:#e8f7ff;
-  --muted:#7794aa;
-  --green:#50e6b0;
-  --red:#ff647c;
+  --blue:#42caff;
+  --cyan:#a0edff;
+  --dark:#020813;
+  --panel:rgba(5,20,37,.86);
+  --line:rgba(67,190,255,.25);
+  --muted:#7897ae;
+  --green:#4fffc0;
 }
 
 * { box-sizing:border-box; }
 
 html,body {
   margin:0;
-  width:100%;
   min-height:100%;
-  background:var(--bg);
-  color:var(--text);
+  background:var(--dark);
+  color:#eaf8ff;
   font-family:Heebo,Arial,sans-serif;
 }
 
@@ -37,9 +44,9 @@ body {
   min-height:100vh;
   overflow-x:hidden;
   background:
-    radial-gradient(ellipse at 50% 38%,rgba(0,113,180,.20),transparent 42%),
-    radial-gradient(ellipse at 10% 80%,rgba(0,62,120,.18),transparent 35%),
-    linear-gradient(145deg,#020711,#071729 55%,#020711);
+    radial-gradient(ellipse at 50% 35%,rgba(0,117,190,.24),transparent 48%),
+    radial-gradient(ellipse at 5% 90%,rgba(0,65,130,.23),transparent 35%),
+    linear-gradient(135deg,#020711,#071a2e 50%,#020813);
 }
 
 body:before {
@@ -47,11 +54,11 @@ body:before {
   position:fixed;
   inset:0;
   pointer-events:none;
-  opacity:.16;
+  opacity:.19;
   background-image:
-    linear-gradient(rgba(71,177,229,.15) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(71,177,229,.15) 1px,transparent 1px);
-  background-size:48px 48px;
+    linear-gradient(rgba(63,177,230,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(63,177,230,.16) 1px,transparent 1px);
+  background-size:45px 45px;
   mask-image:linear-gradient(to bottom,black,transparent 90%);
 }
 
@@ -60,235 +67,254 @@ body:after {
   position:fixed;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(transparent 50%,rgba(0,0,0,.15) 50%);
-  background-size:100% 4px;
-  opacity:.16;
+  opacity:.12;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(70,190,255,.18) 4px
+  );
 }
 
 button,input,textarea { font:inherit; }
 
 button {
+  color:#eaf8ff;
+  background:rgba(12,44,70,.78);
   border:1px solid var(--line);
-  color:var(--text);
-  background:rgba(14,42,67,.7);
   border-radius:12px;
   padding:11px 15px;
   cursor:pointer;
   transition:.2s;
 }
 
-button:active { transform:scale(.97); }
 button:hover {
+  background:rgba(19,79,115,.9);
   border-color:var(--blue);
-  background:rgba(24,75,112,.8);
 }
 
+button:active { transform:scale(.97); }
+
 .app {
-  width:min(100%,1100px);
+  position:relative;
+  z-index:1;
+  width:min(1150px,100%);
   min-height:100vh;
   margin:auto;
-  padding:15px;
+  padding:14px;
   display:flex;
   flex-direction:column;
   gap:13px;
-  position:relative;
-  z-index:1;
 }
 
 header {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:12px 15px;
+  padding:12px 16px;
   border:1px solid var(--line);
-  background:rgba(3,14,28,.72);
-  backdrop-filter:blur(18px);
   border-radius:16px;
-  box-shadow:0 0 35px rgba(0,139,220,.08);
+  background:rgba(3,14,28,.82);
+  backdrop-filter:blur(18px);
+  box-shadow:0 0 35px rgba(0,145,220,.08);
 }
 
 .brand {
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:11px;
 }
 
-.brand-mark {
-  width:38px;
-  height:38px;
+.logo {
+  width:40px;
+  height:40px;
   display:grid;
   place-items:center;
   color:var(--cyan);
-  border:1px solid rgba(75,207,255,.55);
+  border:1px solid rgba(75,205,255,.6);
   border-radius:11px;
+  font-size:22px;
   font-weight:800;
-  box-shadow:0 0 18px rgba(50,190,255,.2);
+  box-shadow:0 0 20px rgba(50,190,255,.25);
 }
 
 .brand-name {
+  font-size:19px;
   font-weight:800;
   letter-spacing:3px;
-  font-size:18px;
 }
 
 .brand-sub {
   color:var(--muted);
-  font-size:10px;
+  font-size:9px;
   letter-spacing:2px;
 }
 
-.header-right {
+.header-info {
   text-align:left;
-  font-size:12px;
   color:var(--muted);
+  font-size:11px;
 }
 
 #clock {
-  font-size:19px;
   color:var(--cyan);
+  font-size:20px;
   font-weight:600;
 }
 
-.status-line {
+.online {
   display:flex;
   align-items:center;
   justify-content:flex-end;
-  gap:6px;
+  gap:7px;
 }
 
-.status-dot {
+.online-dot {
   width:7px;
   height:7px;
   border-radius:50%;
   background:var(--green);
-  box-shadow:0 0 10px var(--green);
+  box-shadow:0 0 12px var(--green);
 }
 
-.main-grid {
+.main {
   display:grid;
-  grid-template-columns:minmax(0,1fr) 285px;
+  grid-template-columns:minmax(0,1fr) 265px;
   gap:13px;
-  flex:1;
-  min-height:0;
 }
 
 .stage {
   position:relative;
-  min-height:510px;
+  height:510px;
   overflow:hidden;
   border:1px solid var(--line);
   border-radius:20px;
   background:
-    linear-gradient(180deg,rgba(7,24,43,.55),rgba(2,9,19,.92)),
-    radial-gradient(ellipse at 50% 55%,rgba(0,148,220,.19),transparent 55%);
-  box-shadow:inset 0 0 70px rgba(0,125,190,.08),0 15px 50px rgba(0,0,0,.25);
+    radial-gradient(ellipse at 50% 48%,rgba(0,133,205,.2),transparent 48%),
+    linear-gradient(180deg,rgba(7,25,44,.7),rgba(2,9,19,.95));
+  box-shadow:
+    inset 0 0 80px rgba(0,125,190,.1),
+    0 18px 55px rgba(0,0,0,.3);
 }
 
 .stage:before {
   content:"";
   position:absolute;
-  left:0;right:0;bottom:0;
-  height:33%;
+  left:-15%;
+  right:-15%;
+  bottom:-5%;
+  height:38%;
   background:
-    linear-gradient(transparent,rgba(0,143,205,.08)),
-    repeating-linear-gradient(90deg,transparent 0 49px,rgba(58,179,229,.12) 50px),
-    repeating-linear-gradient(0deg,transparent 0 29px,rgba(58,179,229,.12) 30px);
-  transform:perspective(250px) rotateX(55deg) scale(1.5);
+    linear-gradient(transparent,rgba(0,145,210,.09)),
+    repeating-linear-gradient(90deg,transparent 0 48px,rgba(60,180,230,.16) 49px),
+    repeating-linear-gradient(0deg,transparent 0 29px,rgba(60,180,230,.14) 30px);
+  transform:perspective(230px) rotateX(56deg);
   transform-origin:bottom;
-  opacity:.6;
   pointer-events:none;
+}
+
+.stage:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.2),transparent 25%,transparent 75%,rgba(0,0,0,.2));
 }
 
 .stage-top {
   position:absolute;
+  z-index:5;
   top:17px;
   left:18px;
   right:18px;
   display:flex;
   justify-content:space-between;
-  color:#7fa8c0;
+  color:#7faec8;
   font-size:10px;
   letter-spacing:2px;
-  z-index:3;
 }
 
 .stage-label {
   display:flex;
-  gap:7px;
   align-items:center;
+  gap:7px;
 }
 
 .stage-label:before {
   content:"";
   width:6px;
   height:6px;
-  background:var(--blue);
   border-radius:50%;
-  box-shadow:0 0 10px var(--blue);
+  background:var(--blue);
+  box-shadow:0 0 12px var(--blue);
 }
 
-.avatar-halo {
+.halo {
   position:absolute;
-  width:300px;
-  height:300px;
+  z-index:0;
+  width:390px;
+  height:390px;
   left:50%;
   top:48%;
   transform:translate(-50%,-50%);
   border-radius:50%;
-  background:radial-gradient(circle,rgba(22,150,215,.22),rgba(0,60,110,.08) 48%,transparent 70%);
-  filter:blur(10px);
-  pointer-events:none;
-}
-
-.avatar-platform {
-  position:absolute;
-  width:300px;
-  height:55px;
-  left:50%;
-  top:78%;
-  transform:translateX(-50%);
-  border:1px solid rgba(72,202,255,.28);
-  border-radius:50%;
-  background:radial-gradient(ellipse,rgba(41,171,232,.25),rgba(2,18,34,.05) 65%,transparent 70%);
-  box-shadow:0 0 35px rgba(20,151,221,.17);
-}
-
-.avatar-platform:after {
-  content:"";
-  position:absolute;
-  inset:8px 35px;
-  border:1px solid rgba(90,208,255,.22);
-  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(36,174,235,.23),
+    rgba(0,78,130,.12) 43%,
+    transparent 70%
+  );
+  filter:blur(15px);
 }
 
 #avatar {
   position:absolute;
-  inset:45px 0 35px;
   z-index:2;
-  width:100%;
-  height:calc(100% - 80px);
+  top:45px;
+  bottom:48px;
+  left:5%;
+  right:5%;
+  width:90%;
+  overflow:hidden;
 }
 
+/* הדמות עצמה נוצרת מספריית התלת-ממד */
 #avatar canvas {
-  display:block;
   width:100%;
   height:100%;
+  display:block;
+}
+
+.avatar-floor {
+  position:absolute;
+  z-index:1;
+  width:310px;
+  height:58px;
+  bottom:37px;
+  left:50%;
+  transform:translateX(-50%);
+  border-radius:50%;
+  border:1px solid rgba(76,205,255,.3);
+  background:radial-gradient(ellipse,rgba(32,165,220,.22),transparent 70%);
+  box-shadow:0 0 35px rgba(0,150,220,.15);
+  pointer-events:none;
 }
 
 .avatar-caption {
   position:absolute;
-  bottom:18px;
+  z-index:5;
+  bottom:15px;
   left:0;
   right:0;
-  z-index:4;
   text-align:center;
   color:var(--cyan);
-  font-size:12px;
+  font-size:11px;
   letter-spacing:4px;
-  text-shadow:0 0 12px rgba(72,202,255,.6);
+  text-shadow:0 0 15px rgba(72,202,255,.7);
 }
 
-.side-panel {
+.side {
   display:flex;
   flex-direction:column;
   gap:12px;
@@ -299,77 +325,75 @@ header {
   border-radius:16px;
   padding:14px;
   background:var(--panel);
-  backdrop-filter:blur(15px);
+  backdrop-filter:blur(14px);
   box-shadow:0 8px 30px rgba(0,0,0,.18);
 }
 
 .panel-title {
-  font-size:11px;
-  color:var(--cyan);
-  letter-spacing:2px;
-  margin-bottom:12px;
   display:flex;
   justify-content:space-between;
-  align-items:center;
+  margin-bottom:11px;
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:2px;
 }
 
 .metric {
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  font-size:12px;
-  color:var(--muted);
   padding:8px 0;
-  border-bottom:1px solid rgba(90,160,200,.1);
+  border-bottom:1px solid rgba(100,170,210,.1);
+  color:var(--muted);
+  font-size:12px;
 }
 
 .metric:last-child { border:0; }
-.metric strong { color:var(--text); font-weight:500; }
-
-.equalizer {
-  display:flex;
-  height:42px;
-  gap:4px;
-  align-items:center;
-  justify-content:center;
-}
-
-.equalizer i {
-  display:block;
-  width:4px;
-  height:8px;
-  border-radius:4px;
-  background:var(--blue);
-  box-shadow:0 0 8px rgba(72,202,255,.6);
-}
-
-.speaking .equalizer i {
-  animation:wave .55s ease-in-out infinite alternate;
-}
-
-.speaking .equalizer i:nth-child(2n) { animation-delay:.12s; }
-.speaking .equalizer i:nth-child(3n) { animation-delay:.24s; }
-
-@keyframes wave {
-  from { height:6px; opacity:.45; }
-  to { height:35px; opacity:1; }
-}
+.metric strong { color:#eaf8ff; font-weight:500; }
 
 .activity {
   color:var(--muted);
   font-size:12px;
-  min-height:35px;
   line-height:1.6;
+  min-height:34px;
+}
+
+.bars {
+  height:42px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+}
+
+.bars i {
+  display:block;
+  width:4px;
+  height:7px;
+  border-radius:5px;
+  background:var(--blue);
+  box-shadow:0 0 8px var(--blue);
+}
+
+.speaking .bars i {
+  animation:voice .5s ease-in-out infinite alternate;
+}
+
+.speaking .bars i:nth-child(2n) { animation-delay:.12s; }
+.speaking .bars i:nth-child(3n) { animation-delay:.22s; }
+
+@keyframes voice {
+  from { height:6px; opacity:.45; }
+  to { height:34px; opacity:1; }
 }
 
 .search-panel { display:none; }
 .search-panel.visible { display:block; }
 
 .search-result {
-  padding:9px 0;
+  padding:8px 0;
   border-bottom:1px solid rgba(90,160,200,.12);
   font-size:12px;
-  line-height:1.6;
+  line-height:1.5;
 }
 
 .search-result a {
@@ -380,27 +404,24 @@ header {
 .chat-panel {
   border:1px solid var(--line);
   border-radius:18px;
-  background:rgba(5,17,31,.92);
   overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  min-height:250px;
+  background:rgba(4,16,30,.94);
 }
 
 .chat-heading {
-  padding:12px 15px;
-  border-bottom:1px solid var(--line);
-  color:var(--cyan);
-  font-size:11px;
-  letter-spacing:2px;
   display:flex;
   justify-content:space-between;
+  padding:12px 15px;
+  color:var(--cyan);
+  border-bottom:1px solid var(--line);
+  font-size:10px;
+  letter-spacing:2px;
 }
 
 #chat {
-  padding:13px;
   height:190px;
   overflow-y:auto;
+  padding:13px;
   display:flex;
   flex-direction:column;
   gap:10px;
@@ -411,21 +432,21 @@ header {
   padding:10px 13px;
   border-radius:13px;
   font-size:13px;
-  line-height:1.65;
+  line-height:1.7;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
 
 .message.user {
   align-self:flex-start;
-  background:rgba(20,88,130,.45);
-  border:1px solid rgba(66,190,255,.2);
+  background:rgba(15,83,126,.5);
+  border:1px solid rgba(65,190,255,.2);
 }
 
 .message.ai {
   align-self:flex-end;
-  background:rgba(12,35,54,.85);
-  border:1px solid rgba(66,190,255,.16);
+  background:rgba(12,36,57,.9);
+  border:1px solid rgba(65,190,255,.17);
 }
 
 .chat-input {
@@ -436,25 +457,24 @@ header {
 }
 
 #messageInput {
-  min-width:0;
   flex:1;
-  border:1px solid rgba(80,165,210,.2);
-  border-radius:12px;
-  background:#061525;
-  color:white;
-  padding:12px;
-  outline:none;
+  min-width:0;
   resize:none;
   max-height:100px;
+  outline:none;
+  color:white;
+  background:#061525;
+  border:1px solid rgba(80,165,210,.25);
+  border-radius:12px;
+  padding:12px;
 }
 
 #messageInput:focus { border-color:var(--blue); }
 
 #sendButton {
-  background:linear-gradient(135deg,#087bb2,#07507d);
+  min-width:62px;
+  background:linear-gradient(135deg,#087eb7,#07517f);
   border-color:rgba(80,210,255,.5);
-  min-width:58px;
-  font-weight:700;
 }
 
 .controls {
@@ -464,23 +484,23 @@ header {
 }
 
 .control {
-  min-height:53px;
+  min-height:52px;
   display:flex;
   flex-direction:column;
-  align-items:center;
   justify-content:center;
-  gap:3px;
+  align-items:center;
+  gap:2px;
   font-size:11px;
 }
 
-.control span:first-child { font-size:18px; }
+.control .symbol { font-size:18px; }
 
 .modal {
   display:none;
   position:fixed;
   inset:0;
-  z-index:20;
-  background:rgba(0,0,0,.75);
+  z-index:30;
+  background:rgba(0,0,0,.78);
   backdrop-filter:blur(8px);
   align-items:center;
   justify-content:center;
@@ -493,11 +513,11 @@ header {
   width:min(100%,450px);
   max-height:80vh;
   overflow:auto;
+  padding:18px;
   border:1px solid var(--line);
   border-radius:18px;
-  padding:18px;
   background:#071829;
-  box-shadow:0 0 50px rgba(0,140,220,.18);
+  box-shadow:0 0 50px rgba(0,140,220,.2);
 }
 
 .modal-box h3 {
@@ -507,13 +527,21 @@ header {
 
 .modal-box input,.modal-box textarea {
   width:100%;
+  margin:5px 0 12px;
+  padding:11px;
+  color:white;
   background:#020d19;
   border:1px solid var(--line);
-  color:white;
-  padding:11px;
   border-radius:10px;
-  margin:5px 0 12px;
 }
+
+.modal-actions {
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+
+.modal-actions button { flex:1; }
 
 .modal-item {
   padding:10px;
@@ -527,43 +555,27 @@ header {
   font-size:11px;
 }
 
-.modal-actions {
-  display:flex;
-  gap:8px;
-  margin-top:12px;
-}
-
-.modal-actions button { flex:1; }
-
 footer {
+  padding:4px;
   text-align:center;
   color:#48657c;
   font-size:9px;
   letter-spacing:3px;
-  padding:4px;
 }
 
 @media(max-width:760px) {
   .app { padding:9px; gap:9px; }
-  header { padding:10px; }
-  .main-grid { grid-template-columns:1fr; }
-  .side-panel {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-  }
-  .stage { min-height:420px; }
-  #avatar { inset:40px 0 30px; height:calc(100% - 70px); }
-  .avatar-platform { top:80%; width:250px; }
-  .chat-panel { min-height:235px; }
-  #chat { height:160px; }
-  .brand-name { font-size:15px; }
+  .main { grid-template-columns:1fr; }
+  .stage { height:440px; }
+  .side { display:grid; grid-template-columns:1fr 1fr; }
+  #chat { height:165px; }
+  .brand-name { font-size:16px; }
 }
 
 @media(max-width:390px) {
-  .side-panel { grid-template-columns:1fr; }
-  .stage { min-height:380px; }
+  .side { grid-template-columns:1fr; }
+  .stage { height:390px; }
   .controls { gap:5px; }
-  .control { font-size:10px; }
 }
 </style>
 </head>
@@ -573,65 +585,66 @@ footer {
 
 <header>
   <div class="brand">
-    <div class="brand-mark">J</div>
+    <div class="logo">J</div>
     <div>
       <div class="brand-name">J.A.R.V.I.S</div>
-      <div class="brand-sub">PERSONAL AI SYSTEM</div>
+      <div class="brand-sub">ADVANCED INTELLIGENCE SYSTEM</div>
     </div>
   </div>
-  <div class="header-right">
+  <div class="header-info">
     <div id="clock">--:--:--</div>
-    <div class="status-line">
-      <span class="status-dot"></span>
+    <div class="online">
+      <span class="online-dot"></span>
       <span id="systemStatus">SYSTEM ONLINE</span>
     </div>
   </div>
 </header>
 
-<div class="main-grid">
+<main class="main">
   <section class="stage" id="visualArea">
     <div class="stage-top">
-      <div class="stage-label">HOLOGRAPHIC INTERFACE</div>
-      <div id="avatarState">INITIALIZING</div>
+      <span class="stage-label">HOLOGRAPHIC AVATAR</span>
+      <span id="avatarState">INITIALIZING</span>
     </div>
-    <div class="avatar-halo"></div>
-    <div class="avatar-platform"></div>
+
+    <div class="halo"></div>
     <div id="avatar"></div>
+    <div class="avatar-floor"></div>
     <div class="avatar-caption" id="faceLabel">J.A.R.V.I.S</div>
   </section>
 
-  <aside class="side-panel">
+  <aside class="side">
     <div class="panel">
       <div class="panel-title">SYSTEM STATUS <span>●</span></div>
       <div class="metric"><span>AI ENGINE</span><strong id="aiStatus">READY</strong></div>
-      <div class="metric"><span>AVATAR</span><strong id="modelStatus">LOADING</strong></div>
+      <div class="metric"><span>3D AVATAR</span><strong id="modelStatus">LOADING</strong></div>
       <div class="metric"><span>VOICE</span><strong id="voiceStatus">STANDBY</strong></div>
       <div class="metric"><span>NETWORK</span><strong id="networkStatus">CHECKING</strong></div>
     </div>
 
     <div class="panel">
       <div class="panel-title">VOICE ACTIVITY</div>
-      <div class="equalizer" id="equalizer">
+      <div class="bars">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i>
       </div>
       <div class="activity" id="activity">ממתין לפקודה שלך.</div>
     </div>
 
     <div class="panel search-panel" id="searchPanel">
       <div class="panel-title">WEB INTELLIGENCE</div>
-      <div id="searchStatus" class="activity"></div>
+      <div class="activity" id="searchStatus"></div>
       <div id="searchResults"></div>
     </div>
 
     <div class="panel">
-      <div class="panel-title">QUICK ACCESS</div>
+      <div class="panel-title">PERSONAL DATA</div>
       <div class="metric"><span>זיכרונות</span><strong id="memoryCount">0</strong></div>
       <div class="metric"><span>תזכורות</span><strong id="reminderCount">0</strong></div>
       <div class="metric"><span>הודעות</span><strong id="historyCount">0</strong></div>
     </div>
   </aside>
-</div>
+</main>
 
 <section class="chat-panel">
   <div class="chat-heading">
@@ -639,7 +652,7 @@ footer {
     <span id="chatState">ONLINE</span>
   </div>
   <div id="chat">
-    <div class="message ai">שלום. אני JARVIS. המערכת מוכנה. איך אפשר לעזור?</div>
+    <div class="message ai">שלום. אני JARVIS. המערכת מוכנה לפעולה. איך אפשר לעזור?</div>
   </div>
   <div class="chat-input">
     <textarea id="messageInput" rows="1" placeholder="כתוב הודעה ל-JARVIS..."></textarea>
@@ -649,20 +662,20 @@ footer {
 
 <div class="controls">
   <button class="control" id="micButton">
-    <span>🎙️</span><span>מיקרופון</span>
+    <span class="symbol">🎙️</span><span>מיקרופון</span>
   </button>
   <button class="control" id="memoryButton">
-    <span>🧠</span><span>זיכרון</span>
+    <span class="symbol">🧠</span><span>זיכרון</span>
   </button>
   <button class="control" id="reminderButton">
-    <span>⏰</span><span>תזכורות</span>
+    <span class="symbol">⏰</span><span>תזכורות</span>
   </button>
   <button class="control" id="clearButton">
-    <span>⌫</span><span>נקה צ'אט</span>
+    <span class="symbol">⌫</span><span>נקה צ'אט</span>
   </button>
 </div>
 
-<footer>J.A.R.V.I.S ARTIFICIAL INTELLIGENCE INTERFACE</footer>
+<footer>J.A.R.V.I.S • PERSONAL ARTIFICIAL INTELLIGENCE</footer>
 </div>
 
 <div class="modal" id="memoryModal">
@@ -692,8 +705,14 @@ footer {
 </div>
 
 <script type="module">
-const API_URL = "https://jarvis-ai1.reuvennfarhi12.workers.dev/";
+import { AVATARS, TalkingAvatar }
+  from "@interviewflowai/talking-avatar";
 
+/* חיבור לשרת הקיים */
+const API_URL =
+  "https://jarvis-ai1.reuvennfarhi12.workers.dev/";
+
+/* שמות האחסון נשארים זהים */
 const MEMORY_KEY = "jarvis_memory_v2";
 const REMINDER_KEY = "jarvis_reminders_v2";
 const HISTORY_KEY = "jarvis_history_v2";
@@ -711,8 +730,7 @@ let history = loadStorage(HISTORY_KEY, []);
 
 function loadStorage(key, fallback) {
   try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return value ?? fallback;
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
     return fallback;
   }
@@ -728,13 +746,13 @@ function updateCounts() {
   $("historyCount").textContent = history.length;
 }
 
-function clock() {
-  const now = new Date();
-  $("clock").textContent = now.toLocaleTimeString("he-IL");
+function updateClock() {
+  $("clock").textContent =
+    new Date().toLocaleTimeString("he-IL");
 }
 
-setInterval(clock, 1000);
-clock();
+setInterval(updateClock, 1000);
+updateClock();
 
 function setActivity(text) {
   $("activity").textContent = text;
@@ -742,16 +760,20 @@ function setActivity(text) {
 
 function setBusy(value) {
   busy = value;
-  $("aiStatus").textContent = value ? "PROCESSING" : "READY";
+  $("aiStatus").textContent = value ? "THINKING" : "READY";
   $("chatState").textContent = value ? "PROCESSING..." : "ONLINE";
-  if (avatar) avatar.setStatus(value ? "thinking" : "listening");
+
+  if (avatarReady) {
+    avatar.setStatus(value ? "thinking" : "listening");
+  }
 }
 
 function setSpeaking(value) {
   $("visualArea").classList.toggle("speaking", value);
   $("voiceStatus").textContent = value ? "SPEAKING" : "STANDBY";
   $("avatarState").textContent = value ? "VOICE OUTPUT" : "ACTIVE";
-  $("faceLabel").textContent = value ? "J.A.R.V.I.S • SPEAKING" : "J.A.R.V.I.S";
+  $("faceLabel").textContent =
+    value ? "J.A.R.V.I.S • SPEAKING" : "J.A.R.V.I.S";
 }
 
 function addMessage(role, content, save = true) {
@@ -765,9 +787,13 @@ function addMessage(role, content, save = true) {
     history.push({
       role,
       content,
-      time: Date.now()
+      time:Date.now()
     });
-    if (history.length > 150) history = history.slice(-150);
+
+    if (history.length > 150) {
+      history = history.slice(-150);
+    }
+
     saveStorage(HISTORY_KEY, history);
     updateCounts();
   }
@@ -778,17 +804,12 @@ function restoreHistory() {
   if (!history.length) return;
 
   $("chat").innerHTML = "";
-  history.slice(-35).forEach(item => {
+
+  history.slice(-40).forEach(item => {
     if (item && item.content) {
       addMessage(item.role || "ai", item.content, false);
     }
   });
-}
-
-function showSearchLoading() {
-  $("searchPanel").classList.add("visible");
-  $("searchStatus").textContent = "בודק מידע...";
-  $("searchResults").innerHTML = "";
 }
 
 function renderSearchResults(data) {
@@ -801,39 +822,45 @@ function renderSearchResults(data) {
   $("searchStatus").textContent =
     "מקור: " + (data.searchProvider || "Web Search");
 
-  const sources = Array.isArray(data.sources) ? data.sources : [];
   $("searchResults").innerHTML = "";
+
+  const sources = Array.isArray(data.sources)
+    ? data.sources
+    : [];
 
   sources.slice(0, 5).forEach(source => {
     const item = document.createElement("div");
     item.className = "search-result";
 
     const link = document.createElement("a");
-    link.textContent = source.title || source.name || "מקור מידע";
+    link.textContent =
+      source.title || source.name || "מקור מידע";
     link.href = source.url || source.link || "#";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
 
-    const desc = document.createElement("div");
-    desc.textContent = source.snippet || source.description || "";
+    const description = document.createElement("div");
+    description.textContent =
+      source.snippet || source.description || "";
 
-    item.append(link, desc);
+    item.append(link, description);
     $("searchResults").appendChild(item);
   });
 }
 
-function base64ToBlob(value) {
-  let b64 = value;
+/* המרת האודיו שהשרת מחזיר ל-Blob */
+function audioBlob(value) {
+  let base64 = value;
   let mime = "audio/mpeg";
 
   if (value.startsWith("data:")) {
     const parts = value.split(",");
     const match = parts[0].match(/data:(.*?);base64/);
     if (match) mime = match[1];
-    b64 = parts[1];
+    base64 = parts[1];
   }
 
-  const binary = atob(b64);
+  const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
 
   for (let i = 0; i < binary.length; i++) {
@@ -843,13 +870,14 @@ function base64ToBlob(value) {
   return new Blob([bytes], {type:mime});
 }
 
-async function playAudio(base64) {
-  if (!base64) return;
+/* הדמות משמיעה את האודיו ומסנכרנת את תנועת הפה */
+async function playAudio(value) {
+  if (!value) return;
 
   try {
-    const blob = base64ToBlob(base64);
+    const blob = audioBlob(value);
 
-    if (avatar && avatarReady) {
+    if (avatarReady) {
       setSpeaking(true);
       try {
         await avatar.speak(blob);
@@ -859,8 +887,10 @@ async function playAudio(base64) {
       return;
     }
 
+    /* גיבוי אם הדמות לא נטענה */
     const url = URL.createObjectURL(blob);
     const audio = new Audio(url);
+
     setSpeaking(true);
 
     audio.onended = () => {
@@ -874,8 +904,9 @@ async function playAudio(base64) {
     };
 
     await audio.play();
+
   } catch (error) {
-    console.error("Audio error:", error);
+    console.error("Audio playback error:", error);
     setSpeaking(false);
   }
 }
@@ -897,6 +928,7 @@ function speakFallback(text) {
   speechSynthesis.speak(utterance);
 }
 
+/* שליחת הודעה לשרת */
 async function sendMessage() {
   if (busy) return;
 
@@ -907,16 +939,16 @@ async function sendMessage() {
   addMessage("user", message);
 
   setBusy(true);
-  setActivity("מעבד את הבקשה שלך...");
-  showSearchLoading();
+  setActivity("מנתח את הבקשה ומחפש מידע...");
+  $("searchPanel").classList.add("visible");
+  $("searchStatus").textContent = "בודק מידע...";
+  $("searchResults").innerHTML = "";
 
   try {
-    const fullMessage = message;
-
     const response = await fetch(API_URL, {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:fullMessage})
+      body:JSON.stringify({message})
     });
 
     if (!response.ok) {
@@ -925,12 +957,12 @@ async function sendMessage() {
 
     const data = await response.json();
 
-    const reply = data.reply || data.response || "לא קיבלתי תשובה מהשרת.";
+    const reply =
+      data.reply || data.response || "לא התקבלה תשובה מהשרת.";
 
     addMessage("ai", reply);
     renderSearchResults(data);
-
-    setActivity("התגובה התקבלה בהצלחה.");
+    setActivity("התגובה התקבלה.");
 
     if (data.audio) {
       await playAudio(data.audio);
@@ -940,8 +972,11 @@ async function sendMessage() {
 
   } catch (error) {
     console.error(error);
-    addMessage("ai", "לא הצלחתי להתחבר לשרת. בדוק את החיבור ונסה שוב.");
-    setActivity("שגיאת תקשורת עם השרת.");
+    addMessage(
+      "ai",
+      "לא הצלחתי להתחבר לשרת. בדוק את החיבור ונסה שוב."
+    );
+    setActivity("שגיאת תקשורת.");
   } finally {
     setBusy(false);
   }
@@ -956,19 +991,10 @@ $("messageInput").addEventListener("keydown", event => {
   }
 });
 
-$("clearButton").addEventListener("click", () => {
-  if (!confirm("למחוק את היסטוריית השיחה?")) return;
-  history = [];
-  saveStorage(HISTORY_KEY, history);
-  $("chat").innerHTML = "";
-  addMessage("ai", "היסטוריית השיחה נוקתה. אני מוכן.");
-  updateCounts();
-});
-
-/* MICROPHONE */
-
+/* מיקרופון */
 const SpeechRecognition =
-  window.SpeechRecognition || window.webkitSpeechRecognition;
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
 
 if (SpeechRecognition) {
   recognition = new SpeechRecognition();
@@ -979,12 +1005,12 @@ if (SpeechRecognition) {
   recognition.onstart = () => {
     $("voiceStatus").textContent = "LISTENING";
     setActivity("אני מקשיב...");
-    if (avatar) avatar.setStatus("listening");
+    if (avatarReady) avatar.setStatus("listening");
   };
 
   recognition.onresult = event => {
-    const transcript = event.results[0][0].transcript;
-    $("messageInput").value = transcript;
+    $("messageInput").value =
+      event.results[0][0].transcript;
     sendMessage();
   };
 
@@ -1011,18 +1037,19 @@ $("micButton").addEventListener("click", () => {
   }
 });
 
-/* MEMORY */
-
+/* זיכרון */
 function renderMemories() {
   $("memoryList").innerHTML = "";
 
   memories.forEach((item, index) => {
     const row = document.createElement("div");
     row.className = "modal-item";
-    row.textContent = typeof item === "string" ? item : item.text || "";
+    row.textContent =
+      typeof item === "string" ? item : item.text || "";
 
     const remove = document.createElement("button");
     remove.textContent = "מחק";
+
     remove.onclick = () => {
       memories.splice(index, 1);
       saveStorage(MEMORY_KEY, memories);
@@ -1044,13 +1071,18 @@ $("saveMemory").onclick = () => {
   const value = $("memoryInput").value.trim();
   if (!value) return;
 
-  memories.push({text:value, time:Date.now()});
+  memories.push({
+    text:value,
+    time:Date.now()
+  });
+
   saveStorage(MEMORY_KEY, memories);
   $("memoryInput").value = "";
   renderMemories();
   updateCounts();
 };
 
+/* תזכורות */
 function renderReminders() {
   $("reminderList").innerHTML = "";
 
@@ -1066,6 +1098,7 @@ function renderReminders() {
 
     const remove = document.createElement("button");
     remove.textContent = "מחק";
+
     remove.onclick = () => {
       reminders.splice(index, 1);
       saveStorage(REMINDER_KEY, reminders);
@@ -1099,27 +1132,13 @@ $("saveReminder").onclick = () => {
   });
 
   saveStorage(REMINDER_KEY, reminders);
+
   $("reminderText").value = "";
   $("reminderTime").value = "";
+
   renderReminders();
   updateCounts();
 };
-
-document.querySelectorAll(".closeModal").forEach(button => {
-  button.onclick = () => {
-    document.querySelectorAll(".modal").forEach(modal => {
-      modal.classList.remove("open");
-    });
-  };
-});
-
-document.querySelectorAll(".modal").forEach(modal => {
-  modal.addEventListener("click", event => {
-    if (event.target === modal) modal.classList.remove("open");
-  });
-});
-
-/* REMINDER CHECK */
 
 function checkReminders() {
   const now = Date.now();
@@ -1132,85 +1151,167 @@ function checkReminders() {
 
       alert("תזכורת JARVIS: " + item.text);
 
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("JARVIS Reminder", {body:item.text});
+      if (
+        "Notification" in window &&
+        Notification.permission === "granted"
+      ) {
+        new Notification("JARVIS", {
+          body:item.text
+        });
       }
     }
   });
 
-  if (changed) saveStorage(REMINDER_KEY, reminders);
+  if (changed) {
+    saveStorage(REMINDER_KEY, reminders);
+  }
 }
 
 setInterval(checkReminders, 15000);
 
-/* NETWORK */
+/* חלונות */
+document.querySelectorAll(".closeModal").forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll(".modal").forEach(modal => {
+      modal.classList.remove("open");
+    });
+  };
+});
 
+document.querySelectorAll(".modal").forEach(modal => {
+  modal.addEventListener("click", event => {
+    if (event.target === modal) {
+      modal.classList.remove("open");
+    }
+  });
+});
+
+/* ניקוי צ'אט */
+$("clearButton").onclick = () => {
+  if (!confirm("למחוק את היסטוריית השיחה?")) return;
+
+  history = [];
+  saveStorage(HISTORY_KEY, history);
+  $("chat").innerHTML = "";
+
+  addMessage("ai", "היסטוריית השיחה נוקתה. אני מוכן.");
+  updateCounts();
+};
+
+/* חיבור רשת */
 function updateNetwork() {
   const online = navigator.onLine;
-  $("networkStatus").textContent = online ? "ONLINE" : "OFFLINE";
-  $("networkStatus").style.color = online ? "var(--green)" : "var(--red)";
+
+  $("networkStatus").textContent =
+    online ? "ONLINE" : "OFFLINE";
+
+  $("networkStatus").style.color =
+    online ? "var(--green)" : "#ff647c";
 }
 
 window.addEventListener("online", updateNetwork);
 window.addEventListener("offline", updateNetwork);
 updateNetwork();
 
-/* 3D TALKING AVATAR */
-
+/* טעינת הדמות הגברית התלת-ממדית */
 async function initializeAvatar() {
-  $("avatarState").textContent = "LOADING 3D MODEL";
+  $("avatarState").textContent = "LOADING HUMAN MODEL";
   $("modelStatus").textContent = "LOADING";
 
   try {
-    const module = await import(
-      "https://esm.sh/@interviewflowai/talking-avatar?bundle"
-    );
-
-    const TalkingAvatar = module.TalkingAvatar;
-    const AVATARS = module.AVATARS;
-
     avatar = new TalkingAvatar({
       container:$("avatar"),
       avatarUrl:AVATARS.male,
       onError:error => {
-        console.error("Avatar error:", error);
-        $("modelStatus").textContent = "MODEL ERROR";
+        console.error("Avatar background error:", error);
       }
     });
 
     await avatar.ready;
 
     avatarReady = true;
+
     $("modelStatus").textContent = "ONLINE";
-    $("avatarState").textContent = "3D AVATAR ONLINE";
+    $("avatarState").textContent = "HUMAN AVATAR ONLINE";
     $("faceLabel").textContent = "J.A.R.V.I.S";
-    setActivity("הדמות התלת־ממדית מוכנה.");
+
+    avatar.setStatus("listening");
+
+    setActivity("הדמות האנושית התלת-ממדית מוכנה.");
 
   } catch (error) {
-    console.error("Could not load avatar:", error);
-    $("modelStatus").textContent = "UNAVAILABLE";
+    console.error("Avatar loading failed:", error);
+
+    $("modelStatus").textContent = "LOAD ERROR";
     $("avatarState").textContent = "AVATAR UNAVAILABLE";
-    setActivity("לא הצלחתי לטעון את הדמות. שאר המערכת עדיין זמינה.");
+
+    setActivity(
+      "לא הצלחתי לטעון את הדמות. בדוק חיבור אינטרנט ורענן."
+    );
   }
 }
 
-/* START */
-
+/* הפעלה ראשונית */
 restoreHistory();
 updateCounts();
 initializeAvatar();
 
-if ("Notification" in window && Notification.permission === "default") {
-  // בקשת הרשאה תיעשה רק אם המשתמש יפעיל תזכורות.
-}
-
+/* רישום Service Worker קיים */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.log("Service worker:", error));
+      .catch(error => {
+        console.log("Service worker:", error);
+      });
   });
 }
+</script>
+<button id="installJarvis" style="
+position:fixed;
+top:15px;
+left:15px;
+z-index:99999;
+padding:12px 18px;
+border:1px solid #00d9ff;
+border-radius:12px;
+background:rgba(0,20,40,0.9);
+color:#00eaff;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+display:none;
+">
+⬇ התקנת JARVIS
+</button>
 
+<script>
+let deferredInstallPrompt = null;
+
+const installButton = document.getElementById("installJarvis");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.style.display = "block";
+});
+
+installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+
+  deferredInstallPrompt.prompt();
+
+  const result = await deferredInstallPrompt.userChoice;
+
+  if (result.outcome === "accepted") {
+    installButton.style.display = "none";
+  }
+
+  deferredInstallPrompt = null;
+});
+
+window.addEventListener("appinstalled", () => {
+  installButton.style.display = "none";
+});
 </script>
 </body>
 </html>
