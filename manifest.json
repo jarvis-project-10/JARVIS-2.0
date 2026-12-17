@@ -1,19 +1,20 @@
 {
-  "name": "JARVIS AI",
+  "id": "./",
+  "name": "J.A.R.V.I.S",
   "short_name": "JARVIS",
-  "description": "Personal AI Assistant",
+  "description": "Advanced holographic AI assistant",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#020916",
-  "theme_color": "#020916",
+  "background_color": "#020711",
+  "theme_color": "#020711",
   "icons": [
     {
-      "src": "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/solid/robot.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
