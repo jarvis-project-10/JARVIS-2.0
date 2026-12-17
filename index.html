@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020711">
+<title>JARVIS 2.0</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --cyan:#00d9ff;
+ --blue:#087cff;
+ --light:#b8f5ff;
+ --muted:#4c91aa;
+}
+body{
+ margin:0;
+ min-height:100vh;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 48%,#092b43 0%,#03121f 35%,#01050c 78%);
+ color:var(--light);
+ font-family:Arial,sans-serif;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.2;
+ background-image:
+ linear-gradient(rgba(0,180,255,.12) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(0,180,255,.12) 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:radial-gradient(ellipse,black,transparent 75%);
+}
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(ellipse,transparent 40%,#000 100%);
+}
+.app{
+ position:relative;
+ z-index:1;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ padding:22px;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #0b526c;
+ padding-bottom:15px;
+}
+.brand{
+ font-size:20px;
+ letter-spacing:6px;
+ text-shadow:0 0 18px var(--cyan);
+}
+.system{
+ font-size:10px;
+ letter-spacing:3px;
+ color:#61b7ce;
+}
+.main{
+ flex:1;
+ display:grid;
+ grid-template-columns:1fr minmax(280px,520px) 1fr;
+ align-items:center;
+ gap:20px;
+}
+.panel{
+ border:1px solid #0a6685;
+ background:linear-gradient(135deg,#06243a99,#03101b88);
+ box-shadow:0 0 25px #008cff18,inset 0 0 25px #008cff0c;
+ padding:18px;
+ min-height:190px;
+ backdrop-filter:blur(8px);
+}
+.panel-title{
+ font-size:10px;
+ letter-spacing:3px;
+ color:#55c9e8;
+ margin-bottom:18px;
+}
+.metric{
+ font-size:13px;
+ margin:13px 0;
+ color:#a9eaff;
+}
+.metric span{color:#4b9db9;float:left}
+.center{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ min-width:0;
+}
+.orb-wrap{
+ position:relative;
+ width:min(66vw,360px);
+ aspect-ratio:1;
+ display:grid;
+ place-items:center;
+ cursor:pointer;
+ filter:drop-shadow(0 0 25px #00bfff55);
+}
+.ring{
+ position:absolute;
+ border-radius:50%;
+ border:1px solid #00cfff99;
+}
+.r1{inset:3%;border-width:2px;box-shadow:0 0 22px #00cfff44}
+.r2{inset:10%;border-style:dashed;animation:rotate 28s linear infinite}
+.r3{inset:18%;border-width:2px;border-color:#4ceaff55;animation:rotate 18s linear infinite reverse}
+.r4{inset:25%;border-style:dotted;animation:rotate 12s linear infinite}
+.r5{
+ inset:34%;
+ border:2px solid #8bf4ff;
+ box-shadow:0 0 35px #00cfff, inset 0 0 25px #00aaff;
+}
+.orb-core{
+ width:24%;
+ aspect-ratio:1;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,white 0%,#8bf5ff 14%,#00aaff 42%,#00345d 75%);
+ box-shadow:0 0 35px #00cfff,0 0 90px #007bff88;
+ animation:breathe 3s ease-in-out infinite;
+}
+.ring:before{
+ content:"";
+ position:absolute;
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#bafaff;
+ box-shadow:0 0 15px #00dfff;
+ top:50%;left:-4px;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes breathe{
+ 50%{transform:scale(1.13);box-shadow:0 0 55px #00dfff,0 0 110px #007bff}
+}
+.center-label{
+ margin-top:25px;
+ font-size:12px;
+ letter-spacing:5px;
+ color:#8beaff;
+ text-shadow:0 0 12px #00cfff;
+}
+.status{
+ margin-top:12px;
+ font-size:11px;
+ color:#4eabc5;
+ letter-spacing:3px;
+}
+.response{
+ width:min(90%,600px);
+ min-height:55px;
+ max-height:110px;
+ overflow:auto;
+ margin-top:22px;
+ text-align:center;
+ line-height:1.7;
+ font-size:15px;
+ color:#d8faff;
+ text-shadow:0 0 12px #00aaff55;
+}
+footer{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ padding-top:15px;
+ border-top:1px solid #0b526c;
+}
+button,input{
+ font:inherit;
+}
+button{
+ border:1px solid #087fa8;
+ color:#a9f2ff;
+ background:#031b2a;
+ padding:12px 20px;
+ cursor:pointer;
+ letter-spacing:1px;
+ box-shadow:0 0 15px #008cff22;
+}
+button:hover{background:#07334a}
+button:disabled{opacity:.45}
+input{
+ width:min(45vw,380px);
+ min-width:100px;
+ background:#03131f;
+ border:1px solid #087fa8;
+ color:white;
+ padding:12px;
+ outline:none;
+}
+input::placeholder{color:#477d91}
+.listening .orb-core{animation:breathe .65s infinite}
+.listening .r1{box-shadow:0 0 45px #00eaff}
+.thinking .r2{animation-duration:3s}
+.speaking .orb-core{animation:breathe .4s infinite}
+@media(max-width:700px){
+ .app{padding:14px}
+ .main{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+ }
+ .panel{
+  min-height:0;
+  width:100%;
+  padding:10px 14px;
+ }
+ .panel.left{display:none}
+ .panel.right{
+  display:flex;
+  justify-content:space-around;
+  gap:10px;
+ }
+ .metric{font-size:10px;margin:5px}
+ .panel-title{display:none}
+ .orb-wrap{width:min(66vw,300px)}
+ .center-label{margin-top:18px}
+ .response{margin-top:12px}
+ footer{gap:6px}
+ footer button{padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand">J.A.R.V.I.S</div>
+ <div class="system">ARTIFICIAL INTELLIGENCE SYSTEM</div>
+ <div class="system" id="clock">ONLINE</div>
+</header>
+
+<main class="main">
+ <section class="panel left">
+  <div class="panel-title">SYSTEM DIAGNOSTICS</div>
+  <div class="metric">CORE <span>ACTIVE</span></div>
+  <div class="metric">AI ENGINE <span>GROQ</span></div>
+  <div class="metric">VOICE ENGINE <span>ELEVENLABS</span></div>
+  <div class="metric">INTERFACE <span>ONLINE</span></div>
+ </section>
+
+ <section class="center">
+  <div class="orb-wrap" id="orb" onclick="listen()">
+   <div class="ring r1"></div>
+   <div class="ring r2"></div>
+   <div class="ring r3"></div>
+   <div class="ring r4"></div>
+   <div class="ring r5"></div>
+   <div class="orb-core"></div>
+  </div>
+  <div class="center-label">JARVIS 2.0</div>
+  <div class="status" id="status">SYSTEM STANDBY</div>
+  <div class="response" id="answer">
+   שלום. אני JARVIS. המערכת מוכנה לפקודתך.
+  </div>
+ </section>
+
+ <section class="panel right">
+  <div class="panel-title">LIVE SYSTEM STATUS</div>
+  <div class="metric">NETWORK <span>CONNECTED</span></div>
+  <div class="metric">SECURITY <span>ACTIVE</span></div>
+  <div class="metric">VOICE <span>READY</span></div>
+  <div class="metric">MODE <span>ASSISTANT</span></div>
+ </section>
+</main>
+
+<footer>
+ <button id="mic" onclick="listen()">האזנה</button>
+ <input id="message" type="text" placeholder="כתוב פקודה ל-JARVIS...">
+ <button id="send" onclick="sendText()">שלח</button>
+</footer>
+</div>
+
+<script>
+const API_URL="https://jarvis-ai1.reuvennfarhi12.workers.dev/";
+
+const statusEl=document.getElementById("status");
+const answerEl=document.getElementById("answer");
+const app=document.querySelector(".app");
+const input=document.getElementById("message");
+const mic=document.getElementById("mic");
+const send=document.getElementById("send");
+
+let busy=false;
+
+function setStatus(text,mode=""){
+ statusEl.textContent=text;
+ app.classList.remove("listening","thinking","speaking");
+ if(mode) app.classList.add(mode);
+}
+
+async function askJarvis(message){
+ if(busy)return;
+ busy=true;
+ mic.disabled=true;
+ send.disabled=true;
+ setStatus("PROCESSING REQUEST","thinking");
+ answerEl.textContent="מעבד את הבקשה...";
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
+
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.details||data.error||"Server error");
+  if(!data.reply) throw new Error("No reply received");
+
+  answerEl.textContent=data.reply;
+
+  if(!data.audio) throw new Error(data.error||"Audio unavailable");
+
+  setStatus("JARVIS SPEAKING","speaking");
+  const audio=new Audio("data:audio/mpeg;base64,"+data.audio);
+
+  await new Promise((resolve,reject)=>{
+   audio.onended=resolve;
+   audio.onerror=()=>reject(new Error("Audio playback failed"));
+   audio.play().catch(reject);
+  });
+
+  setStatus("SYSTEM STANDBY");
+ }catch(error){
+  console.error(error);
+  setStatus("CONNECTION ERROR");
+  answerEl.textContent="שגיאה: "+error.message;
+ }finally{
+  busy=false;
+  mic.disabled=false;
+  send.disabled=false;
+ }
+}
+
+function sendText(){
+ const message=input.value.trim();
+ if(!message)return;
+ input.value="";
+ askJarvis(message);
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendText();
+});
+
+function listen(){
+ if(busy)return;
+
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  answerEl.textContent="זיהוי קולי אינו נתמך. פתח את האתר ב-Chrome.";
+  return;
+ }
+
+ const recognition=new Recognition();
+ recognition.lang="he-IL";
+ recognition.interimResults=false;
+ recognition.maxAlternatives=1;
+
+ setStatus("LISTENING","listening");
+ mic.disabled=true;
+
+ recognition.onresult=event=>{
+  const message=event.results[0][0].transcript;
+  answerEl.textContent="אתה: "+message;
+  askJarvis(message);
+ };
+
+ recognition.onerror=()=>{
+  setStatus("SYSTEM STANDBY");
+  answerEl.textContent="לא הצלחתי לזהות את הדיבור. נסה שוב.";
+ };
+
+ recognition.onend=()=>{
+  if(!busy)mic.disabled=false;
+  if(statusEl.textContent==="LISTENING")setStatus("SYSTEM STANDBY");
+ };
+
+ try{recognition.start();}
+ catch(error){
+  mic.disabled=false;
+  setStatus("SYSTEM STANDBY");
+ }
+}
+
+function updateClock(){
+ document.getElementById("clock").textContent=
+  new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+</body>
+</html>
