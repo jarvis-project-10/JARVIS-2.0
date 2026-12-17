@@ -1,20 +1,19 @@
 {
-  "name": "JARVIS 2.0",
+  "name": "JARVIS AI",
   "short_name": "JARVIS",
-  "description": "Your personal AI assistant",
-  "lang": "he",
-  "dir": "rtl",
+  "description": "Personal AI Assistant",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#020711",
-  "theme_color": "#020711",
+  "orientation": "portrait",
+  "background_color": "#020916",
+  "theme_color": "#020916",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/solid/robot.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
