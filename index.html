@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020711">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,653 +12,1174 @@
 <title>JARVIS 2.0</title>
 
 <style>
-*{box-sizing:border-box}
-:root{
- --cyan:#00d9ff;
- --blue:#087cff;
- --light:#c8f8ff;
- --muted:#5da9c2;
+:root {
+  --cyan:#00e5ff;
+  --blue:#087cff;
+  --light:#d9fbff;
+  --muted:#62a9c6;
+  --panel:rgba(3,23,42,.82);
+  --glow:0 0 25px rgba(0,205,255,.3);
 }
-body{
- margin:0;min-height:100vh;overflow-x:hidden;
- background:radial-gradient(ellipse at 50% 45%,#092b43 0%,#03121f 38%,#01050c 82%);
- color:var(--light);font-family:Arial,sans-serif
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--light);
+  background:
+    radial-gradient(ellipse at 50% 42%,#0b3450 0%,#041625 42%,#01050d 100%);
+  font-family:Arial,sans-serif;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
- background-image:linear-gradient(rgba(0,180,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,.13) 1px,transparent 1px);
- background-size:48px 48px;
- mask-image:radial-gradient(ellipse,black,transparent 76%)
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background-image:
+    linear-gradient(#00aaff20 1px,transparent 1px),
+    linear-gradient(90deg,#00aaff20 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(ellipse,black,transparent 80%);
 }
-body:after{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:radial-gradient(ellipse,transparent 40%,#000 100%)
+body:after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse,transparent 35%,#000b 100%);
 }
-.app{
- position:relative;z-index:1;min-height:100vh;
- display:flex;flex-direction:column;padding:20px
+.app {
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
 }
-header{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;border-bottom:1px solid #0b526c;padding-bottom:14px
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding-bottom:14px;
+  border-bottom:1px solid #08708b88;
 }
-.brand{font-size:20px;letter-spacing:6px;text-shadow:0 0 18px var(--cyan);white-space:nowrap}
-.system{font-size:10px;letter-spacing:2px;color:#61b7ce}
-.main{
- flex:1;display:grid;
- grid-template-columns:1fr minmax(280px,520px) 1fr;
- align-items:center;gap:20px
+.brand {
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:5px;
+  color:#d8fbff;
+  text-shadow:0 0 18px var(--cyan);
 }
-.panel{
- border:1px solid #0a6685;
- background:linear-gradient(135deg,#06243a99,#03101b88);
- box-shadow:0 0 25px #008cff18,inset 0 0 25px #008cff0c;
- padding:18px;min-height:190px;backdrop-filter:blur(8px)
+.header-info {
+  color:#6fcde7;
+  font-size:11px;
+  letter-spacing:2px;
 }
-.panel-title{font-size:10px;letter-spacing:3px;color:#55c9e8;margin-bottom:18px}
-.metric{font-size:13px;margin:13px 0;color:#a9eaff}
-.metric span{color:#4bdbbd;float:left}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
-.face-wrap{
- position:relative;width:min(68vw,360px);aspect-ratio:1;
- display:grid;place-items:center;
- filter:drop-shadow(0 0 25px #00bfff55)
+.main {
+  flex:1;
+  display:grid;
+  grid-template-columns:minmax(150px,1fr) minmax(280px,520px) minmax(150px,1fr);
+  align-items:center;
+  gap:20px;
+  padding:20px 0;
 }
-.ring{position:absolute;border-radius:50%;border:1px solid #00cfff99}
-.r1{inset:3%;border-width:2px;box-shadow:0 0 22px #00cfff44}
-.r2{inset:10%;border-style:dashed;animation:rotate 28s linear infinite}
-.r3{inset:18%;border-width:2px;border-color:#4ceaff55;animation:rotate 18s linear infinite reverse}
-.r4{inset:25%;border-style:dotted;animation:rotate 12s linear infinite}
-.face{
- position:relative;width:58%;height:70%;
- filter:drop-shadow(0 0 14px #00cfff);
- animation:float 4s ease-in-out infinite
+.panel {
+  padding:17px;
+  min-height:190px;
+  border:1px solid #087da2aa;
+  background:linear-gradient(135deg,#082a42c9,#020e1cbb);
+  box-shadow:var(--glow),inset 0 0 25px #008cff12;
+  backdrop-filter:blur(12px);
 }
-.face svg{width:100%;height:100%;overflow:visible}
-.face-line{
- fill:rgba(0,173,230,.10);
- stroke:#8af5ff;stroke-width:1.8;
- stroke-linejoin:round
+.panel-title {
+  color:#61dfff;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:18px;
 }
-.face-detail{
- fill:none;stroke:#42dfff;stroke-width:1.7;
- stroke-linecap:round;stroke-linejoin:round
+.metric {
+  color:#b8eaff;
+  font-size:12px;
+  margin:14px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
 }
-.eye{
- fill:#caffff;
- filter:drop-shadow(0 0 6px #00dfff)
+.metric span {color:#42e8c2}
+.center {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
 }
-.mouth{
- fill:none;stroke:#baffff;stroke-width:2.5;
- stroke-linecap:round;transform-origin:100px 166px
+.face-wrap {
+  position:relative;
+  width:min(75vw,390px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  filter:drop-shadow(0 0 22px #00bfff55);
 }
-.scan{
- position:absolute;left:14%;right:14%;height:2px;top:25%;
- background:linear-gradient(90deg,transparent,#bafaff,#00cfff,transparent);
- box-shadow:0 0 14px #00dfff;opacity:.7;
- animation:scan 3.5s linear infinite;pointer-events:none
+.ring {
+  position:absolute;
+  border:1px solid #00d9ff88;
+  border-radius:50%;
+  pointer-events:none;
 }
-@keyframes rotate{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-7px)}}
-@keyframes scan{
- 0%{top:20%;opacity:0}
- 15%{opacity:.8}
- 85%{opacity:.8}
- 100%{top:78%;opacity:0}
+.r1 {
+  inset:2%;
+  border-width:2px;
+  box-shadow:0 0 35px #00cfff55,inset 0 0 25px #00cfff22;
 }
-.center-label{
- margin-top:10px;font-size:12px;letter-spacing:5px;
- color:#8beaff;text-shadow:0 0 12px #00cfff
+.r2 {
+  inset:8%;
+  border-style:dashed;
+  animation:rotate 24s linear infinite;
 }
-.status{margin-top:10px;font-size:11px;color:#69c5df;letter-spacing:2px;text-align:center}
-.response{
- position:relative;width:min(92%,620px);min-height:74px;
- max-height:150px;overflow:auto;margin-top:16px;padding:14px 18px;
- text-align:center;line-height:1.7;font-size:15px;color:#d8faff;
- background:linear-gradient(135deg,#05243acc,#03101dcc);
- border:1px solid #0a9bc4;
- box-shadow:0 0 18px #00aaff22,inset 0 0 18px #00aaff12
+.r3 {
+  inset:15%;
+  border-width:2px;
+  border-color:#52eaff66;
+  animation:rotate 18s linear infinite reverse;
 }
-.response:before{
- content:"";position:absolute;left:0;right:0;top:-1px;height:2px;
- background:linear-gradient(90deg,transparent,#a8faff,transparent);
- animation:bar 3s linear infinite
+.r4 {
+  inset:22%;
+  border-style:dotted;
+  animation:rotate 12s linear infinite;
 }
-@keyframes bar{
- 0%{transform:translateX(-100%)}
- 100%{transform:translateX(100%)}
+.r5 {
+  inset:29%;
+  border-color:#8af5ff44;
 }
-footer{
- display:flex;justify-content:center;align-items:center;
- gap:10px;padding-top:14px;border-top:1px solid #0b526c;flex-wrap:wrap
+.face {
+  position:relative;
+  width:66%;
+  height:78%;
+  animation:float 5s ease-in-out infinite;
+  filter:drop-shadow(0 0 13px #00dfff);
 }
-button,input{font:inherit}
-button{
- border:1px solid #087fa8;color:#a9f2ff;background:#031b2a;
- padding:12px 18px;cursor:pointer;letter-spacing:.5px;
- box-shadow:0 0 15px #008cff22
+.face svg {
+  width:100%;
+  height:100%;
+  overflow:visible;
 }
-button:hover{background:#07334a}
-button:disabled{opacity:.45;cursor:not-allowed}
-input{
- width:min(42vw,360px);min-width:120px;
- background:#03131f;border:1px solid #087fa8;
- color:white;padding:12px;outline:none
+.head {
+  fill:url(#skin);
+  stroke:#a2f7ff;
+  stroke-width:1.5;
 }
-input::placeholder{color:#477d91}
-#install{
- display:none;border-color:#00d9ff;color:#baffff;
- box-shadow:0 0 20px #00d9ff44
+.face-line {
+  fill:none;
+  stroke:#7eeeff;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
-.listening .face{filter:drop-shadow(0 0 24px #00eaff)}
-.listening .r1{box-shadow:0 0 45px #00eaff}
-.thinking .r2{animation-duration:3s}
-.speaking .mouth{animation:talk .16s ease-in-out infinite alternate}
-.speaking .face{filter:drop-shadow(0 0 28px #00eaff)}
-@keyframes talk{
- from{transform:scaleY(.55)}
- to{transform:scaleY(1.8)}
+.eye-white {
+  fill:#bafaff;
+  filter:url(#eyeGlow);
 }
-.small-note{
- font-size:10px;color:#5c9bb1;text-align:center;
- margin-top:8px;max-width:600px;line-height:1.5
+.pupil {
+  fill:#fff;
+  filter:url(#eyeGlow);
 }
-@media(max-width:700px){
- .app{padding:13px}
- .main{display:flex;flex-direction:column;justify-content:center;gap:10px}
- .panel{min-height:0;width:100%;padding:9px 12px}
- .panel.left{display:none}
- .panel.right{display:flex;justify-content:space-around;gap:8px}
- .metric{font-size:10px;margin:5px}
- .panel-title{display:none}
- .face-wrap{width:min(68vw,285px)}
- .center-label{margin-top:6px}
- .response{margin-top:10px;padding:12px;font-size:14px}
- footer{gap:6px}
- footer button{padding:11px 12px}
- input{flex:1;width:auto}
- header .system:nth-child(2){display:none}
+.mouth {
+  fill:none;
+  stroke:#bafaff;
+  stroke-width:2.5;
+  stroke-linecap:round;
 }
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  scroll-behavior:auto!important
- }
+.scan {
+  position:absolute;
+  left:12%;
+  right:12%;
+  height:2px;
+  top:20%;
+  background:linear-gradient(90deg,transparent,#fff,#00dfff,transparent);
+  box-shadow:0 0 16px #00eaff;
+  animation:scan 4s linear infinite;
+  pointer-events:none;
+}
+.holo-particles {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.particle {
+  position:absolute;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#8afaff;
+  box-shadow:0 0 12px #00eaff;
+  animation:particle 3s ease-in-out infinite alternate;
+}
+.particle:nth-child(1){top:18%;left:18%}
+.particle:nth-child(2){top:35%;right:10%;animation-delay:1s}
+.particle:nth-child(3){bottom:22%;left:13%;animation-delay:1.5s}
+.particle:nth-child(4){bottom:18%;right:16%;animation-delay:.5s}
+.center-label {
+  margin-top:12px;
+  font-size:15px;
+  letter-spacing:6px;
+  color:#a5f6ff;
+  text-shadow:0 0 15px var(--cyan);
+}
+.status {
+  margin-top:10px;
+  font-size:11px;
+  letter-spacing:2px;
+  color:#67d8ee;
+  text-align:center;
+}
+.response {
+  width:min(95%,620px);
+  min-height:85px;
+  max-height:175px;
+  overflow:auto;
+  margin-top:18px;
+  padding:15px;
+  text-align:center;
+  line-height:1.8;
+  font-size:14px;
+  color:#e0fbff;
+  border:1px solid #078db9;
+  background:linear-gradient(135deg,#062840dd,#020e1ddd);
+  box-shadow:0 0 22px #00aaff22,inset 0 0 20px #00aaff12;
+  white-space:pre-wrap;
+}
+.controls {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:15px 0 5px;
+  border-top:1px solid #08708b88;
+}
+button,input {
+  font:inherit;
+}
+button {
+  padding:12px 16px;
+  color:#c8faff;
+  background:#041c2e;
+  border:1px solid #087fa8;
+  cursor:pointer;
+  box-shadow:0 0 14px #008cff22;
+  transition:.2s;
+}
+button:hover {
+  background:#07405a;
+  box-shadow:0 0 20px #00dfff55;
+}
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+input {
+  width:min(42vw,350px);
+  min-width:130px;
+  padding:12px;
+  outline:none;
+  color:white;
+  background:#031522;
+  border:1px solid #087fa8;
+}
+input::placeholder {color:#56869c}
+#install {
+  display:none;
+  border-color:var(--cyan);
+}
+#clearMemory {
+  color:#ffb4b4;
+  border-color:#824d60;
+}
+.small-note {
+  color:#5b9bb3;
+  font-size:10px;
+  text-align:center;
+  line-height:1.6;
+  margin-top:10px;
+  max-width:600px;
+}
+.listening .face {
+  filter:drop-shadow(0 0 30px #00efff);
+}
+.listening .r1 {
+  box-shadow:0 0 50px #00eaff,inset 0 0 30px #00eaff55;
+}
+.thinking .r2 {animation-duration:3s}
+.thinking .face {filter:drop-shadow(0 0 28px #087cff)}
+.speaking .face {filter:drop-shadow(0 0 35px #00efff)}
+.speaking .mouth {
+  animation:talk .17s ease-in-out infinite alternate;
+}
+.speaking .r1 {animation:pulse .8s ease-in-out infinite alternate}
+@keyframes rotate {to{transform:rotate(360deg)}}
+@keyframes float {
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-8px) rotate(.5deg)}
+}
+@keyframes scan {
+  0%{top:17%;opacity:0}
+  15%{opacity:.8}
+  85%{opacity:.8}
+  100%{top:82%;opacity:0}
+}
+@keyframes talk {
+  from{transform:scaleY(.6)}
+  to{transform:scaleY(1.8)}
+}
+@keyframes pulse {
+  to{box-shadow:0 0 65px #00eaff,inset 0 0 35px #00eaff}
+}
+@keyframes particle {
+  from{opacity:.25;transform:translateY(0)}
+  to{opacity:1;transform:translateY(-15px)}
+}
+@keyframes blink {
+  0%,46%,50%,100%{transform:scaleY(1)}
+  48%{transform:scaleY(.08)}
+}
+.eyes {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:blink 5s infinite;
+}
+@media(max-width:750px) {
+  .app {padding:12px}
+  .main {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+  }
+  .panel {
+    width:100%;
+    min-height:0;
+    padding:9px 12px;
+  }
+  .panel.left {display:none}
+  .panel.right {
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+  }
+  .panel-title {display:none}
+  .metric {font-size:10px;margin:5px}
+  .face-wrap {width:min(78vw,320px)}
+  .response {font-size:13px;margin-top:12px}
+  .header-info:nth-child(2){display:none}
+  .controls {gap:6px}
+  button {padding:11px 12px;font-size:12px}
+  input {flex:1;width:auto}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="app">
+<div class="app" id="app">
 
 <header>
- <div class="brand">J.A.R.V.I.S</div>
- <div class="system">ARTIFICIAL INTELLIGENCE SYSTEM</div>
- <div class="system" id="clock">ONLINE</div>
+  <div class="brand">J.A.R.V.I.S</div>
+  <div class="header-info">ARTIFICIAL INTELLIGENCE</div>
+  <div class="header-info" id="clock">ONLINE</div>
 </header>
 
 <main class="main">
 
 <section class="panel left">
- <div class="panel-title">SYSTEM DIAGNOSTICS</div>
- <div class="metric">CORE <span>ACTIVE</span></div>
- <div class="metric">AI ENGINE <span>GROQ</span></div>
- <div class="metric">VOICE ENGINE <span>ELEVENLABS</span></div>
- <div class="metric">INTERFACE <span>ONLINE</span></div>
+  <div class="panel-title">SYSTEM DIAGNOSTICS</div>
+  <div class="metric">CORE <span>ACTIVE</span></div>
+  <div class="metric">AI ENGINE <span>GROQ</span></div>
+  <div class="metric">VOICE ENGINE <span>ELEVENLABS</span></div>
+  <div class="metric">MEMORY <span id="memoryStatus">ACTIVE</span></div>
 </section>
 
 <section class="center">
 
 <div class="face-wrap" id="visual">
- <div class="ring r1"></div>
- <div class="ring r2"></div>
- <div class="ring r3"></div>
- <div class="ring r4"></div>
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
+  <div class="ring r3"></div>
+  <div class="ring r4"></div>
+  <div class="ring r5"></div>
 
- <div class="face">
-  <svg viewBox="0 0 200 230" role="img" aria-label="פנים מצוירות הולוגרפיות">
+  <div class="holo-particles">
+    <i class="particle"></i>
+    <i class="particle"></i>
+    <i class="particle"></i>
+    <i class="particle"></i>
+  </div>
 
-   <defs>
-    <linearGradient id="headGlow" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#62eaff" stop-opacity=".25"/>
-     <stop offset="100%" stop-color="#087cff" stop-opacity=".10"/>
-    </linearGradient>
-   </defs>
+  <div class="face">
+    <svg viewBox="0 0 220 260" role="img" aria-label="JARVIS holographic face">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#9af5ff" stop-opacity=".24"/>
+          <stop offset="50%" stop-color="#087cff" stop-opacity=".12"/>
+          <stop offset="100%" stop-color="#00dfff" stop-opacity=".24"/>
+        </linearGradient>
+        <linearGradient id="neck" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5beaff" stop-opacity=".3"/>
+          <stop offset="100%" stop-color="#087cff" stop-opacity=".08"/>
+        </linearGradient>
+        <filter id="eyeGlow">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
 
-   <!-- צוואר -->
-   <path d="M76 181 L72 218 L128 218 L124 181"
-    fill="url(#headGlow)" stroke="#65eaff" stroke-width="1.8"/>
+      <!-- צוואר וכתפיים -->
+      <path d="M77 190 L69 235 Q110 252 151 235 L143 190"
+        fill="url(#neck)" stroke="#6beaff" stroke-width="1.5"/>
+      <path d="M68 229 Q110 208 152 229"
+        class="face-line"/>
 
-   <!-- אוזניים -->
-   <path d="M44 99 Q27 88 34 119 Q38 136 48 139
-            M156 99 Q173 88 166 119 Q162 136 152 139"
-    fill="url(#headGlow)" stroke="#83f4ff" stroke-width="2"/>
+      <!-- אוזניים -->
+      <path d="M47 98 Q25 85 32 124 Q36 146 51 148
+               M173 98 Q195 85 188 124 Q184 146 169 148"
+        fill="url(#skin)" stroke="#81edff" stroke-width="2"/>
 
-   <!-- ראש קירח -->
-   <path class="face-line" fill="url(#headGlow)"
-    d="M100 13
-       C62 13 43 39 43 82
-       L45 126
-       C47 164 69 190 100 197
-       C131 190 153 164 155 126
-       L157 82
-       C157 39 138 13 100 13Z"/>
+      <!-- ראש -->
+      <path class="head"
+        d="M110 13
+           C67 13 43 43 43 93
+           L45 137
+           C47 184 75 207 110 216
+           C145 207 173 184 175 137
+           L177 93
+           C177 43 153 13 110 13Z"/>
 
-   <!-- גבות פשוטות -->
-   <path class="face-detail"
-    d="M59 91 Q76 82 92 91
-       M108 91 Q124 82 141 91"/>
+      <!-- קווי מבנה הפנים -->
+      <path class="face-line" opacity=".6"
+        d="M56 66 Q110 40 164 66
+           M54 150 Q61 179 76 188
+           M166 150 Q159 179 144 188"/>
 
-   <!-- עיניים -->
-   <path class="face-detail"
-    d="M59 104 Q76 93 93 104
-       M107 104 Q124 93 141 104"/>
+      <!-- גבות -->
+      <path class="face-line"
+        d="M62 96 Q80 84 98 96
+           M122 96 Q140 84 158 96"/>
 
-   <ellipse class="eye" cx="76" cy="105" rx="8" ry="4"/>
-   <ellipse class="eye" cx="124" cy="105" rx="8" ry="4"/>
-   <circle cx="76" cy="105" r="2" fill="#ffffff"/>
-   <circle cx="124" cy="105" r="2" fill="#ffffff"/>
+      <!-- עיניים -->
+      <g class="eyes">
+        <path class="face-line"
+          d="M60 111 Q80 96 100 111
+             M120 111 Q140 96 160 111"/>
+        <ellipse class="eye-white" cx="80" cy="111" rx="11" ry="5"/>
+        <ellipse class="eye-white" cx="140" cy="111" rx="11" ry="5"/>
+        <circle class="pupil" cx="80" cy="111" r="3"/>
+        <circle class="pupil" cx="140" cy="111" r="3"/>
+      </g>
 
-   <!-- אף פשוט -->
-   <path class="face-detail"
-    d="M100 108 L95 137 Q100 145 105 137"/>
+      <!-- אף -->
+      <path class="face-line"
+        d="M110 113 L103 150 Q110 157 117 150"/>
 
-   <!-- פה -->
-   <path class="face-detail"
-    d="M82 163 Q100 157 118 163"/>
-   <path class="mouth"
-    d="M82 165 Q100 171 118 165"/>
+      <!-- לחיים -->
+      <path class="face-line" opacity=".4"
+        d="M55 139 Q69 149 82 143
+           M165 139 Q151 149 138 143"/>
 
-   <!-- סנטר -->
-   <path class="face-detail"
-    d="M73 180 Q100 192 127 180"/>
+      <!-- פה -->
+      <path class="face-line"
+        d="M88 172 Q110 179 132 172"/>
+      <path class="mouth"
+        d="M87 173 Q110 184 133 173"/>
 
-   <!-- קווי אור -->
-   <path class="face-detail" opacity=".45"
-    d="M52 65 Q100 43 148 65
-       M53 151 L61 164
-       M147 151 L139 164"/>
+      <!-- סנטר -->
+      <path class="face-line"
+        d="M78 190 Q110 207 142 190"/>
 
-   <circle cx="100" cy="15" r="2.5" fill="#baffff"/>
-
-  </svg>
- </div>
-
- <div class="scan"></div>
+      <!-- סימוני הולוגרמה -->
+      <path class="face-line" opacity=".35"
+        d="M47 75 L55 83
+           M173 75 L165 83
+           M48 160 L59 169
+           M172 160 L161 169"/>
+      <circle cx="110" cy="15" r="3" fill="#c5ffff"/>
+    </svg>
+  </div>
+  <div class="scan"></div>
 </div>
 
 <div class="center-label">JARVIS 2.0</div>
-<div class="status" id="status">SYSTEM STANDBY</div>
+<div class="status" id="status">SYSTEM ONLINE</div>
 
 <div class="response" id="answer" aria-live="polite">
- שלום אדוני. אני JARVIS. אמור "היי גרוויס" כדי להפעיל אותי.
+  שלום אדוני. אני JARVIS. המערכת מוכנה לפקודותיך.
 </div>
 
 <div class="small-note">
- האזנה רציפה פועלת כשהדפדפן פתוח והמסך פעיל.
- נדרשת הרשאת מיקרופון.
+  זיכרון מקומי פעיל. האזנה קולית דורשת הרשאת מיקרופון.
+  האזנה רציפה תלויה בכך שהדפדפן נשאר פתוח.
 </div>
 
 </section>
 
 <section class="panel right">
- <div class="panel-title">LIVE SYSTEM STATUS</div>
- <div class="metric">NETWORK <span id="network">CONNECTED</span></div>
- <div class="metric">SECURITY <span>ACTIVE</span></div>
- <div class="metric">VOICE <span id="voiceState">READY</span></div>
- <div class="metric">MODE <span id="mode">WAKE WORD</span></div>
+  <div class="panel-title">LIVE SYSTEM STATUS</div>
+  <div class="metric">NETWORK <span id="network">CONNECTED</span></div>
+  <div class="metric">SECURITY <span>ACTIVE</span></div>
+  <div class="metric">VOICE <span id="voiceState">READY</span></div>
+  <div class="metric">MEMORY <span id="memoryCount">0</span></div>
 </section>
 
 </main>
 
-<footer>
- <button id="install" type="button">התקן JARVIS</button>
- <button id="mic" type="button">הפעל האזנה רציפה</button>
- <input id="message" type="text" placeholder="כתוב פקודה ל-JARVIS...">
- <button id="send" type="button">שלח</button>
+<footer class="controls">
+  <button id="install" type="button">התקן JARVIS</button>
+  <button id="mic" type="button">הפעל האזנה</button>
+  <input id="message" type="text" placeholder="כתוב פקודה ל-JARVIS...">
+  <button id="send" type="button">שלח</button>
+  <button id="clearMemory" type="button">נקה זיכרון</button>
 </footer>
 
 </div>
 
 <script>
-const API_URL="https://jarvis-ai1.reuvennfarhi12.workers.dev/";
+"use strict";
 
-const statusEl=document.getElementById("status");
-const answerEl=document.getElementById("answer");
-const app=document.querySelector(".app");
-const input=document.getElementById("message");
-const mic=document.getElementById("mic");
-const send=document.getElementById("send");
-const voiceState=document.getElementById("voiceState");
+/* כתובת השרת הקיימת נשמרת */
+const API_URL = "https://jarvis-ai1.reuvennfarhi12.workers.dev/";
 
-const WAKE_WORDS=[
- "היי גרוויס",
- "היי ג'רוויס",
- "היי ג׳רוויס",
- "היי jarvis",
- "hey jarvis",
- "jarvis"
+/* אלמנטים */
+const app = document.getElementById("app");
+const answerEl = document.getElementById("answer");
+const statusEl = document.getElementById("status");
+const input = document.getElementById("message");
+const mic = document.getElementById("mic");
+const send = document.getElementById("send");
+const voiceState = document.getElementById("voiceState");
+
+/* הגדרות */
+const MEMORY_KEY = "jarvis_memory_v2";
+const REMINDERS_KEY = "jarvis_reminders_v2";
+
+const WAKE_WORDS = [
+  "היי גרוויס",
+  "היי ג'רוויס",
+  "היי ג׳רוויס",
+  "היי jarvis",
+  "hey jarvis",
+  "jarvis"
 ];
 
-let busy=false;
-let listeningEnabled=false;
-let recognition=null;
-let wakeArmed=false;
-let restartTimer=null;
+let busy = false;
+let listeningEnabled = false;
+let recognition = null;
+let wakeArmed = false;
+let restartTimer = null;
+let reminders = loadReminders();
 
-function setStatus(text,mode=""){
- statusEl.textContent=text;
- app.classList.remove("listening","thinking","speaking");
- if(mode)app.classList.add(mode);
-}
-
-function getGreeting(){
- const h=new Date().getHours();
-
- if(h>=5&&h<12)
-  return {he:"בוקר טוב אדוני",en:"Good morning, sir"};
-
- if(h>=12&&h<17)
-  return {he:"צהריים טובים אדוני",en:"Good afternoon, sir"};
-
- if(h>=17&&h<21)
-  return {he:"ערב טוב אדוני",en:"Good evening, sir"};
-
- return {he:"לילה טוב אדוני",en:"Good night, sir"};
-}
-
-function cleanTranscript(s){
- return s.toLowerCase()
-  .replace(/[.,!?،؛]/g," ")
-  .replace(/\s+/g," ")
-  .trim();
-}
-
-function findWakeWord(text){
- const t=cleanTranscript(text);
-
- for(const w of WAKE_WORDS){
-  const word=cleanTranscript(w);
-  const i=t.indexOf(word);
-
-  if(i>=0){
-   return {
-    found:true,
-    rest:t.slice(i+word.length).trim()
-   };
+/* זיכרון */
+function loadMemory() {
+  try {
+    const data = JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
   }
- }
-
- return {found:false,rest:t};
 }
 
-function makeRecognition(){
- const Recognition=window.SpeechRecognition||
-                   window.webkitSpeechRecognition;
+let conversation = loadMemory();
 
- if(!Recognition)return null;
-
- const r=new Recognition();
- r.lang="he-IL";
- r.interimResults=false;
- r.maxAlternatives=1;
- r.continuous=true;
-
- r.onstart=()=>{
-  if(listeningEnabled){
-   setStatus(
-    wakeArmed?"LISTENING FOR COMMAND":"SAY “היי גרוויס”",
-    "listening"
-   );
-   voiceState.textContent="LISTENING";
+function saveMemory() {
+  try {
+    /* שומרים עד 100 הודעות אחרונות */
+    conversation = conversation.slice(-100);
+    localStorage.setItem(MEMORY_KEY, JSON.stringify(conversation));
+    document.getElementById("memoryCount").textContent =
+      String(conversation.length);
+  } catch(error) {
+    console.error("Memory save:", error);
+    answerEl.textContent += "\nלא הצלחתי לשמור את הזיכרון במכשיר.";
   }
- };
-
- r.onresult=(event)=>{
-  for(let i=event.resultIndex;i<event.results.length;i++){
-   if(!event.results[i].isFinal)continue;
-   const transcript=event.results[i][0].transcript.trim();
-   handleVoiceText(transcript);
-  }
- };
-
- r.onerror=(event)=>{
-  console.warn("Speech recognition:",event.error);
-
-  if(event.error==="not-allowed"||
-     event.error==="service-not-allowed"){
-   listeningEnabled=false;
-   mic.textContent="הפעל האזנה רציפה";
-   setStatus("MICROPHONE PERMISSION REQUIRED");
-   voiceState.textContent="BLOCKED";
-  }
- };
-
- r.onend=()=>{
-  if(listeningEnabled&&!busy){
-   clearTimeout(restartTimer);
-   restartTimer=setTimeout(()=>{
-    try{recognition.start()}catch(e){}
-   },650);
-  }
- };
-
- return r;
 }
 
-function startListening(){
- const Recognition=window.SpeechRecognition||
-                   window.webkitSpeechRecognition;
-
- if(!Recognition){
-  answerEl.textContent=
-   "זיהוי קולי רציף אינו נתמך בדפדפן הזה. נסה Chrome.";
-  return;
- }
-
- listeningEnabled=true;
- wakeArmed=false;
- recognition=makeRecognition();
-
- mic.textContent="עצור האזנה";
-
- try{
-  recognition.start();
- }catch(e){
-  answerEl.textContent="לא ניתן להפעיל מיקרופון. בדוק הרשאות.";
-  listeningEnabled=false;
-  mic.textContent="הפעל האזנה רציפה";
- }
-}
-
-function stopListening(){
- listeningEnabled=false;
- wakeArmed=false;
- clearTimeout(restartTimer);
-
- if(recognition){
-  try{recognition.stop()}catch(e){}
- }
-
- mic.textContent="הפעל האזנה רציפה";
- voiceState.textContent="READY";
- setStatus("SYSTEM STANDBY");
-}
-
-async function handleVoiceText(raw){
- if(busy)return;
-
- const text=cleanTranscript(raw);
-
- if(wakeArmed){
-  if(["בטל","עזוב","cancel","never mind"].includes(text)){
-   wakeArmed=false;
-   setStatus("SAY “היי גרוויס”","listening");
-   answerEl.textContent="כמובן אדוני. אני ממתין.";
-   return;
-  }
-
-  wakeArmed=false;
-  await askJarvis(raw);
-  return;
- }
-
- const wake=findWakeWord(raw);
-
- if(!wake.found)return;
-
- if(wake.rest.length>1){
-  await askJarvis(wake.rest);
-  return;
- }
-
- wakeArmed=true;
- setStatus("I'M LISTENING, SIR","listening");
- answerEl.textContent="כן אדוני, אני מקשיב.";
-}
-
-async function askJarvis(message){
- if(busy)return;
-
- busy=true;
- clearTimeout(restartTimer);
-
- if(recognition){
-  try{recognition.stop()}catch(e){}
- }
-
- mic.disabled=true;
- send.disabled=true;
-
- setStatus("PROCESSING REQUEST","thinking");
- voiceState.textContent="PROCESSING";
- answerEl.textContent="מעבד את הבקשה...";
-
- try{
-  const response=await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message})
+function addMemory(role, text) {
+  conversation.push({
+    role,
+    text: String(text).slice(0, 4000),
+    time: new Date().toISOString()
   });
+  saveMemory();
+}
 
-  const data=await response.json();
+function buildContext(message) {
+  const recent = conversation.slice(-16);
 
-  if(!response.ok)
-   throw new Error(data.details||data.error||"Server error");
+  const history = recent.map(item => {
+    const who = item.role === "assistant" ? "JARVIS" : "המשתמש";
+    return who + ": " + item.text;
+  }).join("\n");
 
-  if(!data.reply)
-   throw new Error("No reply received");
+  const now = new Date();
+  const date = now.toLocaleDateString("he-IL");
+  const time = now.toLocaleTimeString("he-IL");
 
-  answerEl.textContent=data.reply;
+  return `
+אתה JARVIS, עוזר אישי חכם המדבר עברית.
+ענה באופן טבעי, ברור וקצר כשאפשר.
+אתה מכיר את ההקשר של השיחה הקודמת שמופיע בהיסטוריה.
+אל תמציא זיכרונות שאינם מופיעים בהיסטוריה.
+אם אין לך מידע, אמור זאת בכנות.
+התאריך המקומי במכשיר: ${date}.
+השעה המקומית במכשיר: ${time}.
 
-  if(!data.audio)
-   throw new Error(data.error||"Audio unavailable");
+היסטוריית שיחה:
+${history || "אין עדיין היסטוריה קודמת."}
 
-  setStatus("JARVIS SPEAKING","speaking");
-  voiceState.textContent="SPEAKING";
+הודעה חדשה מהמשתמש:
+${message}
+`.trim();
+}
 
-  const audio=new Audio(
-   "data:audio/mpeg;base64,"+data.audio
+/* מצב ממשק */
+function setStatus(text, mode = "") {
+  statusEl.textContent = text;
+  app.classList.remove("listening", "thinking", "speaking");
+  if(mode) app.classList.add(mode);
+}
+
+/* שעון */
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("he-IL", {
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit"
+    });
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* פקודות זמן מקומיות */
+function localTimeCommand(message) {
+  const t = message.toLowerCase();
+
+  const asksTime =
+    t.includes("מה השעה") ||
+    t.includes("מה השעה עכשיו") ||
+    t.includes("שעה עכשיו");
+
+  const asksDate =
+    t.includes("מה התאריך") ||
+    t.includes("איזה יום היום") ||
+    t.includes("מה היום");
+
+  if(asksTime) {
+    return "השעה עכשיו " +
+      new Date().toLocaleTimeString("he-IL", {
+        hour:"2-digit",
+        minute:"2-digit"
+      }) + ".";
+  }
+
+  if(asksDate) {
+    return "היום " +
+      new Date().toLocaleDateString("he-IL", {
+        weekday:"long",
+        year:"numeric",
+        month:"long",
+        day:"numeric"
+      }) + ".";
+  }
+
+  return null;
+}
+
+/* פתיחת אפליקציות נתמכות */
+function appCommand(message) {
+  const t = message.toLowerCase();
+
+  if(t.includes("פתח") || t.includes("תפתח")) {
+    if(t.includes("youtube") || t.includes("יוטיוב")) {
+      window.open("https://www.youtube.com/", "_blank");
+      return "פותח YouTube.";
+    }
+
+    if(t.includes("whatsapp") || t.includes("וואטסאפ")) {
+      window.open("https://wa.me/", "_blank");
+      return "פותח WhatsApp.";
+    }
+
+    if(t.includes("google") || t.includes("גוגל")) {
+      window.open("https://www.google.com/", "_blank");
+      return "פותח Google.";
+    }
+  }
+
+  return null;
+}
+
+/* תזכורות */
+function loadReminders() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem(REMINDERS_KEY) || "[]"
+    );
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveReminders() {
+  localStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders));
+}
+
+async function notifyReminder(text) {
+  answerEl.textContent = "תזכורת: " + text;
+
+  if("Notification" in window &&
+     Notification.permission === "granted") {
+    try {
+      new Notification("JARVIS — תזכורת", {
+        body:text,
+        icon:"./icon.svg"
+      });
+    } catch(e) {
+      console.warn(e);
+    }
+  }
+
+  addMemory("assistant", "תזכורת: " + text);
+}
+
+async function requestNotificationPermission() {
+  if(!("Notification" in window)) return;
+
+  if(Notification.permission === "default") {
+    try {
+      await Notification.requestPermission();
+    } catch(e) {
+      console.warn(e);
+    }
+  }
+}
+
+function checkReminders() {
+  const now = Date.now();
+  const due = reminders.filter(r => r.time <= now);
+
+  if(!due.length) return;
+
+  reminders = reminders.filter(r => r.time > now);
+  saveReminders();
+
+  due.forEach(r => notifyReminder(r.text));
+}
+
+function createReminder(message) {
+  /*
+    פקודה לדוגמה:
+    תזכיר לי בעוד 10 דקות להתקשר לאמא
+  */
+  const match = message.match(
+    /תזכיר לי בעוד\s+(\d+)\s*(דקות|דקה|שעות|שעה|שניות|שנייה)\s+(.+)/i
   );
 
-  await new Promise((resolve,reject)=>{
-   audio.onended=resolve;
-   audio.onerror=()=>reject(new Error("Audio playback failed"));
-   audio.play().catch(reject);
+  if(!match) return null;
+
+  const amount = Number(match[1]);
+  const unit = match[2];
+  const text = match[3].trim();
+
+  if(!amount || !text) return null;
+
+  let multiplier = 60000;
+
+  if(unit.includes("שעה")) multiplier = 3600000;
+  if(unit.includes("שנייה")) multiplier = 1000;
+
+  const time = Date.now() + amount * multiplier;
+
+  reminders.push({
+    id:Date.now(),
+    text,
+    time
   });
 
-  setStatus("SYSTEM STANDBY");
+  saveReminders();
+  requestNotificationPermission();
 
- }catch(error){
-  console.error(error);
-  setStatus("CONNECTION ERROR");
-  answerEl.textContent="שגיאה: "+error.message;
+  const when = new Date(time).toLocaleTimeString("he-IL", {
+    hour:"2-digit",
+    minute:"2-digit"
+  });
 
- }finally{
-  busy=false;
-  mic.disabled=false;
-  send.disabled=false;
+  return "כמובן אדוני. אזכיר לך " + text +
+    " בשעה " + when +
+    ". שים לב: התזכורת תלויה בכך שהאתר יישאר פעיל.";
+}
 
-  voiceState.textContent=
-   listeningEnabled?"LISTENING":"READY";
+setInterval(checkReminders, 10000);
+checkReminders();
 
-  if(listeningEnabled&&recognition){
-   try{recognition.start()}catch(e){}
+/* ניקוי טקסט */
+function cleanTranscript(text) {
+  return text.toLowerCase()
+    .replace(/[.,!?،؛]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function findWakeWord(text) {
+  const t = cleanTranscript(text);
+
+  for(const w of WAKE_WORDS) {
+    const word = cleanTranscript(w);
+    const i = t.indexOf(word);
+
+    if(i >= 0) {
+      return {
+        found:true,
+        rest:t.slice(i + word.length).trim()
+      };
+    }
   }
- }
+
+  return {found:false, rest:t};
 }
 
-function sendText(){
- const message=input.value.trim();
- if(!message)return;
- input.value="";
- askJarvis(message);
+/* זיהוי קולי */
+function makeRecognition() {
+  const Recognition = window.SpeechRecognition ||
+                      window.webkitSpeechRecognition;
+
+  if(!Recognition) return null;
+
+  const r = new Recognition();
+  r.lang = "he-IL";
+  r.interimResults = false;
+  r.maxAlternatives = 1;
+  r.continuous = true;
+
+  r.onstart = () => {
+    if(listeningEnabled) {
+      setStatus(
+        wakeArmed ? "LISTENING FOR COMMAND" : "SAY היי גרוויס",
+        "listening"
+      );
+      voiceState.textContent = "LISTENING";
+    }
+  };
+
+  r.onresult = event => {
+    for(let i = event.resultIndex; i < event.results.length; i++) {
+      if(!event.results[i].isFinal) continue;
+      handleVoiceText(event.results[i][0].transcript.trim());
+    }
+  };
+
+  r.onerror = event => {
+    console.warn("Speech recognition:", event.error);
+
+    if(event.error === "not-allowed" ||
+       event.error === "service-not-allowed") {
+      listeningEnabled = false;
+      mic.textContent = "הפעל האזנה";
+      voiceState.textContent = "BLOCKED";
+      setStatus("MICROPHONE PERMISSION REQUIRED");
+    }
+  };
+
+  r.onend = () => {
+    if(listeningEnabled && !busy) {
+      clearTimeout(restartTimer);
+      restartTimer = setTimeout(() => {
+        try { recognition.start(); } catch(e) {}
+      }, 700);
+    }
+  };
+
+  return r;
 }
 
-mic.addEventListener("click",()=>{
- if(listeningEnabled){
-  stopListening();
- }else{
-  startListening();
- }
+function startListening() {
+  const Recognition = window.SpeechRecognition ||
+                      window.webkitSpeechRecognition;
+
+  if(!Recognition) {
+    answerEl.textContent =
+      "זיהוי קולי אינו נתמך בדפדפן הזה. נסה Chrome.";
+    return;
+  }
+
+  listeningEnabled = true;
+  wakeArmed = false;
+  recognition = makeRecognition();
+  mic.textContent = "עצור האזנה";
+
+  try {
+    recognition.start();
+  } catch(e) {
+    listeningEnabled = false;
+    mic.textContent = "הפעל האזנה";
+    answerEl.textContent =
+      "לא ניתן להפעיל מיקרופון. בדוק הרשאות.";
+  }
+}
+
+function stopListening() {
+  listeningEnabled = false;
+  wakeArmed = false;
+  clearTimeout(restartTimer);
+
+  if(recognition) {
+    try { recognition.stop(); } catch(e) {}
+  }
+
+  mic.textContent = "הפעל האזנה";
+  voiceState.textContent = "READY";
+  setStatus("SYSTEM ONLINE");
+}
+
+async function handleVoiceText(raw) {
+  if(busy) return;
+
+  const text = cleanTranscript(raw);
+
+  if(wakeArmed) {
+    if(["בטל","עזוב","cancel"].includes(text)) {
+      wakeArmed = false;
+      setStatus("SAY היי גרוויס", "listening");
+      answerEl.textContent = "כמובן אדוני.";
+      return;
+    }
+
+    wakeArmed = false;
+    await askJarvis(raw);
+    return;
+  }
+
+  const wake = findWakeWord(raw);
+
+  if(!wake.found) return;
+
+  if(wake.rest.length > 1) {
+    await askJarvis(wake.rest);
+    return;
+  }
+
+  wakeArmed = true;
+  setStatus("I'M LISTENING, SIR", "listening");
+  answerEl.textContent = "כן אדוני, אני מקשיב.";
+}
+
+/* שליחת בקשה לשרת */
+async function askJarvis(message) {
+  if(busy) return;
+
+  busy = true;
+  clearTimeout(restartTimer);
+
+  if(recognition) {
+    try { recognition.stop(); } catch(e) {}
+  }
+
+  mic.disabled = true;
+  send.disabled = true;
+
+  setStatus("PROCESSING REQUEST", "thinking");
+  voiceState.textContent = "PROCESSING";
+  answerEl.textContent = "מעבד את הבקשה...";
+
+  try {
+    /* פקודות מקומיות אינן צריכות שרת */
+    const timeAnswer = localTimeCommand(message);
+
+    if(timeAnswer) {
+      addMemory("user", message);
+      addMemory("assistant", timeAnswer);
+      answerEl.textContent = timeAnswer;
+      setStatus("SYSTEM ONLINE");
+      return;
+    }
+
+    const reminderAnswer = createReminder(message);
+
+    if(reminderAnswer) {
+      addMemory("user", message);
+      addMemory("assistant", reminderAnswer);
+      answerEl.textContent = reminderAnswer;
+      setStatus("SYSTEM ONLINE");
+      return;
+    }
+
+    const appAnswer = appCommand(message);
+
+    if(appAnswer) {
+      addMemory("user", message);
+      addMemory("assistant", appAnswer);
+      answerEl.textContent = appAnswer;
+      setStatus("SYSTEM ONLINE");
+      return;
+    }
+
+    const fullMessage = buildContext(message);
+
+    const response = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:fullMessage})
+    });
+
+    const data = await response.json();
+
+    if(!response.ok) {
+      throw new Error(data.details || data.error || "Server error");
+    }
+
+    if(!data.reply) {
+      throw new Error("No reply received");
+    }
+
+    addMemory("user", message);
+    addMemory("assistant", data.reply);
+
+    answerEl.textContent = data.reply;
+
+    /* הצגת התשובה מיד, בלי להמתין לסיום הדיבור */
+    if(data.audio) {
+      setStatus("JARVIS SPEAKING", "speaking");
+      voiceState.textContent = "SPEAKING";
+
+      const audio = new Audio(
+        "data:audio/mpeg;base64," + data.audio
+      );
+
+      await new Promise(resolve => {
+        audio.onended = resolve;
+        audio.onerror = resolve;
+        audio.play().catch(resolve);
+      });
+    }
+
+    setStatus("SYSTEM ONLINE");
+
+  } catch(error) {
+    console.error(error);
+    setStatus("CONNECTION ERROR");
+    answerEl.textContent =
+      "מצטער אדוני, אירעה שגיאה: " + error.message;
+
+  } finally {
+    busy = false;
+    mic.disabled = false;
+    send.disabled = false;
+
+    voiceState.textContent =
+      listeningEnabled ? "LISTENING" : "READY";
+
+    if(listeningEnabled && recognition) {
+      try { recognition.start(); } catch(e) {}
+    }
+  }
+}
+
+/* שליחת טקסט */
+function sendText() {
+  const message = input.value.trim();
+  if(!message) return;
+
+  input.value = "";
+  askJarvis(message);
+}
+
+mic.addEventListener("click", () => {
+  if(listeningEnabled) {
+    stopListening();
+  } else {
+    startListening();
+  }
 });
 
-send.addEventListener("click",sendText);
+send.addEventListener("click", sendText);
 
-input.addEventListener("keydown",e=>{
- if(e.key==="Enter")sendText();
+input.addEventListener("keydown", event => {
+  if(event.key === "Enter") sendText();
 });
 
-function updateClock(){
- document.getElementById("clock").textContent=
-  new Date().toLocaleTimeString("he-IL",{
-   hour:"2-digit",
-   minute:"2-digit"
+/* מחיקת זיכרון */
+document.getElementById("clearMemory")
+  .addEventListener("click", () => {
+    const confirmed = confirm(
+      "למחוק את כל הזיכרון והשיחות השמורות של JARVIS במכשיר הזה?"
+    );
+
+    if(!confirmed) return;
+
+    conversation = [];
+    saveMemory();
+
+    answerEl.textContent =
+      "הזיכרון המקומי נוקה, אדוני.";
+    setStatus("MEMORY CLEARED");
+  });
+
+/* התקנת האפליקציה */
+let installPrompt = null;
+const installButton = document.getElementById("install");
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.style.display = "inline-block";
+});
+
+installButton.addEventListener("click", async () => {
+  if(!installPrompt) {
+    alert("פתח את תפריט Chrome ובחר התקנת אפליקציה.");
+    return;
+  }
+
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+
+  installPrompt = null;
+  installButton.style.display = "none";
+});
+
+window.addEventListener("appinstalled", () => {
+  installButton.style.display = "none";
+});
+
+/* טעינת Service Worker */
+if("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
   });
 }
 
-updateClock();
-setInterval(updateClock,1000);
+/* אתחול */
+document.getElementById("memoryCount").textContent =
+  String(conversation.length);
 
-window.addEventListener("load",()=>{
- const greeting=getGreeting();
- answerEl.textContent=greeting.he+" | "+greeting.en;
+document.getElementById("memoryStatus").textContent =
+  "ACTIVE";
+
+window.addEventListener("load", () => {
+  answerEl.textContent =
+    "שלום אדוני. אני JARVIS 2.0. המערכת מוכנה. " +
+    "זיכרון השיחות המקומי נטען.";
 });
-
-/* התקנת JARVIS כאפליקציה */
-let installPrompt=null;
-const installButton=document.getElementById("install");
-
-window.addEventListener("beforeinstallprompt",event=>{
- event.preventDefault();
- installPrompt=event;
- installButton.style.display="inline-block";
-});
-
-installButton.addEventListener("click",async()=>{
- if(!installPrompt){
-  alert("פתח את תפריט Chrome ובחר התקנת אפליקציה או הוספה למסך הבית.");
-  return;
- }
-
- installPrompt.prompt();
- await installPrompt.userChoice;
- installPrompt=null;
- installButton.style.display="none";
-});
-
-window.addEventListener("appinstalled",()=>{
- installButton.style.display="none";
-});
-
-/* טעינת קובצי האפליקציה */
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./service-worker.js")
-   .catch(error=>console.error("Service Worker:",error));
- });
-}
 </script>
 </body>
 </html>
