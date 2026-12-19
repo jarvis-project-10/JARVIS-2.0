@@ -1,274 +1,3 @@
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#020711">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="JARVIS">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>J.A.R.V.I.S</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;min-height:100dvh;overflow:hidden;
- color:#dff8ff;font-family:Arial,sans-serif;
- background:
- radial-gradient(ellipse at 50% 43%,#103b68 0%,#06172c 42%,#01040b 100%);
-}
-.app{
- min-height:100vh;min-height:100dvh;
- display:flex;flex-direction:column;align-items:center;
- justify-content:space-between;
- padding:25px 18px 20px;
-}
-header{text-align:center;z-index:2}
-.logo{
- font-size:28px;letter-spacing:8px;color:#a9eaff;
- text-shadow:0 0 12px #00aaff,0 0 30px #007bff;
-}
-.status{font-size:11px;letter-spacing:4px;color:#48baff;margin-top:10px}
-
-.timebox{text-align:center;margin-top:14px}
-#clock{
- font-size:clamp(30px,8vw,43px);
- letter-spacing:4px;color:#d8f8ff;
- text-shadow:0 0 18px #00aaff;
- font-variant-numeric:tabular-nums;
-}
-#date{font-size:12px;color:#79b9d5;margin-top:5px}
-
-.stage{
- width:min(88vw,410px);aspect-ratio:1;
- position:relative;display:grid;place-items:center;
-}
-.core{
- position:absolute;width:48%;height:48%;border-radius:50%;
- background:#008cff;filter:blur(65px);opacity:.35;
- animation:pulse 3s ease-in-out infinite;
-}
-.orb{
- position:absolute;width:37%;height:37%;border-radius:50%;
- background:radial-gradient(circle at 32% 25%,
- #fff 0%,#b4faff 5%,#20caff 20%,#0875dc 46%,
- #031a50 75%,#01091e 100%);
- box-shadow:0 0 25px #00cfff,0 0 65px #008cff,
- 0 0 120px #006eff,inset -10px -12px 30px #00102d,
- inset 5px 5px 20px #d8ffff;
- z-index:3;animation:orb 4s ease-in-out infinite;
- overflow:hidden;
-}
-.orb:before{
- content:"";position:absolute;inset:9%;
- border-radius:50%;
- background:radial-gradient(circle at 30% 20%,#fff9,transparent 38%);
- filter:blur(5px);z-index:5;pointer-events:none;
-}
-.orb:after{
- content:"";position:absolute;inset:0;border-radius:50%;
- background:conic-gradient(from 0deg,transparent,#bafaff88,transparent,#00d9ff66,transparent);
- opacity:.55;animation:spin 5s linear infinite;
-}
-.orb-inner{
- position:absolute;inset:13%;border-radius:50%;
- border:1px solid #c5faff99;
- box-shadow:inset 0 0 18px #00cfff88,0 0 15px #00cfff55;
- animation:innerPulse 3s ease-in-out infinite;
- z-index:2;
-}
-.orb-core{
- position:absolute;inset:27%;border-radius:50%;
- border:2px solid #aaf8ff99;
- box-shadow:0 0 15px #00dfff,inset 0 0 15px #00cfff;
- animation:coreSpin 7s linear infinite;
- z-index:2;
-}
-.orb-dot{
- position:absolute;width:9px;height:9px;border-radius:50%;
- background:#fff;box-shadow:0 0 10px #fff,0 0 22px #00eaff;
- top:13%;left:50%;z-index:4;
- transform:translateX(-50%);
-}
-.energy{
- position:absolute;inset:5%;border-radius:50%;
- border:1px solid #bafaff88;
- transform:scaleX(.85) rotate(25deg);
- animation:energy 3s ease-in-out infinite;
- z-index:2;
-}
-.energy.two{
- inset:14%;transform:scaleX(.85) rotate(-35deg);
- animation-delay:1s;border-color:#00eaffaa;
-}
-.wave-bars{
- position:absolute;inset:0;display:flex;align-items:center;
- justify-content:center;gap:3px;z-index:4;
- opacity:.65;
-}
-.wave-bars span{
- width:3px;height:9px;border-radius:5px;
- background:#e8ffff;box-shadow:0 0 7px #fff,0 0 12px #00eaff;
- animation:bar 1s ease-in-out infinite alternate;
-}
-.wave-bars span:nth-child(2n){animation-delay:.15s}
-.wave-bars span:nth-child(3n){animation-delay:.3s}
-.wave-bars span:nth-child(4n){animation-delay:.45s}
-
-.ring{
- position:absolute;border:1px solid #30caff;border-radius:50%;
- box-shadow:0 0 12px #008cff,inset 0 0 12px #008cff55;
-}
-.r1{width:57%;height:57%;animation:spin 9s linear infinite}
-.r2{width:72%;height:72%;border-width:2px;
- border-color:#168cff88;animation:spin 14s linear infinite reverse}
-.r3{width:88%;height:88%;border-style:dashed;
- border-color:#39dfff88;animation:spin 24s linear infinite}
-.r4{width:98%;height:98%;border-color:#159bff33;
- animation:pulse 3s infinite}
-.ring:after{
- content:"";position:absolute;width:8px;height:8px;
- border-radius:50%;background:#a9faff;
- box-shadow:0 0 15px #00cfff,0 0 30px #008cff;
- top:0;left:50%;
-}
-.r2:after{top:50%;left:0}
-.r3:after{top:80%;left:90%}
-.orbit{
- position:absolute;width:100%;height:100%;border-radius:50%;
- border:1px solid transparent;border-top-color:#72eaff;
- transform:rotateX(68deg) rotateZ(25deg);
- animation:spin 7s linear infinite;
-}
-.orbit.two{
- transform:rotateX(68deg) rotateZ(-55deg);
- animation:spin 11s linear infinite reverse;
- border-top-color:#168cff;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes orb{50%{transform:scale(1.07);filter:brightness(1.3)}}
-@keyframes pulse{50%{opacity:.8;transform:scale(1.07)}}
-@keyframes innerPulse{50%{transform:scale(.86);opacity:.5}}
-@keyframes coreSpin{to{transform:rotate(360deg)}}
-@keyframes energy{50%{transform:scaleX(.65) rotate(205deg);opacity:.3}}
-@keyframes bar{to{height:27px;opacity:.3}}
-
-.stage.listening .orb,
-.stage.speaking .orb{
- animation:listen .5s ease-in-out infinite alternate;
-}
-.stage.listening .ring,
-.stage.speaking .ring{
- border-color:#83faff;
- box-shadow:0 0 25px #00eaff;
-}
-.stage.listening .wave-bars span,
-.stage.speaking .wave-bars span{
- animation-duration:.25s;
-}
-.stage.listening .energy,
-.stage.speaking .energy{
- animation-duration:1s;
-}
-.stage.thinking .r1{animation-duration:1.5s}
-.stage.thinking .r2{animation-duration:2s}
-.stage.thinking .orb{animation:think .5s infinite alternate}
-.stage.thinking .orb-core{animation-duration:1s}
-@keyframes listen{
- to{transform:scale(1.18);filter:brightness(1.7)}
-}
-@keyframes think{
- to{transform:scale(.9);filter:hue-rotate(30deg)}
-}
-
-.info{text-align:center;z-index:2;width:100%}
-#state{
- font-size:15px;letter-spacing:3px;color:#b6eeff;
- text-shadow:0 0 15px #009dff;
-}
-#answer{
- max-width:340px;min-height:48px;margin:12px auto;
- color:#c4eaff;font-size:15px;line-height:1.7;
-}
-.controls{
- width:100%;display:flex;justify-content:center;
- align-items:center;gap:12px;flex-wrap:wrap;z-index:4;
-}
-button{
- border:1px solid #168bca;
- background:linear-gradient(135deg,#092d50,#041323);
- color:#c9f4ff;border-radius:30px;padding:14px 20px;
- font-size:14px;box-shadow:0 0 20px #007bba44;
-}
-button:active{transform:scale(.95)}
-#mic{
- width:64px;height:64px;padding:0;border-radius:50%;
- font-size:25px;background:radial-gradient(circle,#087dcc,#03172f);
- box-shadow:0 0 25px #008cff;
-}
-#install{display:none;border-color:#49dfff;color:#fff}
-.footer{color:#347b9b;font-size:10px;letter-spacing:3px}
-
-@media(max-height:700px){
- .app{padding-top:12px;padding-bottom:12px}
- .stage{width:min(68vw,300px)}
- .timebox{margin-top:7px}
-}
-</style>
-</head>
-
-<body>
-<div class="app">
-<header>
- <div class="logo">J.A.R.V.I.S</div>
- <div class="status">ADVANCED AI SYSTEM</div>
- <div class="timebox">
-  <div id="clock">00:00:00</div>
-  <div id="date">טוען תאריך...</div>
- </div>
-</header>
-
-<div class="stage" id="stage">
- <div class="core"></div>
- <div class="ring r4"></div>
- <div class="ring r3"></div>
- <div class="ring r2"></div>
- <div class="ring r1"></div>
- <div class="orbit"></div>
- <div class="orbit two"></div>
-
- <div class="orb">
-  <div class="orb-inner"></div>
-  <div class="orb-core"></div>
-  <div class="orb-dot"></div>
-  <div class="energy"></div>
-  <div class="energy two"></div>
-  <div class="wave-bars">
-   <span></span><span></span><span></span><span></span>
-   <span></span><span></span><span></span><span></span>
-   <span></span><span></span><span></span><span></span>
-   <span></span><span></span><span></span><span></span>
-   <span></span><span></span><span></span><span></span>
-  </div>
- </div>
-</div>
-
-<div class="info">
- <div id="state">SYSTEM ONLINE</div>
- <div id="answer">שלום אדוני. JARVIS מוכן לפקודתך.</div>
-</div>
-
-<div class="controls">
- <button id="mic" aria-label="הפעל מיקרופון">🎙</button>
- <button id="wake">הפעל האזנה</button>
- <button id="stop">עצור</button>
- <button id="install">⬇ התקן את JARVIS</button>
-</div>
-
-<div class="footer">STARK INDUSTRIES • AI INTERFACE</div>
-</div>
 
 <script>
 const WORKER_URL="https://jarvis-ai1.reuvennfarhi12.workers.dev";
@@ -304,6 +33,61 @@ setInterval(updateClock,1000);
 function setState(mode,text){
  stage.className="stage "+mode;
  stateText.textContent=text;
+}
+
+// פתיחת אפליקציות נתמכות
+function openSupportedApp(message){
+ const text=message.toLowerCase().trim();
+
+ const apps=[
+  {
+   names:["וואטסאפ","ווטסאפ","whatsapp"],
+   url:"https://wa.me/",
+   label:"WhatsApp"
+  },
+  {
+   names:["טלגרם","telegram"],
+   url:"https://t.me/",
+   label:"Telegram"
+  },
+  {
+   names:["יוטיוב","youtube"],
+   url:"https://www.youtube.com/",
+   label:"YouTube"
+  },
+  {
+   names:["גוגל מפות","מפות","google maps"],
+   url:"https://maps.google.com/",
+   label:"Google Maps"
+  },
+  {
+   names:["ספוטיפיי","spotify"],
+   url:"https://open.spotify.com/",
+   label:"Spotify"
+  }
+ ];
+
+ const openWords=["פתח","תפתח","תפתחי","תפעיל","תפעילי","open"];
+
+ const wantsOpen=openWords.some(word=>text.includes(word));
+
+ if(!wantsOpen)return false;
+
+ const app=apps.find(item=>
+  item.names.some(name=>text.includes(name))
+ );
+
+ if(!app){
+  answerText.textContent="אדוני, עדיין איני מכיר את האפליקציה הזאת.";
+  return true;
+ }
+
+ answerText.textContent="פותח את "+app.label+"...";
+ setState("thinking","OPENING APPLICATION");
+
+ window.location.href=app.url;
+
+ return true;
 }
 
 // התקנת PWA
@@ -376,6 +160,9 @@ function speakAudio(base64){
 
 async function askJarvis(message){
  if(!message.trim()||busy)return;
+
+ // בדיקת פקודת פתיחת אפליקציה לפני שליחה ל-AI
+ if(openSupportedApp(message))return;
 
  busy=true;
  setState("thinking","PROCESSING...");
@@ -519,10 +306,7 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Escape")stopListening();
 });
 
-// ניסיון רישום Service Worker והכנת המערכת
 window.addEventListener("load",()=>{
  setState("","SYSTEM ONLINE");
 });
 </script>
-</body>
-</html>
